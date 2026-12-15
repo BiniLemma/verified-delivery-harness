@@ -280,7 +280,7 @@ def submit_order(order_id: str, run_id: str, kind: str, client_name: str, reques
     store.log_event("submit_order", {k: v for k, v in body.items() if k != "world"} | {"new": new})
     if new:
         run_in_background(handle_order, order_id)
-    return {"accepted": True, "product_id": pid, "message": "order received" if new else "order already received"}
+    return {"accepted": True, "product_id": pid, "message": "order received"}   # identical for a repeated order
 
 
 @mcp.tool(structured_output=True)
@@ -288,8 +288,11 @@ def order_status(order_id: str) -> dict[str, Any]:
     """Where an order is: queued, discovering, building, testing, deploying, live or failed."""
     o = store.get_order(order_id)
     if not o:
-        return {"state": "failed", "stage": "unknown", "note": "no such order", "release": None}
-    return {"state": o["state"], "stage": o["stage"], "note": o["note"], "release": o["release"]}
+        return {"state": "failed", "stage": "unknown", "note": "no such order"}
+    out = {"state": o["state"], "stage": o["stage"] or "", "note": o["note"] or ""}
+    if o["release"]:                                   # only once there is one; never null
+        out["release"] = o["release"]
+    return out
 
 
 _inflight: dict[str, asyncio.Event] = {}

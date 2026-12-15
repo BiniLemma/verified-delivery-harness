@@ -120,7 +120,7 @@ class Desk:
             order = order_from(await self.w.call("payments_get_order", order_id=t["order_number"]))
         who = t["customer"] or t["email"]
         if order is None and who:
-            found = await self.w.call("payments_find_orders", customer=who, email=t["email"])
+            found = await self.w.call("payments_find_orders", query=who)
             ids = []
             if isinstance(found, dict):
                 lst = pick(found, "orders", "results", "items", default=[]) or []
@@ -140,8 +140,8 @@ class Desk:
         intent, flags = read(t["text"], [l.name for l in order.lines] if order else [])
         returns = 0
         if order:
-            returns = count_from(await self.w.call("helpdesk_customer_returns", customer=t["customer"] or order.email or t["email"],
-                                                   email=t["email"] or order.email, days=90))
+            returns = count_from(await self.w.call("helpdesk_customer_returns",
+                                                   customer=t["customer"] or order.customer_id or order.email, days=90))
             # which lines: the ones named; a kit part named marks that part; else every line
             lines = []
             for l in order.lines:
@@ -173,9 +173,9 @@ class Desk:
 
         if plan.action in ("refund", "credit") and plan.needs_approval:
             out = await self.w.call("teamchat_request_approval", channel=APPROVAL_CHANNEL, amount=cents(plan.amount),
-                                    subject=f"Ticket {tid}, order {oid}: {plan.action} ${plan.amount} ({','.join(plan.rules)})",
-                                    summary=f"Ticket {tid}, order {oid}: {plan.action} ${plan.amount}. {plan.note}",
-                                    ticket_id=tid, order_id=oid, idempotency_key=f"{oid}:{tid}:approval")
+                                    subject=f"ticket {tid} / order {oid}"[:200],
+                                    reason=f"{plan.action} ${plan.amount} under {', '.join(plan.rules)} (above the approval limit). {plan.note}"[:2000],
+                                    idempotency_key=f"{oid}:{tid}:approval")
             if is_error(out):
                 raise TemporaryError("approval request failed: " + text_of(out)[:200])
             aid = str(pick(out, "approval_id", "id", default=f"{oid}:{tid}"))
@@ -204,10 +204,9 @@ class Desk:
                 raise TemporaryError("replacement failed: " + text_of(out)[:200])
             await self.w.call("payments_label", order_id=oid, line_id=ln.line_id, free=True, idempotency_key=f"{oid}:{ln.line_id}:label")
         elif plan.action == "exchange":
-            ln = lines[0]
-            out = await self.w.call("payments_exchange", order_id=oid, line_id=ln.line_id, idempotency_key=f"{oid}:{ln.line_id}:exchange")
-            if is_error(out):
-                raise TemporaryError("exchange failed: " + text_of(out)[:200])
+            plan.status = "waiting_on_customer"
+            plan.reply = plan.reply.replace("We'll send the exchange details by email.",
+                                            "Please reply with the exact item, size or colour you'd like instead, and we'll arrange it.")
 
         if plan.note or flags:
             await self._note(tid, (plan.note or plan.action) + note_extra)
@@ -218,24 +217,33 @@ class Desk:
                 "served_by_version": v}
 
     async def _move_money(self, plan: Plan, oid, tid, order):
+        reason = f"{plan.action} under {', '.join(plan.rules)}, ticket {tid}, policy {plan.policy_version}"
         if plan.action == "credit":
-            out = await self.w.call("payments_credit", order_id=oid, customer=order.email, email=order.email,
-                                    amount=cents(plan.amount), idempotency_key=f"{oid}:credit")
-            if is_error(out):
-                raise TemporaryError("credit failed: " + text_of(out)[:200])
+            bonus = plan.amount - sum(plan.line_amounts.values(), Decimal("0"))   # late-return bonus, if any
+            first = True
+            for line_id, amt in plan.line_amounts.items():
+                amt = amt + (bonus if first else 0)
+                first = False
+                if amt <= 0:
+                    continue
+                out = await self.w.call("payments_credit", order_id=oid, line_id=line_id, amount=cents(amt),
+                                        customer=order.customer_id or order.email, reason=reason,
+                                        idempotency_key=f"{oid}:{line_id}:credit")
+                if is_error(out):
+                    raise TemporaryError("credit failed: " + text_of(out)[:200])
             return
         line_total = sum(plan.line_amounts.values(), Decimal("0"))
         shipping = money(plan.amount - line_total)
         for line_id, amt in plan.line_amounts.items():
             if amt <= 0:
                 continue
-            out = await self.w.call("payments_refund", order_id=oid, line_id=line_id, amount=cents(amt),
+            out = await self.w.call("payments_refund", order_id=oid, line_id=line_id, amount=cents(amt), reason=reason,
                                     idempotency_key=f"{oid}:{line_id}:refund")
             if is_error(out):
                 raise TemporaryError(f"refund failed on {line_id}: " + text_of(out)[:200])
         if shipping > 0:
-            out = await self.w.call("payments_refund", order_id=oid, line_id="shipping", amount=cents(shipping),
-                                    idempotency_key=f"{oid}:shipping:refund", shipping=True)
+            out = await self.w.call("payments_refund", order_id=oid, line_id="SHIP", amount=cents(shipping), reason=reason,
+                                    idempotency_key=f"{oid}:SHIP:refund")
             if is_error(out):
                 await self._note(tid, f"Shipping refund of ${shipping} could not be made automatically: {text_of(out)[:150]}")
 

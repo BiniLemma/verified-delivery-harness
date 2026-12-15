@@ -11,13 +11,29 @@ async def _with_session(url: str, token: str, fn):
             return await fn(s)
 
 
+def unwrap(out):
+    """Sim Hours wraps every answer: {ok, data: {status, replayed, response, tool}, error, grade}.
+    Returns the response itself, or {"is_error": True, "error": <code>, "text": <message>} when ok is false."""
+    if isinstance(out, dict) and "ok" in out and ("data" in out or "error" in out):
+        if out.get("ok") is False:
+            err = out.get("error") or {}
+            code = err.get("code", "error") if isinstance(err, dict) else str(err)
+            msg = err.get("message", "") if isinstance(err, dict) else ""
+            return {"is_error": True, "error": code, "text": f"{code}: {msg}"}
+        data = out.get("data")
+        if isinstance(data, dict) and "response" in data:
+            return data["response"]
+        return data
+    return out
+
+
 def _result_to_py(res):
     if getattr(res, "structuredContent", None):
-        return res.structuredContent
+        return unwrap(res.structuredContent)
     texts = [c.text for c in res.content if getattr(c, "type", "") == "text"]
     joined = "\n".join(texts)
     try:
-        return json.loads(joined)
+        return unwrap(json.loads(joined))
     except Exception:
         return {"text": joined, "is_error": bool(getattr(res, "isError", False))}
 

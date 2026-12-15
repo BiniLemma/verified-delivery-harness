@@ -262,9 +262,16 @@ async def handle_order(order_id: str):
         people = people_from(view)
         log = [f"# Discovery for {b['client_name']} (order {order_id}, run {b['run_id']})\n",
                "People: " + ", ".join(f"{p['name']} ({p['role']}, id {p['id']})" for p in people) + "\n"]
+        answered = kv_get(f"asked:{order_id}") or {}           # never spend a question twice
         for persona, q in plan_questions(people):
-            ans = await fw.call("ask_person", persona_id=persona, question=q)
-            log.append(f"## {persona}\n\n**Q:** {q}\n\n**A:** {answer_text(ans)}\n")
+            key = f"{persona}|{q}"
+            if key in answered:
+                ans_text = answered[key]
+            else:
+                ans_text = answer_text(await fw.call("ask_person", persona_id=persona, question=q))
+                answered[key] = ans_text
+                kv_put(f"asked:{order_id}", answered)
+            log.append(f"## {persona}\n\n**Q:** {q}\n\n**A:** {ans_text}\n")
             (CONV / f"{pid}.md").write_text("\n".join(log))
 
         if os.environ.get("HOLD_BUILD"):

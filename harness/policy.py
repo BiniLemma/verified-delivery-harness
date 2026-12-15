@@ -67,6 +67,7 @@ class Line:
     final_sale: bool = False
     refunded: Decimal = Decimal("0")
     kit_parts: list[dict] = field(default_factory=list)   # [{name, list_price}]
+    sku: str = ""
     return_part: str | None = None   # for R12: the kit part being returned
 
 
@@ -79,6 +80,7 @@ class Order:
     gift: bool
     open_dispute: bool
     lines: list[Line]
+    customer_id: str = ""
 
 
 @dataclass

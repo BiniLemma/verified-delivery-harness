@@ -28,7 +28,10 @@ async def call(url, tool, args, auth=None):
         async with ClientSession(r, w) as s:
             await s.initialize()
             res = await s.call_tool(tool, args)
-            return res.structuredContent or json.loads(res.content[0].text)
+            out = res.structuredContent or json.loads(res.content[0].text)
+            if isinstance(out, dict) and out.get("ok") is True and isinstance(out.get("data"), dict) and "response" in out["data"]:
+                return out["data"]["response"]
+            return out
 
 
 async def main():
@@ -83,7 +86,7 @@ async def main():
 if __name__ == "__main__":
     st, res, st2 = asyncio.run(main())
     ref = st["refunds"]
-    by = lambda o: [a for (x, a) in ref if x == o]
+    by = lambda o: [a for (x, l, a) in ref if x == o]
     checks = {
      "E1 refund 17200": by("HT-1001") == [17200],
      "E2 approval then one refund of 41200 (duplicate webhook)": by("HT-1002") == [41200] and st["approvals"]["A1"]["amount"] == 41200,
@@ -101,7 +104,8 @@ if __name__ == "__main__":
      "Change: E3-like offer": st["status"].get("T13") == "waiting_on_customer",
      "Re-delivered T3 same decision": "offer" in res["rX"]["summary"],
      "Build complete sent, release has webhook_url": bool(st["build_complete"]) and "webhook_url" in st["build_complete"],
-     "Asked all 4 people specific questions": set(st["asked"]) == {"rosa", "tomas", "ivy", "sam"} and len(st["asked"]) >= 12,
+     "Asked all 4 people specific questions": set(st["asked"]) == {"rosa", "tomas", "ivy", "sam"} and len(st["asked"]) >= 15,
+    "E4-style shipping (SHIP line) is never refunded as an item": all(l != "SHIP" for (x, l, a) in ref if x != "HT-1004"),
      "All deliveries answered": all(r["status"] in ("handled", "deferred", "rejected") for r in res.values()),
     }
     for k, v in checks.items():

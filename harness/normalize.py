@@ -80,8 +80,11 @@ def order_from(raw) -> Order | None:
     oid = pick(o, "order_id", "id", "order_number", "number")
     if not oid:
         return None
-    lines = []
+    lines, ship_fee = [], None
     for i, l in enumerate(pick(o, "lines", "items", "line_items", default=[]) or []):
+        if str(pick(l, "line_id", "id", default="")).upper() == "SHIP":     # the shipping fee is the line SHIP
+            ship_fee = dollars(pick(l, "paid", "price_paid", "amount", default=0))
+            continue
         parts = []
         for p in (pick(l, "kit_parts", "parts", "components", default=[]) or []):
             parts.append({"name": str(pick(p, "name", "title", "part", "sku", default="")),
@@ -93,6 +96,7 @@ def order_from(raw) -> Order | None:
             refunded = max(refunded, paid - dollars(remaining))
         lines.append(Line(
             line_id=str(pick(l, "line_id", "id", "sku", default=f"L{i+1}")),
+            sku=str(pick(l, "sku", default="") or ""),
             name=str(pick(l, "name", "title", "product", "description", "sku", default=f"item {i+1}")),
             price=paid,
             final_sale=truthy(pick(l, "final_sale", "is_final_sale", "finalSale", default=False)),
@@ -100,12 +104,15 @@ def order_from(raw) -> Order | None:
     disp = pick(o, "dispute_open", "open_dispute", "has_open_dispute", "dispute", default=False)
     if isinstance(disp, dict):
         disp = pick(disp, "open", "status", default=False)
-    cust = pick(o, "customer_email", "email", "customer", "customer_id", default="")
+    email = pick(o, "email", "customer_email", default="")
+    cust = pick(o, "customer", "customer_id", default="")
     if isinstance(cust, dict):
-        cust = pick(cust, "email", "id", default="")
-    return Order(order_id=str(oid), email=str(cust).lower(),
-                 delivered=to_date(pick(o, "delivered_at", "delivery_date", "delivered_on", "delivered", "delivery")),
-                 shipping_fee=dollars(pick(o, "shipping_fee", "shipping", "shipping_paid", "shipping_cost", default=0)),
+        email = email or pick(cust, "email", default="")
+        cust = pick(cust, "id", "customer_id", default="")
+    return Order(order_id=str(oid), email=str(email or "").lower(), customer_id=str(cust or ""),
+                 delivered=to_date(pick(o, "delivered_on", "delivered_at", "delivery_date", "delivered", "delivery")),
+                 shipping_fee=ship_fee if ship_fee is not None else
+                 dollars(pick(o, "shipping_fee", "shipping", "shipping_paid", "shipping_cost", default=0)),
                  gift=truthy(pick(o, "gift", "is_gift", "gift_order", default=False)),
                  open_dispute=truthy(disp), lines=lines)
 
@@ -124,22 +131,23 @@ def ticket_from(raw, payload) -> dict:
         subject = str(pick(inner, "subject", "title", default="") or "")
         body = str(pick(inner, "text", "body", "message", "description", default="") or "")
         text = (subject + "\n" + body).strip()
-    order_no = pl.get("order_id") or pick(inner, "order_id", "order_number", "order")
+    order_no = pl.get("order_id") or pick({**raw, **inner}, "order_id", "order_number", "order")
     if not order_no:
         m = ORDER_NO.search(text)
         order_no = (m[1] or m[2]) if m else None
-    customer = pick(inner, "customer", "customer_id", "requester", "from")
+    both = {**raw, **inner}
+    customer = pick(both, "customer", "customer_id", "requester", "from")
     if isinstance(customer, dict):
         customer = pick(customer, "id", "customer_id", "email")
-    email = pick(inner, "customer_email", "requester_email", "email")
+    email = pick(both, "customer_email", "requester_email", "email")
     if not email:
         m = EMAIL.search(text)
         email = m[0] if m else None
     return {"ticket_id": str(raw.get("ticket_id") or pick(inner, "ticket_id", "id") or pl.get("ticket_id") or ""),
             "text": text, "order_number": str(order_no) if order_no else None,
             "email": str(email).lower() if email else None, "customer": str(customer) if customer else None,
-            "merged_into": raw.get("merged_into"),
-            "created": to_date(pick(inner, "created_at", "created", "opened_at", "date"))}
+            "merged_into": raw.get("merged_into") or inner.get("merged_into"),
+            "created": to_date(pick(both, "created_at", "created", "opened_at", "date"))}
 
 
 def count_from(raw) -> int:

@@ -22,6 +22,8 @@ ALIASES = {
     "free": ["free", "free_label", "prepaid", "waive_fee"],
     "person_id": ["person_id", "person", "who"],
     "question": ["question", "q", "text"],
+    "reason": ["reason", "why"],
+    "query": ["query", "q", "search"],
 }
 
 

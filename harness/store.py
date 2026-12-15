@@ -18,6 +18,7 @@ with _lock, _conn() as c:
     c.execute("CREATE TABLE IF NOT EXISTS orders (order_id TEXT PRIMARY KEY, body TEXT, state TEXT, stage TEXT, note TEXT, release TEXT, product_id TEXT, created REAL)")
     c.execute("CREATE TABLE IF NOT EXISTS deliveries (request_id TEXT PRIMARY KEY, product_id TEXT, kind TEXT, payload TEXT, result TEXT, served_by TEXT, at REAL)")
     c.execute("CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, at REAL, kind TEXT, body TEXT)")
+    c.execute("CREATE TABLE IF NOT EXISTS webhook_replies (webhook_id TEXT PRIMARY KEY, status INTEGER, headers TEXT, body BLOB, at REAL)")
 
 
 def log_event(kind: str, body) -> None:
@@ -64,3 +65,14 @@ def put_delivery(request_id: str, product_id: str, kind: str, payload, result: d
             return json.loads(r[0])
         c.execute("INSERT INTO deliveries VALUES (?,?,?,?,?,?,?)", (request_id, product_id, kind, json.dumps(payload, default=str), json.dumps(result), result.get("served_by_version"), time.time()))
         return result
+
+
+def get_webhook_reply(webhook_id: str):
+    with _lock, _conn() as c:
+        r = c.execute("SELECT status, headers, body FROM webhook_replies WHERE webhook_id=?", (webhook_id,)).fetchone()
+    return (r[0], json.loads(r[1]), r[2]) if r else None
+
+
+def put_webhook_reply(webhook_id: str, status: int, headers: list, body: bytes) -> None:
+    with _lock, _conn() as c:
+        c.execute("INSERT OR IGNORE INTO webhook_replies VALUES (?,?,?,?,?)", (webhook_id, status, json.dumps(headers), body, time.time()))

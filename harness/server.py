@@ -15,7 +15,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 from . import store, world
 
 VERSION = "0.1.0"
-SECRET = os.environ.get("SIMHOURS_SECRET", "")          # registration secret; empty = setup mode
+SECRET = os.environ.get("SIMHOURS_SIGNING_SECRET") or os.environ.get("SIMHOURS_SECRET", "")   # empty = setup mode
 MAX_SKEW = int(os.environ.get("SIMHOURS_MAX_SKEW", "300"))
 DATA = store.DATA
 
@@ -61,6 +61,18 @@ class SimHoursAuth:
             await send({"type": "http.response.body", "body": json.dumps({"error": why}).encode()})
             return
 
+        # A repeated webhook-id gets the first answer again, and nothing runs twice.
+        wid = headers.get("webhook-id", "")
+        if wid:
+            prior = store.get_webhook_reply(wid)
+            if prior:
+                status, hdrs, rbody = prior
+                store.log_event("webhook_repeat", {"webhook_id": wid})
+                await send({"type": "http.response.start", "status": status,
+                            "headers": [(k.encode(), v.encode()) for k, v in hdrs]})
+                await send({"type": "http.response.body", "body": rbody})
+                return
+
         sent = False
 
         async def replay():
@@ -70,7 +82,19 @@ class SimHoursAuth:
                 return {"type": "http.request", "body": body, "more_body": False}
             return await receive()
 
-        return await self.app(scope, replay, send)
+        captured = {"status": 200, "headers": [], "body": b""}
+
+        async def capture(message):
+            if message["type"] == "http.response.start":
+                captured["status"] = message["status"]
+                captured["headers"] = [(k.decode(), v.decode()) for k, v in message.get("headers", [])]
+            elif message["type"] == "http.response.body":
+                captured["body"] += message.get("body", b"")
+                if wid and not message.get("more_body", False) and captured["status"] < 500:
+                    store.put_webhook_reply(wid, captured["status"], captured["headers"], captured["body"])
+            await send(message)
+
+        return await self.app(scope, replay, capture)
 
     @staticmethod
     def check(headers, body: bytes):

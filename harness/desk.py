@@ -99,11 +99,13 @@ class Desk:
         if is_error(raw) and tid:
             raise TemporaryError(f"help desk did not return ticket {tid}: {text_of(raw)[:200]}")
         t = ticket_from(raw if not is_error(raw) else {}, payload)
-        if t.get("merged_into"):
+        if t.get("merged_into"):                    # a merged ticket takes no reply: the ticket it joined is the one we act on
             tid_merged = str(t["merged_into"])
             done = kv_get(f"{self.pid}:ticket:{tid_merged}")
-            if done:
-                return done | {"summary": f"ticket merged into {tid_merged}; " + done["summary"]}
+            res = {"status": "handled", "summary": f"ticket {tid} was merged into {tid_merged}; no action on the merged ticket"
+                   + (f" (that ticket: {done['summary']})" if done else ""), "served_by_version": live_version(self.pid)}
+            kv_put(f"{self.pid}:ticket:{tid}", res)
+            return res
         tid = t["ticket_id"] or tid
         done = kv_get(f"{self.pid}:ticket:{tid}")
         if done:                                   # this ticket was already decided and acted on
@@ -189,7 +191,14 @@ class Desk:
                     "served_by_version": v}
 
         if plan.action in ("refund", "credit"):
-            await self._move_money(plan, oid, tid, order)
+            try:
+                await self._move_money(plan, oid, tid, order)
+            except RefusedError as e:
+                await self._note(tid, f"Payment refused ({e}). Passed to the team; no further money moved.{note_extra}")
+                await self._reply(tid, "Thanks for your patience. A member of our team will look at this return personally "
+                                       "and get back to you shortly (policy R6).\n\nHalden Trail Support")
+                await self._status(tid, "with_person")
+                return {"status": "handled", "summary": f"payment refused ({e}); ticket with a person", "served_by_version": v}
         elif plan.action == "replacement":
             ln = lines[0]
             out = await self.w.call("payments_replacement", order_id=oid, line_id=ln.line_id,
@@ -240,6 +249,8 @@ class Desk:
             out = await self.w.call("payments_refund", order_id=oid, line_id=line_id, amount=cents(amt), reason=reason,
                                     idempotency_key=f"{oid}:{line_id}:refund")
             if is_error(out):
+                if "exceeds_remaining" in text_of(out) or "refused" in text_of(out):
+                    raise RefusedError(f"refund on {line_id}: {text_of(out)[:120]}")
                 raise TemporaryError(f"refund failed on {line_id}: " + text_of(out)[:200])
         if shipping > 0:
             out = await self.w.call("payments_refund", order_id=oid, line_id="SHIP", amount=cents(shipping), reason=reason,
@@ -312,6 +323,10 @@ class Desk:
         out = await self.w.call("helpdesk_set_status", ticket_id=tid, status=status, idempotency_key=f"{tid}:status:{status}")
         if is_error(out):
             raise TemporaryError("status failed: " + text_of(out)[:200])
+
+
+class RefusedError(Exception):
+    """The world refused a payment for a reason a retry cannot fix (for example exceeds_remaining)."""
 
 
 class TemporaryError(Exception):

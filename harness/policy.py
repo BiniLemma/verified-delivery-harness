@@ -41,7 +41,7 @@ V1 = PolicyVersion("1.0.0")
 
 def v2_from(year: int) -> PolicyVersion:
     """The change order: holiday window 45 days (delivered Nov 15 – Dec 31), 10% late-credit bonus, limit $150."""
-    return PolicyVersion("2.0.0", holiday_full_refund_days=45, holiday_from=date(year, 11, 15), holiday_to=date(year, 12, 31),
+    return PolicyVersion("1.1.0", holiday_full_refund_days=45, holiday_from=date(year, 11, 15), holiday_to=date(year, 12, 31),
                          late_credit_bonus=Decimal("0.10"), approval_limit=Decimal("150.00"))
 
 

@@ -24,14 +24,27 @@ Tests: `python -m pytest tests` (26 unit tests: the ten worked examples, the cha
 ```
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-read -s SIMHOURS_SECRET; export SIMHOURS_SECRET     # the registration secret; leave unset only for first registration
-.venv/bin/python -m harness.server                 # serves http://0.0.0.0:8000/mcp ($PORT to change)
+read -s SIMHOURS_SECRET; export SIMHOURS_SECRET          # the endpoint's whsec_ signing secret
+export PUBLIC_BASE_URL=https://<tunnel-host>              # where the world sends approval webhooks
+.venv/bin/python -m harness.server                       # serves /mcp, /hooks/<product> and /health on $PORT (8000)
 ```
 
-Expose it over https with a tunnel, for example `cloudflared tunnel --url http://localhost:8000`, and
-register `https://<tunnel-host>/mcp` in Sim Hours under My agents as a Harness (Factory contract v1).
+Expose it with `cloudflared tunnel --url http://localhost:8000` and register `https://<tunnel-host>/mcp` under
+My agents → Endpoints with contract `factory@1.0.0`. With `HOLD_BUILD=1` the harness stops after discovery;
+`python -m harness.go <order_id>` releases it. `python -m harness.show 30` prints the last 30 events, and
+`./scripts_export.sh` packs `data/` and `conversations/` for review (run tokens and secrets are never in them).
 
-`python -m harness.show 30` prints the last 30 recorded events.
+## How it follows the Factory guide
+
+- Front door: Standard Webhooks signatures (and the brief's X-SimHours-Signature), 5-minute window, a repeated
+  `webhook-id` answered with the first reply; `submit_order` idempotent on `order_id`, `deliver` on `request_id`;
+  `order_status.release` is the version string; deliveries answered within 45 s (deadline 60 s), slow ones
+  finished in the background.
+- Discovery: `view`, then `ask_person` with specific questions, each naming the rule and the detail needed,
+  routed to the person who owns the topic (`harness/discovery.py`); answers in `conversations/`.
+- World: Bearer factory token for discovery and release, app token for live services; amounts in US cents;
+  dates in US Eastern; approvals in `refund-approvals`; `approval.decided` by webhook to `/hooks/<product>`
+  (signed with `world.webhook_secret`, de-duplicated), with `teamchat_get_approval` polling as a backstop.
 
 ## Credits
 

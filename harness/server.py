@@ -29,12 +29,36 @@ mcp = FastMCP(
 
 # ---------------------------------------------------------------- auth (ASGI middleware)
 import re as _re
-_TOKEN = _re.compile(r'("(?:factory_token|app_token|key|api_key|secret)"\s*:\s*")[^"]*(")')
+_TOKEN = _re.compile(r'("(?:factory_token|app_token|webhook_secret|inbound_secret|key|api_key|secret|relay_key)"\s*:\s*")[^"]*(")')
 
 
 def redact(text: str) -> str:
     """Keeps run tokens and keys out of the records."""
     return _TOKEN.sub(r"\1[REDACTED]\2", text)
+
+
+async def _send_json(send, status, obj):
+    await send({"type": "http.response.start", "status": status, "headers": [(b"content-type", b"application/json")]})
+    await send({"type": "http.response.body", "body": json.dumps(obj).encode()})
+
+
+def verify_standard_webhook(secret: str, headers, body: bytes):
+    keys = [secret.encode()]
+    if secret.startswith("whsec_"):
+        try:
+            keys.append(base64.b64decode(secret[len("whsec_"):]))
+        except Exception:
+            pass
+    wid, wts, wsig = headers.get("webhook-id", ""), headers.get("webhook-timestamp", ""), headers.get("webhook-signature", "")
+    if not (wid and wts.isdigit() and wsig):
+        return False, "missing signature"
+    if abs(time.time() - int(wts)) > MAX_SKEW:
+        return False, "stale signature"
+    for k in keys:
+        want = base64.b64encode(hmac.new(k, f"{wid}.{wts}.".encode() + body, hashlib.sha256).digest()).decode()
+        if any(g.startswith("v1,") and hmac.compare_digest(g[3:], want) for g in wsig.split()):
+            return True, "ok"
+    return False, "signature mismatch"
 
 
 class SimHoursAuth:
@@ -46,6 +70,9 @@ class SimHoursAuth:
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
+        path = scope.get("path", "")
+        if path == "/health":
+            return await _send_json(send, 200, {"ok": True, "version": VERSION})
         chunks, more = [], True
         while more:
             msg = await receive()
@@ -53,6 +80,8 @@ class SimHoursAuth:
             more = msg.get("more_body", False)
         body = b"".join(chunks)
         headers = {k.decode().lower(): v.decode() for k, v in scope["headers"]}
+        if path.startswith("/hooks/"):
+            return await self.webhook(path[len("/hooks/"):].strip("/"), headers, body, send)
         ok, why = self.check(headers, body)
         store.log_event("http_in", {"path": scope.get("path"), "method": scope.get("method"), "auth": why,
                                     "body": redact(body[:4000].decode(errors="replace"))})
@@ -95,6 +124,26 @@ class SimHoursAuth:
             await send(message)
 
         return await self.app(scope, replay, capture)
+
+    async def webhook(self, product_id, headers, body, send):
+        """World → app webhooks (approval.decided, refund.settled), signed with world.webhook_secret."""
+        secret = (kv_get(f"world:{product_id}") or {}).get("webhook_secret", "")
+        ok, why = verify_standard_webhook(secret, headers, body) if secret else (False, "unknown product")
+        store.log_event("webhook_in", {"product_id": product_id, "auth": why, "body": redact(body[:2000].decode(errors="replace"))})
+        if not ok:
+            return await _send_json(send, 401, {"error": why})
+        wid = headers.get("webhook-id", "")
+        if wid and store.get_webhook_reply(wid):
+            store.log_event("webhook_repeat", {"webhook_id": wid})
+            return await _send_json(send, 200, {"received": True, "duplicate": True})
+        if wid:
+            store.put_webhook_reply(wid, 200, [], b"")
+        try:
+            envelope = json.loads(body or b"{}")
+        except ValueError:
+            envelope = {}
+        run_in_background(handle_webhook, product_id, envelope)
+        return await _send_json(send, 200, {"received": True})
 
     @staticmethod
     def check(headers, body: bytes):
@@ -141,18 +190,14 @@ class SimHoursAuth:
 
 # ---------------------------------------------------------------- background work
 import subprocess
-from .adapter import World
-from .desk import Desk, TemporaryError, activate_version, live_version, kv_get, kv_put
+from .adapter import World, is_error
+from .desk import Desk, TemporaryError, activate_version, live_version, kv_get, kv_put, CHANGE_VERSION
+from .discovery import people_from, plan_questions, answer_text
 
 REPO_URL = os.environ.get("HARNESS_REPO_URL", "https://github.com/BiniLemma/verified-delivery-harness")
-DELIVER_BUDGET_S = float(os.environ.get("DELIVER_BUDGET_S", "90"))   # answer before the 120 s deadline
+PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")        # the tunnel address, for webhooks
+DELIVER_BUDGET_S = float(os.environ.get("DELIVER_BUDGET_S", "45"))         # the contract's deadline is 60 s
 CONV = Path(__file__).resolve().parent.parent / "conversations"
-QUESTIONS = {   # discovery for Halden Trail: one open question per person, logged to conversations/
-    "rosa": "How do you measure success for the refund desk, and which cases must always go to a person?",
-    "tomas": "What are the approval limits, fees, caps and rules for repeat refunds, and where should refunds be paid?",
-    "ivy": "Could you walk me through each return rule, and how replies to customers should be written and signed?",
-    "sam": "Which systems should the app use, and how should it handle errors, retries, approvals and duplicate events?",
-}
 
 
 def commit_sha() -> str:
@@ -170,36 +215,57 @@ def run_in_background(coro_fn, *args):
     threading.Thread(target=lambda: asyncio.run(coro_fn(*args)), daemon=True).start()
 
 
+def world_of(order_id: str) -> dict:
+    return kv_get(f"order_world:{order_id}") or {}
+
+
 async def handle_order(order_id: str):
     o = store.get_order(order_id)
-    b, w = o["body"], o["body"]["world"]
+    b, w = o["body"], world_of(order_id)
     pid = o["product_id"]
+    if not str(w.get("mcp_url", "")).startswith("https://") and not os.environ.get("ALLOW_HTTP_WORLD"):
+        # the contract check sends a synthetic world: answer for it, call nothing
+        store.set_order(order_id, "live", "contract check", "synthetic world: no world calls made")
+        return
     fw = World(w["mcp_url"], w["factory_token"])
     try:
         store.set_order(order_id, "discovering", "reading the world")
         tools = await fw.load()
         (DATA / f"world_tools_{order_id}.json").write_text(json.dumps(list(tools.values()), indent=2))
-        brief = await fw.call("world_brief")
-        (DATA / f"world_brief_{order_id}.json").write_text(json.dumps(brief, indent=2, default=str))
-        kv_put(f"world:{pid}", {"url": w["mcp_url"], "app_token": w["app_token"]})
+        kv_put(f"world:{pid}", {"url": w["mcp_url"], "app_token": w["app_token"],
+                                "webhook_secret": w.get("webhook_secret", "")})
 
         if b["kind"] == "change":
             store.set_order(order_id, "building", "applying the change order")
-            version = "2.0.0"
-            activate_version(pid, version, b["virtual_now"])
-            out = await fw.call("report_change_live", order_id=order_id, version=version, commit_sha=commit_sha())
-            store.log_event("change_live", {"order_id": order_id, "version": version, "virtual_from": b["virtual_now"], "out": out})
-            store.set_order(order_id, "live", "change live", f"version {version} serves tickets opened from {b['virtual_now']}",
-                            {"product_id": pid, "version": version, "repo_url": REPO_URL, "commit_sha": commit_sha()})
+            activate_version(pid, CHANGE_VERSION, b["virtual_now"])
+            out = await fw.call("report_change_live", order_id=order_id, version=CHANGE_VERSION, commit_sha=commit_sha())
+            store.log_event("change_live", {"order_id": order_id, "version": CHANGE_VERSION, "virtual_from": b["virtual_now"], "out": out})
+            store.set_order(order_id, "live", "change live", f"version {CHANGE_VERSION} serves tickets opened from {b['virtual_now']}",
+                            CHANGE_VERSION)
             return
 
-        # discovery: ask each person, keep every answer
+        view = await fw.call("view")
+        (DATA / f"world_view_{order_id}.json").write_text(json.dumps(view, indent=2, default=str))
+        for tool, args in (("policy_list", {}),):
+            pl = await fw.call(tool, **args)
+            (DATA / f"policy_list_{order_id}.json").write_text(json.dumps(pl, indent=2, default=str))
+            ids = []
+            for item in (pl.get("pages") or pl.get("policies") or pl.get("items") or []) if isinstance(pl, dict) else (pl or []):
+                ids.append(item.get("id") or item.get("page_id") or item.get("slug") if isinstance(item, dict) else item)
+            for pid_ in [i for i in ids if i][:5]:
+                page = await fw.call("policy_read", page_id=pid_, id=pid_, slug=pid_)
+                (DATA / f"policy_{order_id}_{str(pid_)[:40].replace('/', '_')}.json").write_text(json.dumps(page, indent=2, default=str))
+
+        # discovery: specific questions, each to the person who owns the topic
+        store.set_order(order_id, "discovering", "asking the client's people")
         CONV.mkdir(exist_ok=True)
-        log = [f"# Discovery for {b['client_name']} (order {order_id}, run {b['run_id']})\n"]
-        for person, q in QUESTIONS.items():
-            ans = await fw.call("world_ask", person_id=person, question=q)
-            log.append(f"## {person}\n\n**Q:** {q}\n\n**A:** {json.dumps(ans, default=str)}\n")
-        (CONV / f"{pid}.md").write_text("\n".join(log))
+        people = people_from(view)
+        log = [f"# Discovery for {b['client_name']} (order {order_id}, run {b['run_id']})\n",
+               "People: " + ", ".join(f"{p['name']} ({p['role']}, id {p['id']})" for p in people) + "\n"]
+        for persona, q in plan_questions(people):
+            ans = await fw.call("ask_person", persona_id=persona, question=q)
+            log.append(f"## {persona}\n\n**Q:** {q}\n\n**A:** {answer_text(ans)}\n")
+            (CONV / f"{pid}.md").write_text("\n".join(log))
 
         if os.environ.get("HOLD_BUILD"):
             store.set_order(order_id, "testing", "holding before release",
@@ -215,16 +281,22 @@ async def handle_order(order_id: str):
 async def finish_build(order_id: str):
     """Release version 1.0.0 and tell Sim Hours the build is complete, which starts the shift."""
     o = store.get_order(order_id)
-    pid, w = o["product_id"], o["body"]["world"]
+    pid, w = o["product_id"], world_of(order_id)
     fw = World(w["mcp_url"], w["factory_token"])
     await fw.load()
     store.set_order(order_id, "deploying", "starting version 1.0.0")
     activate_version(pid, "1.0.0", "")
     release = {"product_id": pid, "version": "1.0.0", "repo_url": REPO_URL, "commit_sha": commit_sha(),
                "notes": "Halden Trail refund desk, returns policy v1 (R1-R12) in plain code"}
+    if PUBLIC_BASE_URL.startswith("https://"):
+        release["webhook_url"] = f"{PUBLIC_BASE_URL}/hooks/{pid}"
+        release["endpoints"] = {"health": f"{PUBLIC_BASE_URL}/health"}
     out = await fw.call("mark_build_complete", order_id=order_id, release=release)
     store.log_event("build_complete", {"order_id": order_id, "release": release, "out": out})
-    store.set_order(order_id, "live", "live", "version 1.0.0 serving", release)
+    if is_error(out):
+        store.set_order(order_id, "failed", "release refused", json.dumps(out, default=str)[:300])
+        return out
+    store.set_order(order_id, "live", "live", "version 1.0.0 serving", "1.0.0")
     return out
 
 
@@ -243,7 +315,7 @@ async def finish_later(product_id, request_id, kind, payload, virtual_now):
 _tool_cache: dict = {}
 
 
-async def run_delivery(product_id, kind, payload, virtual_now):
+async def desk_for(product_id) -> Desk:
     wc = kv_get(f"world:{product_id}")
     if not wc:
         raise TemporaryError(f"no live world known for product {product_id}")
@@ -252,7 +324,47 @@ async def run_delivery(product_id, kind, payload, virtual_now):
         w.tools = _tool_cache[product_id]
     else:
         _tool_cache[product_id] = await w.load()
-    return await Desk(product_id, w).handle(kind, payload or {}, virtual_now)
+    return Desk(product_id, w)
+
+
+async def run_delivery(product_id, kind, payload, virtual_now):
+    return await (await desk_for(product_id)).handle(kind, payload or {}, virtual_now)
+
+
+async def handle_webhook(product_id: str, envelope: dict):
+    """World → app events. approval.decided finishes a waiting refund; others are recorded."""
+    if envelope.get("type") == "approval.decided":
+        try:
+            res = await (await desk_for(product_id)).approval(envelope, "")
+            store.log_event("webhook_approval", {"product_id": product_id, "result": res})
+        except Exception as e:
+            store.log_event("webhook_error", {"product_id": product_id, "error": repr(e)})
+
+
+def approval_poller():
+    """A backstop for webhooks: every 20 s, asks the team chat about approvals still waiting."""
+    async def once():
+        with_pending = []
+        for row in store_products():
+            if kv_get(f"pending:{row}"):
+                with_pending.append(row)
+        for pid in with_pending:
+            try:
+                await (await desk_for(pid)).poll_approvals()
+            except Exception as e:
+                store.log_event("poll_error", {"product_id": pid, "error": repr(e)})
+    while True:
+        time.sleep(20)
+        try:
+            asyncio.run(once())
+        except Exception as e:
+            store.log_event("poll_error", {"error": repr(e)})
+
+
+def store_products():
+    import sqlite3
+    c = sqlite3.connect(store._DB)
+    return [r[0] for r in c.execute("SELECT DISTINCT product_id FROM orders WHERE product_id IS NOT NULL")]
 
 
 # ---------------------------------------------------------------- the four contract tools
@@ -275,7 +387,9 @@ def submit_order(order_id: str, run_id: str, kind: str, client_name: str, reques
     """Accept an order (new_product or change). Answers at once; the work runs in the background."""
     pid = product_id or f"p-{uuid.uuid5(uuid.NAMESPACE_URL, run_id + ':' + client_name).hex[:10]}"
     body = {"order_id": order_id, "run_id": run_id, "kind": kind, "client_name": client_name, "request_text": request_text,
-            "world": world, "virtual_now": virtual_now, "product_id": pid, "model_gateway": model_gateway}
+            "world": {"mcp_url": (world or {}).get("mcp_url"), "expires_at": (world or {}).get("expires_at")},
+            "virtual_now": virtual_now, "product_id": pid}
+    kv_put(f"order_world:{order_id}", world or {}, only_if_new=True)       # tokens live only in desk.db
     new = store.put_order(order_id, body, pid)
     store.log_event("submit_order", {k: v for k, v in body.items() if k != "world"} | {"new": new})
     if new:
@@ -290,8 +404,11 @@ def order_status(order_id: str) -> dict[str, Any]:
     if not o:
         return {"state": "failed", "stage": "unknown", "note": "no such order"}
     out = {"state": o["state"], "stage": o["stage"] or "", "note": o["note"] or ""}
-    if o["release"]:                                   # only once there is one; never null
-        out["release"] = o["release"]
+    rel = o["release"]
+    if isinstance(rel, dict):
+        rel = rel.get("version")
+    if rel:                                            # the version string, e.g. "1.0.0"; never null
+        out["release"] = str(rel)
     return out
 
 
@@ -318,7 +435,7 @@ async def deliver(product_id: str, request_id: str, kind: str, virtual_now: str,
     try:
         res = await asyncio.wait_for(run_delivery(product_id, kind, payload, virtual_now), DELIVER_BUDGET_S)
         result = {"request_id": request_id, "status": res["status"], "served_by_version": res.get("served_by_version", version),
-                  "summary": res["summary"]}
+                  "summary": str(res["summary"])[:2000]}
     except (TemporaryError, asyncio.TimeoutError, Exception) as e:
         store.log_event("deliver_deferred", {"request_id": request_id, "error": repr(e)})
         run_in_background(finish_later, product_id, request_id, kind, payload, virtual_now)
@@ -335,4 +452,6 @@ app = SimHoursAuth(mcp.streamable_http_app())
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8000"))
     print(f"Front door on http://0.0.0.0:{port}/mcp  (secret {'set' if SECRET else 'NOT set: setup mode'})")
+    print(f"Webhooks at {PUBLIC_BASE_URL or '(PUBLIC_BASE_URL not set: approvals are checked by polling only)'}/hooks/<product>")
+    threading.Thread(target=approval_poller, daemon=True).start()
     uvicorn.run(app, host="0.0.0.0", port=port, log_level="info")

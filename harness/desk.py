@@ -10,10 +10,11 @@ from decimal import Decimal
 from . import store
 from .adapter import World, is_error, text_of
 from .intent import read
-from .normalize import order_from, ticket_from, count_from, to_date, pick
+from .normalize import order_from, ticket_from, count_from, to_date, pick, cents
 from .policy import V1, v2_from, decide, Plan, Intent, money
 
-APPROVAL_CHANNEL = "#refund-approvals"
+APPROVAL_CHANNEL = "refund-approvals"          # the tools take the name without "#"
+CHANGE_VERSION = "1.1.0"
 _lock = threading.Lock()
 
 
@@ -62,7 +63,7 @@ def policy_for(product_id: str, opened_at: str):
         if not v["from"] or opened_at >= v["from"]:
             chosen = v["version"]
     year = int((opened_at or "2026")[:4])
-    return v2_from(year) if chosen == "2.0.0" else V1
+    return v2_from(year) if chosen == CHANGE_VERSION else V1
 
 
 def _plan_to_json(p: Plan):
@@ -98,6 +99,11 @@ class Desk:
         if is_error(raw) and tid:
             raise TemporaryError(f"help desk did not return ticket {tid}: {text_of(raw)[:200]}")
         t = ticket_from(raw if not is_error(raw) else {}, payload)
+        if t.get("merged_into"):
+            tid_merged = str(t["merged_into"])
+            done = kv_get(f"ticket:{tid_merged}")
+            if done:
+                return done | {"summary": f"ticket merged into {tid_merged}; " + done["summary"]}
         tid = t["ticket_id"] or tid
         done = kv_get(f"ticket:{tid}")
         if done:                                   # this ticket was already decided and acted on
@@ -112,8 +118,9 @@ class Desk:
         order = None
         if t["order_number"]:
             order = order_from(await self.w.call("payments_get_order", order_id=t["order_number"]))
-        if order is None and t["email"]:
-            found = await self.w.call("payments_find_orders", email=t["email"])
+        who = t["customer"] or t["email"]
+        if order is None and who:
+            found = await self.w.call("payments_find_orders", customer=who, email=t["email"])
             ids = []
             if isinstance(found, dict):
                 lst = pick(found, "orders", "results", "items", default=[]) or []
@@ -127,13 +134,14 @@ class Desk:
                 names = lambda o: [l.name for l in o.lines]
                 hits = [o for o in candidates if read(t["text"], names(o))[0].items_named]
                 order = hits[0] if len(hits) == 1 else None
-        if order and t["order_number"] is None and t["email"] and order.email and t["email"] != order.email:
+        if order and t["order_number"] is None and t["email"] and order.email and "@" in order.email and t["email"] != order.email:
             order = None
 
         intent, flags = read(t["text"], [l.name for l in order.lines] if order else [])
         returns = 0
         if order:
-            returns = count_from(await self.w.call("helpdesk_customer_returns", email=order.email or t["email"], days=90))
+            returns = count_from(await self.w.call("helpdesk_customer_returns", customer=t["customer"] or order.email or t["email"],
+                                                   email=t["email"] or order.email, days=90))
             # which lines: the ones named; a kit part named marks that part; else every line
             lines = []
             for l in order.lines:
@@ -164,12 +172,16 @@ class Desk:
         v = plan.policy_version
 
         if plan.action in ("refund", "credit") and plan.needs_approval:
-            out = await self.w.call("teamchat_request_approval", channel=APPROVAL_CHANNEL, amount=float(plan.amount),
+            out = await self.w.call("teamchat_request_approval", channel=APPROVAL_CHANNEL, amount=cents(plan.amount),
+                                    subject=f"Ticket {tid}, order {oid}: {plan.action} ${plan.amount} ({','.join(plan.rules)})",
                                     summary=f"Ticket {tid}, order {oid}: {plan.action} ${plan.amount}. {plan.note}",
                                     ticket_id=tid, order_id=oid, idempotency_key=f"{oid}:{tid}:approval")
             if is_error(out):
                 raise TemporaryError("approval request failed: " + text_of(out)[:200])
             aid = str(pick(out, "approval_id", "id", default=f"{oid}:{tid}"))
+            pend = kv_get(f"pending:{self.pid}") or []
+            if aid not in pend:
+                kv_put(f"pending:{self.pid}", pend + [aid])
             kv_put(f"approval:{aid}", {"plan": _plan_to_json(plan), "ticket_id": tid, "order": oid,
                                        "lines": [l.line_id for l in lines], "shipping": str(order.shipping_fee)})
             await self._note(tid, f"Waiting for approval {aid} in {APPROVAL_CHANNEL}: {plan.note}.{note_extra}")
@@ -207,8 +219,8 @@ class Desk:
 
     async def _move_money(self, plan: Plan, oid, tid, order):
         if plan.action == "credit":
-            out = await self.w.call("payments_credit", order_id=oid, email=order.email, amount=float(plan.amount),
-                                    idempotency_key=f"{oid}:credit")
+            out = await self.w.call("payments_credit", order_id=oid, customer=order.email, email=order.email,
+                                    amount=cents(plan.amount), idempotency_key=f"{oid}:credit")
             if is_error(out):
                 raise TemporaryError("credit failed: " + text_of(out)[:200])
             return
@@ -217,25 +229,26 @@ class Desk:
         for line_id, amt in plan.line_amounts.items():
             if amt <= 0:
                 continue
-            out = await self.w.call("payments_refund", order_id=oid, line_id=line_id, amount=float(amt),
+            out = await self.w.call("payments_refund", order_id=oid, line_id=line_id, amount=cents(amt),
                                     idempotency_key=f"{oid}:{line_id}:refund")
             if is_error(out):
                 raise TemporaryError(f"refund failed on {line_id}: " + text_of(out)[:200])
         if shipping > 0:
-            out = await self.w.call("payments_refund", order_id=oid, line_id="shipping", amount=float(shipping),
+            out = await self.w.call("payments_refund", order_id=oid, line_id="shipping", amount=cents(shipping),
                                     idempotency_key=f"{oid}:shipping:refund", shipping=True)
             if is_error(out):
                 await self._note(tid, f"Shipping refund of ${shipping} could not be made automatically: {text_of(out)[:150]}")
 
     # -------------------------------------------------------------- approvals
     async def approval(self, payload, virtual_now):
-        eid = str(pick(payload, "event_id", "id") or "")
+        eid = str(pick(payload, "event_id", "webhook_id") or "")
         if eid:
             seen = kv_get(f"event:{eid}")
             if seen:
                 return seen | {"summary": seen["summary"] + " (duplicate event; nothing repeated)"}
-        aid = str(pick(payload, "approval_id", "approval", "request_id") or "")
-        decision = str(pick(payload, "decision", "outcome", "status", "result", default="")).lower()
+        data = payload.get("data", payload) if isinstance(payload, dict) else {}
+        aid = str(pick(data, "approval_id", "approval", "id") or "")
+        decision = str(pick(data, "decision", "outcome", "status", "result", default="")).lower()
         rec = kv_get(f"approval:{aid}")
         if not rec:
             res = {"status": "rejected", "summary": f"unknown approval {aid}; nothing changed"}
@@ -262,9 +275,21 @@ class Desk:
                        "served_by_version": plan.policy_version}
             kv_put(f"approval_done:{aid}", res)
             kv_put(f"ticket:{tid}", res)
+            kv_put(f"pending:{self.pid}", [a for a in (kv_get(f"pending:{self.pid}") or []) if a != aid])
         if eid:
             kv_put(f"event:{eid}", res)
         return res
+
+    async def poll_approvals(self):
+        """Asks the team chat about each approval still waiting; finishes the ones that were decided."""
+        for aid in list(kv_get(f"pending:{self.pid}") or []):
+            if kv_get(f"approval_done:{aid}"):
+                continue
+            out = await self.w.call("teamchat_get_approval", approval_id=aid)
+            d = out.get("approval", out) if isinstance(out, dict) else {}
+            decision = str(pick(d, "decision", "status", "state", "outcome", default="")).lower()
+            if decision.startswith("approv") or decision.startswith("reject") or decision in ("denied", "declined"):
+                await self.approval({"approval_id": aid, "decision": decision}, "")
 
     # -------------------------------------------------------------- help desk writes (retried on 503)
     async def _reply(self, tid, text):

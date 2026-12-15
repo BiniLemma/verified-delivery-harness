@@ -28,6 +28,15 @@ mcp = FastMCP(
 
 
 # ---------------------------------------------------------------- auth (ASGI middleware)
+import re as _re
+_TOKEN = _re.compile(r'("(?:factory_token|app_token|key|api_key|secret)"\s*:\s*")[^"]*(")')
+
+
+def redact(text: str) -> str:
+    """Keeps run tokens and keys out of the records."""
+    return _TOKEN.sub(r"\1[REDACTED]\2", text)
+
+
 class SimHoursAuth:
     """Checks the bearer secret and the HMAC signature on the raw body before MCP sees it."""
 
@@ -46,7 +55,7 @@ class SimHoursAuth:
         headers = {k.decode().lower(): v.decode() for k, v in scope["headers"]}
         ok, why = self.check(headers, body)
         store.log_event("http_in", {"path": scope.get("path"), "method": scope.get("method"), "auth": why,
-                                    "body": body[:4000].decode(errors="replace")})
+                                    "body": redact(body[:4000].decode(errors="replace"))})
         if not ok:
             await send({"type": "http.response.start", "status": 401, "headers": [(b"content-type", b"application/json")]})
             await send({"type": "http.response.body", "body": json.dumps({"error": why}).encode()})

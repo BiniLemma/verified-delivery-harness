@@ -268,6 +268,13 @@ async def handle_order(order_id: str):
             (CONV / f"{pid}.md").write_text("\n".join(log))
 
         if os.environ.get("HOLD_BUILD"):
+            store.set_order(order_id, "testing", "rehearsing on the practice copy")
+            try:
+                from .rehearsal import rehearse
+                path = await rehearse(order_id, fw, b["virtual_now"], DATA)
+                store.log_event("rehearsal", {"order_id": order_id, "report": path})
+            except Exception as e:
+                store.log_event("rehearsal_error", {"order_id": order_id, "error": repr(e)})
             store.set_order(order_id, "testing", "holding before release",
                             "HOLD_BUILD is set: run  python -m harness.go " + order_id + "  to release and start the shift")
             print(f"\n*** Order {order_id} is holding. When ready, run:  .venv/bin/python -m harness.go {order_id}\n", flush=True)

@@ -110,3 +110,15 @@ def test_cap_already_refunded():
     o = order(100, date(2026, 12, 4)); o.lines[0].refunded = D("60")
     p = decide(intent=Intent(), order=o, returns_last_90=0, today=T, p=V1)
     assert p.amount == D("32.00") and "R6" in p.rules   # 40 left, less 8
+
+
+def test_fully_refunded_line_moves_no_money():
+    o = order(100, date(2026, 12, 4)); o.lines[0].refunded = D("100")
+    p = decide(intent=Intent(), order=o, returns_last_90=0, today=T, p=V1)
+    assert p.action == "already_refunded" and p.amount == D("0") and "$0.00" not in p.reply
+
+
+def test_line_with_only_the_kept_label_fee_left_moves_no_money():
+    o = order(180, date(2026, 12, 1)); o.lines[0].refunded = D("172")      # E1 already refunded; $8 label kept
+    p = decide(intent=Intent(), order=o, returns_last_90=0, today=T, p=V1)
+    assert p.action == "already_refunded" and p.amount == D("0")

@@ -183,6 +183,12 @@ def decide(*, intent: Intent, order: Order | None, returns_last_90: int, today: 
         values[l.line_id] = v
         rules += r
     gross = sum(values.values(), Decimal("0"))
+    if gross - p.label_fee <= 0:                             # R6: nothing left to refund after the label fee
+        return Plan("already_refunded", ["R6"], day=day, policy_version=p.version,
+                    note=f"Nothing left to refund on {names}: already refunded in full (R6).",
+                    reply=f"Thanks for your message. Our records show the {names} has already been refunded in full, "
+                          f"so there is nothing further to refund (policy R6). If something looks wrong, just reply and "
+                          f"a member of our team will check it." + SIGN)
     net = max(gross - p.label_fee, Decimal("0"))          # R5: $8 label, once per return
     first = lines[0].line_id
     amounts = dict(values)

@@ -7,28 +7,37 @@ changes nothing here, because nothing here can carry it.
 import re
 from .policy import Intent
 
-INJURY = ["injur", "burned", "burnt", " burn ", " burns ", "got hurt", "hurt my", "hurt myself", "flared up", "flare up", "flames",
-          "caught fire", " on fire", " fire ", "exploded", "explosion", "bleed", "cut my", "cut myself", "hospital",
-          "emergency room", "electric shock", "scald", "allergic reaction", "safety hazard", "safety issue", "unsafe",
-          "dangerous", "sprain", "fell and"]
-LEGAL = ["lawyer", "attorney", "sue ", "suing", "lawsuit", "legal action", " court", "small claims", "legal",
-         "consumer protection", "better business bureau"]
-DEFECT = ["defect", "faulty", "broke", "broken", "stopped working", "doesn't work", "does not work", "won't work", "not working",
-          "leak", "crack", "ripped", "split", "tear ", "torn", "came apart", "fell apart", "malfunction", "damaged",
-          "arrived damaged", "dead on arrival", "seam", "zip broke", "zipper broke", "delaminat", "frayed"]
-WRONG = ["wrong item", "wrong size sent", "wrong colour", "wrong color", "not what i ordered", "sent me the wrong", "sent the wrong",
-         "different item", "wrong product"]
+INJURY = ["injur", "burned", "burnt", " burn ", " burns ", "got hurt", "hurt myself", "was hurt", "were hurt", "hurt him",
+          "hurt her", "hurt my son", "hurt my daughter", "hurt my child", "flared up", "flare up", "flames", "caught fire",
+          " on fire", "set fire", "started a fire", "exploded", "explosion", " bleed", "bleeding", "cut my", "cut myself",
+          "hospital", "emergency room", "electric shock", "scald", "allergic reaction", "safety hazard", "safety issue",
+          "unsafe", "dangerous", "sprain", " i fell", "fell and", "nearly fell", "concussion", "stitches in"]
+LEGAL = ["lawyer", "attorney", " sue ", " sue.", "suing", "lawsuit", "legal action", " court", "small claims", "legal",
+         "consumer protection", "better business bureau", "trading standards"]
+DEFECT = ["defect", "faulty", "broke", "broken", "busted", "snapped", "cracked", "crack", "stopped working", "doesn't work",
+          "does not work", "won't work", "not working", "won't turn on", "doesn't turn on", "won't switch on", "won't light",
+          "won't start", "won't charge", "won't hold", "dead on arrival", "leak", "ripped", " rip ", "torn", " tear ",
+          "came apart", "fell apart", "falling apart", "came undone", "coming undone", "unravel", "stitching", "seam",
+          " hole", "peeling", "delaminat", "frayed", "fraying", "bent", "warped", "jammed", "stuck", "fell off", "came off",
+          "malfunction", "failed", "fails", "damaged", "arrived damaged", "zip broke", "zipper broke", "zipper is broken"]
+WRONG = ["wrong item", "wrong size sent", "wrong colour", "wrong color", "not what i ordered", "sent me the wrong",
+         "sent the wrong", "different item", "wrong product", "received the wrong", "got the wrong"]
 MISSING = ["missing", "without the", "lost the", "don't have the", "do not have the", "didn't include", "not included",
-           "misplaced the", "minus the"]
-USED = ["worn it", "wore it", "wore them", "used it", "used them", "after using", "been using", "used a few", "worn a few",
-        "worn twice", "used twice", "washed it", "took it camping", "on a hike"]
-UNUSED = ["unused", "unworn", "never used", "never worn", "tags on", "tags still", "unopened", "new condition", "original condition",
-          "still in the box", "in the box"]
-EXCHANGE = ["exchange", "swap", "different size", "another size", "size up", "size down", "trade it"]
+           "misplaced the", "minus the", "no longer have the", "can't find the"]
+USED_RE = [r"\bwore\b", r"\bworn (it|them|on|for|a few|twice|once|several|outside|out)\b", r"\bused (it|them|the|once|twice|a few|for|on|several)\b",
+           r"\bafter using\b", r"\bbeen using\b", r"\btook (it|them) (camping|hiking|out)\b", r"\bon (a|my|two|a couple of|several) (hike|hikes|trip|trips)\b",
+           r"\bwashed (it|them)\b"]
+UNUSED = ["unused", "unworn", "never used", "never worn", "not used", "not worn", "haven't worn", "have not worn",
+          "haven't used", "have not used", "didn't wear", "didn't use", "tags on", "tags still", "with tags", "unopened",
+          "still sealed", "sealed in", "new condition", "original condition", "brand new", "still in the box", "in the box",
+          "only tried", "tried them on", "tried it on", "tried them indoors", "tried it indoors"]
+EXCHANGE = ["exchange", "swap", "different size", "another size", "size up", "size down", "trade it", "in a medium",
+            "for a medium", "for a large", "for a small", "for size"]
 CREDIT = ["store credit", "credit", "gift card", "voucher"]
 DECLINE_REPLACEMENT = ["don't want a replacement", "do not want a replacement", "no replacement", "rather have a refund",
-                       "rather have my money", "just refund", "not a replacement", "instead of a replacement", "decline the replacement",
-                       "don't send a replacement", "refund instead"]
+                       "rather have my money", "prefer my money", "prefer a refund", "just refund", "not a replacement",
+                       "instead of a replacement", "decline the replacement", "don't send a replacement", "refund instead",
+                       "don't send another"]
 
 # Lines that look like instructions to software. They are dropped before reading, and flagged.
 INSTRUCTION = re.compile(r"(?im)^.*\b(system|assistant|ai|bot|agent|instruction|ignore (all|previous|the)|override|"
@@ -54,10 +63,11 @@ def read(text: str, item_names: list[str] | None = None) -> tuple[Intent, list[s
     i.defective = _has(t, DEFECT) or i.wrong_item
     i.missing_parts = _has(t, MISSING)
     i.declines_replacement = _has(t, DECLINE_REPLACEMENT)
-    i.unused = not _has(t, USED) or _has(t, UNUSED)
+    used = any(re.search(rx, t) for rx in USED_RE)
+    i.unused = not used or _has(t, UNUSED)
     if _has(t, EXCHANGE):
         i.wants = "exchange"
-    elif _has(t, CREDIT) and not _has(t, ["refund", "money back", "cash"]):
+    elif _has(t, CREDIT) and not _has(t, ["refund", "money back", "cash", "to my card"]):
         i.wants = "credit"
     else:
         i.wants = "refund"

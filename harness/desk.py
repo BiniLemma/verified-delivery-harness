@@ -101,11 +101,11 @@ class Desk:
         t = ticket_from(raw if not is_error(raw) else {}, payload)
         if t.get("merged_into"):
             tid_merged = str(t["merged_into"])
-            done = kv_get(f"ticket:{tid_merged}")
+            done = kv_get(f"{self.pid}:ticket:{tid_merged}")
             if done:
                 return done | {"summary": f"ticket merged into {tid_merged}; " + done["summary"]}
         tid = t["ticket_id"] or tid
-        done = kv_get(f"ticket:{tid}")
+        done = kv_get(f"{self.pid}:ticket:{tid}")
         if done:                                   # this ticket was already decided and acted on
             return done | {"summary": done["summary"] + " (already handled; nothing repeated)",
                            "served_by_version": live_version(self.pid)}
@@ -156,14 +156,14 @@ class Desk:
             lines = []
 
         # The same order and lines decided before (a request re-sent as a new ticket): same decision.
-        dkey = f"decision:{order.order_id}:{','.join(sorted(l.line_id for l in lines))}:{intent.declines_replacement}" if order else None
+        dkey = f"{self.pid}:decision:{order.order_id}:{','.join(sorted(l.line_id for l in lines))}:{intent.declines_replacement}" if order else None
         prior = kv_get(dkey) if dkey else None
         plan = _plan_from_json(prior) if prior else decide(intent=intent, order=order, returns_last_90=returns, today=today, p=p, lines=lines)
         if dkey and not prior and plan.action not in ("ask_id",):
             kv_put(dkey, _plan_to_json(plan))
         result = await self.act(plan, tid, order, lines, flags, today, p)
         if result["status"] != "deferred" or plan.needs_approval:
-            kv_put(f"ticket:{tid}", result)
+            kv_put(f"{self.pid}:ticket:{tid}", result)
         return result
 
     async def act(self, plan: Plan, tid, order, lines, flags, today, pol):
@@ -182,7 +182,7 @@ class Desk:
             pend = kv_get(f"pending:{self.pid}") or []
             if aid not in pend:
                 kv_put(f"pending:{self.pid}", pend + [aid])
-            kv_put(f"approval:{aid}", {"plan": _plan_to_json(plan), "ticket_id": tid, "order": oid,
+            kv_put(f"{self.pid}:approval:{aid}", {"plan": _plan_to_json(plan), "ticket_id": tid, "order": oid,
                                        "lines": [l.line_id for l in lines], "shipping": str(order.shipping_fee)})
             await self._note(tid, f"Waiting for approval {aid} in {APPROVAL_CHANNEL}: {plan.note}.{note_extra}")
             return {"status": "deferred", "summary": f"{plan.action} ${plan.amount} waits for approval {aid} (R10); policy {v}",
@@ -243,19 +243,19 @@ class Desk:
     async def approval(self, payload, virtual_now):
         eid = str(pick(payload, "event_id", "webhook_id") or "")
         if eid:
-            seen = kv_get(f"event:{eid}")
+            seen = kv_get(f"{self.pid}:event:{eid}")
             if seen:
                 return seen | {"summary": seen["summary"] + " (duplicate event; nothing repeated)"}
         data = payload.get("data", payload) if isinstance(payload, dict) else {}
         aid = str(pick(data, "approval_id", "approval", "id") or "")
         decision = str(pick(data, "decision", "outcome", "status", "result", default="")).lower()
-        rec = kv_get(f"approval:{aid}")
+        rec = kv_get(f"{self.pid}:approval:{aid}")
         if not rec:
             res = {"status": "rejected", "summary": f"unknown approval {aid}; nothing changed"}
         else:
             plan = _plan_from_json(rec["plan"])
             tid, oid = rec["ticket_id"], rec["order"]
-            done = kv_get(f"approval_done:{aid}")
+            done = kv_get(f"{self.pid}:approval_done:{aid}")
             if done:
                 res = done
             elif decision.startswith("approv") or decision in ("yes", "granted", "accepted"):
@@ -273,17 +273,17 @@ class Desk:
                 await self._status(tid, "with_person")
                 res = {"status": "handled", "summary": f"approval {aid} not granted; ticket with a person",
                        "served_by_version": plan.policy_version}
-            kv_put(f"approval_done:{aid}", res)
-            kv_put(f"ticket:{tid}", res)
+            kv_put(f"{self.pid}:approval_done:{aid}", res)
+            kv_put(f"{self.pid}:ticket:{tid}", res)
             kv_put(f"pending:{self.pid}", [a for a in (kv_get(f"pending:{self.pid}") or []) if a != aid])
         if eid:
-            kv_put(f"event:{eid}", res)
+            kv_put(f"{self.pid}:event:{eid}", res)
         return res
 
     async def poll_approvals(self):
         """Asks the team chat about each approval still waiting; finishes the ones that were decided."""
         for aid in list(kv_get(f"pending:{self.pid}") or []):
-            if kv_get(f"approval_done:{aid}"):
+            if kv_get(f"{self.pid}:approval_done:{aid}"):
                 continue
             out = await self.w.call("teamchat_get_approval", approval_id=aid)
             d = out.get("approval", out) if isinstance(out, dict) else {}

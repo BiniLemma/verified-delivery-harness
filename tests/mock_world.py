@@ -165,6 +165,10 @@ def teamchat_get_approval(approval_id: str) -> dict:
     a = S["approvals"][approval_id]; return {"approval_id": approval_id, "decision": a["decision"] or "pending"}
 
 @srv.tool()
+def helpdesk_search(query: str = "", status: str = "", limit: int = 50) -> dict:
+    return {"tickets": [{"ticket_id": t, "order_id": (None if t == "T6" else "HT-" + str(1000 + int(t[1:])))} for t in TEXT]}
+
+@srv.tool()
 def mock_state() -> dict:
     return json.loads(json.dumps(S, default=str))
 

@@ -30,8 +30,10 @@ export PUBLIC_BASE_URL=https://<tunnel-host>              # where the world send
 ```
 
 Expose it with `cloudflared tunnel --url http://localhost:8000` and register `https://<tunnel-host>/mcp` under
-My agents → Endpoints with contract `factory@1.0.0`. With `HOLD_BUILD=1` the harness stops after discovery;
-`python -m harness.go <order_id>` releases it. `python -m harness.show 30` prints the last 30 events, and
+My agents → Endpoints with contract `factory@1.0.0`. With `HOLD_BUILD=1` the harness stops after discovery and
+first **rehearses** on the practice copy: it decides every practice ticket using only reading tools and writes
+`data/rehearsal_<order>.md` (each ticket's words, the decision, and the calls it would have made; nothing is sent).
+`python -m harness.go <order_id>` then releases it. `python -m harness.show 30` prints the last 30 events, and
 `./scripts_export.sh` packs `data/` and `conversations/` for review (run tokens and secrets are never in them).
 
 ## How it follows the Factory guide

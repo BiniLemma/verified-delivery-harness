@@ -4,7 +4,7 @@ Tools: describe, submit_order, order_status, deliver.
 Every call from Sim Hours carries `Authorization: Bearer <secret>` and
 `X-SimHours-Signature: t=<unix>,v1=<hex HMAC-SHA256 of "<t>.<raw body>">`; both are checked here.
 """
-import asyncio, hashlib, hmac, json, os, threading, time, uuid
+import asyncio, base64, hashlib, hmac, json, os, threading, time, uuid
 from typing import Any
 from pathlib import Path
 
@@ -74,21 +74,45 @@ class SimHoursAuth:
 
     @staticmethod
     def check(headers, body: bytes):
+        """Accepts a call signed either way Sim Hours may sign it:
+        1. the brief's scheme: X-SimHours-Signature: t=<unix>,v1=<hex HMAC-SHA256 of "<t>.<body>">;
+        2. Standard Webhooks: webhook-id, webhook-timestamp, webhook-signature: v1,<base64 HMAC-SHA256 of "<id>.<ts>.<body>">.
+        The key is the registration secret; a "whsec_" secret is also tried as its base64-decoded bytes.
+        A bearer token, when sent, must equal the secret."""
         if not SECRET:
             return True, "setup mode: no SIMHOURS_SECRET set, call accepted and logged"
-        if headers.get("authorization", "") != f"Bearer {SECRET}":
-            return False, "bad or missing bearer secret"
+        auth = headers.get("authorization", "")
+        if auth and auth != f"Bearer {SECRET}":
+            return False, "bad bearer secret"
+        keys = [SECRET.encode()]
+        if SECRET.startswith("whsec_"):
+            try:
+                keys.append(base64.b64decode(SECRET[len("whsec_"):]))
+            except Exception:
+                pass
+        now = time.time()
         sig = headers.get("x-simhours-signature", "")
-        parts = dict(p.split("=", 1) for p in sig.split(",") if "=" in p)
-        t, v1 = parts.get("t", ""), parts.get("v1", "")
-        if not t.isdigit() or not v1:
+        if sig:
+            parts = dict(p.split("=", 1) for p in sig.split(",") if "=" in p)
+            t, v1 = parts.get("t", ""), parts.get("v1", "")
+            if t.isdigit() and v1:
+                if abs(now - int(t)) > MAX_SKEW:
+                    return False, "stale signature (check the clock: date -u)"
+                for k in keys:
+                    if hmac.compare_digest(hmac.new(k, f"{t}.".encode() + body, hashlib.sha256).hexdigest(), v1):
+                        return True, "ok (x-simhours-signature)"
+        wid, wts, wsig = headers.get("webhook-id", ""), headers.get("webhook-timestamp", ""), headers.get("webhook-signature", "")
+        if wid and wts.isdigit() and wsig:
+            if abs(now - int(wts)) > MAX_SKEW:
+                return False, "stale signature (check the clock: date -u)"
+            for k in keys:
+                want = base64.b64encode(hmac.new(k, f"{wid}.{wts}.".encode() + body, hashlib.sha256).digest()).decode()
+                for given in wsig.split():
+                    if given.startswith("v1,") and hmac.compare_digest(given[3:], want):
+                        return True, "ok (standard webhooks)"
+        if not sig and not wsig:
             return False, "missing signature"
-        if abs(time.time() - int(t)) > MAX_SKEW:
-            return False, "stale signature"
-        want = hmac.new(SECRET.encode(), f"{t}.".encode() + body, hashlib.sha256).hexdigest()
-        if not hmac.compare_digest(want, v1):
-            return False, "signature mismatch"
-        return True, "ok"
+        return False, "signature mismatch"
 
 
 # ---------------------------------------------------------------- background work

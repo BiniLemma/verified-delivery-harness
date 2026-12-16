@@ -81,12 +81,18 @@ def order_from(raw) -> Order | None:
     if not oid:
         return None
     lines, ship_fee = [], None
-    for i, l in enumerate(pick(o, "lines", "items", "line_items", default=[]) or []):
+    raw_lines = pick(o, "lines", "items", "line_items", default=[]) or []
+    if isinstance(raw_lines, dict):               # Sim Hours sends {"L1": {...}, "SHIP": {...}}
+        raw_lines = [({"line_id": k} | v) if isinstance(v, dict) else {"line_id": k} for k, v in raw_lines.items()]
+    for i, l in enumerate(raw_lines):
         if str(pick(l, "line_id", "id", default="")).upper() == "SHIP":     # the shipping fee is the line SHIP
             ship_fee = dollars(pick(l, "paid", "price_paid", "amount", default=0))
             continue
         parts = []
-        for p in (pick(l, "kit_parts", "parts", "components", default=[]) or []):
+        kp = pick(l, "kit_parts", "parts", "components", default=[]) or []
+        if isinstance(kp, dict):
+            kp = [({"name": k} | v) if isinstance(v, dict) else {"name": k, "list_price": v} for k, v in kp.items()]
+        for p in kp:
             parts.append({"name": str(pick(p, "name", "title", "part", "sku", default="")),
                           "list_price": dollars(pick(p, "list_price", "price", "list", default=0))})
         paid = dollars(pick(l, "paid", "price_paid", "amount_paid", "price", "total", default=0))

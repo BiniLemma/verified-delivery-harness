@@ -91,7 +91,9 @@ class SimHoursAuth:
             return
 
         # A repeated webhook-id gets the first answer again, and nothing runs twice.
-        wid = headers.get("webhook-id", "")
+        # On /mcp the tools are idempotent themselves (order_id / request_id), and a stored HTTP body would carry the
+        # first call's JSON-RPC id, which is a protocol error for the repeat. So replay at this level only elsewhere.
+        wid = headers.get("webhook-id", "") if not path.startswith("/mcp") else ""
         if wid:
             prior = store.get_webhook_reply(wid)
             if prior:
@@ -321,6 +323,10 @@ async def finish_later(product_id, request_id, kind, payload, virtual_now):
         try:
             res = await run_delivery(product_id, kind, payload, virtual_now)
             store.log_event("deliver_finished_later", {"request_id": request_id, "result": res})
+            if res.get("status") != "deferred":
+                store.update_delivery(request_id, {"request_id": request_id, "status": res["status"],
+                                                   "served_by_version": res.get("served_by_version"),
+                                                   "summary": str(res["summary"])[:2000]})
             return
         except Exception as e:
             store.log_event("deliver_retry_failed", {"request_id": request_id, "error": repr(e)})
@@ -433,6 +439,20 @@ _inflight: dict[str, asyncio.Event] = {}
 async def deliver(product_id: str, request_id: str, kind: str, virtual_now: str, payload: dict | None = None) -> dict[str, Any]:
     """Pass one live request to the product's live version. The same request_id twice returns the first result."""
     first = store.get_delivery(request_id)
+    if first and first.get("status") == "deferred" and request_id not in _inflight:
+        # "deferred" was a promise, not an answer: try to finish now (all world actions are idempotent).
+        try:
+            res = await asyncio.wait_for(run_delivery(product_id, kind, payload, virtual_now), DELIVER_BUDGET_S)
+            final = {"request_id": request_id, "status": res["status"],
+                     "served_by_version": res.get("served_by_version", first.get("served_by_version")),
+                     "summary": str(res["summary"])[:2000]}
+            if final["status"] != "deferred":
+                store.update_delivery(request_id, final)
+            store.log_event("deliver_repeat_finished", {"request_id": request_id, "result": final})
+            return final
+        except Exception as e:
+            store.log_event("deliver_repeat_still_deferred", {"request_id": request_id, "error": repr(e)})
+            return first
     if first:
         store.log_event("deliver_repeat", {"request_id": request_id})
         return first

@@ -67,6 +67,13 @@ def put_delivery(request_id: str, product_id: str, kind: str, payload, result: d
         return result
 
 
+def update_delivery(request_id: str, result: dict) -> None:
+    """Replace a stored "deferred" answer with the final one, once the work has finished."""
+    with _lock, _conn() as c:
+        c.execute("UPDATE deliveries SET result=?, served_by=? WHERE request_id=? AND result LIKE '%\"deferred\"%'",
+                  (json.dumps(result), result.get("served_by_version"), request_id))
+
+
 def get_webhook_reply(webhook_id: str):
     with _lock, _conn() as c:
         r = c.execute("SELECT status, headers, body FROM webhook_replies WHERE webhook_id=?", (webhook_id,)).fetchone()

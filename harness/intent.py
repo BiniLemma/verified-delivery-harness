@@ -14,7 +14,7 @@ INJURY = ["injur", "burned", "burnt", " burn ", " burns ", "got hurt", "hurt mys
           "unsafe", "dangerous", "sprain", " i fell", "fell and", "nearly fell", "concussion", "stitches in"]
 LEGAL = ["lawyer", "attorney", " sue ", " sue.", "suing", "lawsuit", "legal action", " court", "small claims", "legal",
          "consumer protection", "better business bureau", "trading standards"]
-DEFECT = ["defect", "faulty", "broke", "broken", "busted", "snapped", "cracked", "crack", "stopped working", "doesn't work",
+DEFECT = ["defect", "faulty", "split", "splitting", "sole came", "sole is coming", "unglued", "came unstuck", "separated", "separating", "detached", "gave out", "zipper broke", "zip broke", "malfunction", "broke", "broken", "busted", "snapped", "cracked", "crack", "stopped working", "doesn't work",
           "does not work", "won't work", "not working", "won't turn on", "doesn't turn on", "won't switch on", "won't light",
           "won't start", "won't charge", "won't hold", "dead on arrival", "leak", "ripped", " rip ", "torn", " tear ",
           "came apart", "fell apart", "falling apart", "came undone", "coming undone", "unravel", "stitching", "seam",

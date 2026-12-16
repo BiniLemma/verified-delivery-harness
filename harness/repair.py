@@ -15,7 +15,11 @@ async def main(pid):
     vnow = {}
     for (b,) in c.execute("SELECT body FROM events WHERE kind='deliver'"):
         e = json.loads(b); vnow[e.get("request_id")] = e.get("virtual_now")
-    print(f"{len(redo)} tickets to re-decide")
+    done = set()
+    for (b,) in c.execute("SELECT body FROM events WHERE kind='repair'"):
+        done.add(json.loads(b).get("request_id"))
+    redo = [x for x in redo if x[0] not in done]          # never re-decide a ticket twice
+    print(f"{len(redo)} tickets to re-decide ({len(done)} already repaired, skipped)")
     d = _db()
     for rid, payload, res in redo:
         tid = str(payload.get("ticket_id"))

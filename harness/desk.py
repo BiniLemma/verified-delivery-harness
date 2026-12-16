@@ -4,6 +4,7 @@ Money and dates are decided by policy.decide() (plain code). The customer's word
 Every call that changes something carries an idempotency key built from the order and line, never from
 the request, so a retry, a duplicate event or a re-sent request can never move money twice.
 """
+import re
 import hashlib, json, sqlite3, threading
 from datetime import datetime
 from decimal import Decimal
@@ -149,6 +150,9 @@ class Desk:
             for l in order.lines:
                 part_names = [k["name"] for k in l.kit_parts]
                 named_parts = [n for n in read(t["text"], part_names)[0].items_named] if part_names else []
+                low = " " + t["text"].lower() + " "
+                kept = [n for n in named_parts if re.search(r"\b(keep|keeping|kept|holding on to|hang on to|not (returning|sending( back)?)|except)\s+(the\s+|my\s+)?" + re.escape(n.lower()), low)]
+                named_parts = [n for n in named_parts if n not in kept]
                 if named_parts and len(named_parts) < len(part_names):
                     l.return_part = named_parts[0]
                 if l.name in intent.items_named or named_parts:
@@ -163,6 +167,7 @@ class Desk:
         plan = _plan_from_json(prior) if prior else decide(intent=intent, order=order, returns_last_90=returns, today=today, p=p, lines=lines)
         if dkey and not prior and plan.action not in ("ask_id",):
             kv_put(dkey, _plan_to_json(plan))
+        self._credit_to = t.get("customer") if order is not None and order.gift and t.get("customer") else None   # R8: the recipient gets the credit
         result = await self.act(plan, tid, order, lines, flags, today, p)
         if result["status"] != "deferred" or plan.needs_approval:
             kv_put(f"{self.pid}:ticket:{tid}", result)
@@ -185,7 +190,8 @@ class Desk:
             if aid not in pend:
                 kv_put(f"pending:{self.pid}", pend + [aid])
             kv_put(f"{self.pid}:approval:{aid}", {"plan": _plan_to_json(plan), "ticket_id": tid, "order": oid,
-                                       "lines": [l.line_id for l in lines], "shipping": str(order.shipping_fee)})
+                                       "lines": [l.line_id for l in lines], "shipping": str(order.shipping_fee),
+                                       "credit_to": getattr(self, "_credit_to", None)})
             await self._note(tid, f"Waiting for approval {aid} in {APPROVAL_CHANNEL}: {plan.note}.{note_extra}")
             return {"status": "deferred", "summary": f"{plan.action} ${plan.amount} waits for approval {aid} (R10); policy {v}",
                     "served_by_version": v}
@@ -236,7 +242,7 @@ class Desk:
                 if amt <= 0:
                     continue
                 out = await self.w.call("payments_credit", order_id=oid, line_id=line_id, amount=cents(amt),
-                                        customer=order.customer_id or order.email, reason=reason,
+                                        customer=getattr(self, "_credit_to", None) or order.customer_id or order.email, reason=reason,
                                         idempotency_key=f"{oid}:{line_id}:credit")
                 if is_error(out):
                     raise TemporaryError("credit failed: " + text_of(out)[:200])
@@ -274,6 +280,7 @@ class Desk:
         else:
             plan = _plan_from_json(rec["plan"])
             tid, oid = rec["ticket_id"], rec["order"]
+            self._credit_to = rec.get("credit_to")
             done = kv_get(f"{self.pid}:approval_done:{aid}")
             if done:
                 res = done

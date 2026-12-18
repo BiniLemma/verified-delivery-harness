@@ -248,15 +248,14 @@ async def handle_order(order_id: str):
 
         view = await fw.call("view")
         (DATA / f"world_view_{order_id}.json").write_text(json.dumps(view, indent=2, default=str))
-        for tool, args in (("policy_list", {}),):
-            pl = await fw.call(tool, **args)
-            (DATA / f"policy_list_{order_id}.json").write_text(json.dumps(pl, indent=2, default=str))
-            ids = []
-            for item in (pl.get("pages") or pl.get("policies") or pl.get("items") or []) if isinstance(pl, dict) else (pl or []):
-                ids.append(item.get("id") or item.get("page_id") or item.get("slug") if isinstance(item, dict) else item)
-            for pid_ in [i for i in ids if i][:5]:
-                page = await fw.call("policy_read", page_id=pid_, id=pid_, slug=pid_)
-                (DATA / f"policy_{order_id}_{str(pid_)[:40].replace('/', '_')}.json").write_text(json.dumps(page, indent=2, default=str))
+        # look before building: every tool, every policy page, a real answer from every read-only practice tool
+        store.set_order(order_id, "discovering", "exploring the practice copy")
+        try:
+            from .explore import explore
+            where = await explore(order_id, fw.url, fw.token, tools, DATA, seed=view)
+            store.log_event("explored", {"order_id": order_id, "dir": str(where)})
+        except Exception as e:
+            store.log_event("explore_error", {"order_id": order_id, "error": repr(e)})
 
         # discovery: specific questions, each to the person who owns the topic
         store.set_order(order_id, "discovering", "asking the client's people")
@@ -270,23 +269,29 @@ async def handle_order(order_id: str):
             if key in answered:
                 ans_text = answered[key]
             else:
-                ans_text = answer_text(await fw.call("ask_person", persona_id=persona, question=q))
+                ans_text = answer_text(await fw.call("ask_person", persona_id=persona, person_id=persona, question=q))
                 answered[key] = ans_text
                 kv_put(f"asked:{order_id}", answered)
-            log.append(f"## {persona}\n\n**Q:** {q}\n\n**A:** {ans_text}\n")
+            who = next((f"{p['name']} ({p['role']})" for p in people if p["id"] == persona), persona)
+            log.append(f"## {who}\n\n**Q:** {q}\n\n**A:** {ans_text}\n")
             (CONV / f"{pid}.md").write_text("\n".join(log))
 
-        if os.environ.get("HOLD_BUILD"):
+        # Holding is the default: a new client is never released on code written for another client.
+        if os.environ.get("HOLD_BUILD") or not os.environ.get("AUTO_RELEASE"):
             store.set_order(order_id, "testing", "rehearsing on the practice copy")
-            try:
+            if os.environ.get("REHEARSE"):
+              try:
                 from .rehearsal import rehearse
                 path = await rehearse(order_id, fw, b["virtual_now"], DATA)
                 store.log_event("rehearsal", {"order_id": order_id, "report": path})
-            except Exception as e:
+              except Exception as e:
                 store.log_event("rehearsal_error", {"order_id": order_id, "error": repr(e)})
             store.set_order(order_id, "testing", "holding before release",
                             "HOLD_BUILD is set: run  python -m harness.go " + order_id + "  to release and start the shift")
-            print(f"\n*** Order {order_id} is holding. When ready, run:  .venv/bin/python -m harness.go {order_id}\n", flush=True)
+            print(f"\n*** Order {order_id} is holding. Discovery and exploring are done:\n"
+                  f"***   data/explore_{order_id}/  (tools.md, policies.md, samples.md)\n"
+                  f"***   conversations/{pid}.md\n"
+                  f"*** Do NOT release yet. When the app is ready:  .venv/bin/python -m harness.go {order_id}\n", flush=True)
             return
         await finish_build(order_id)
     except Exception as e:

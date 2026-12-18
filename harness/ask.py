@@ -16,7 +16,7 @@ async def main(order_id, persona, question):
     key = f"{persona}|{question}"
     if key in answered:
         print("Already asked. Answer:\n" + answered[key]); return
-    ans = answer_text(await fw.call("ask_person", persona_id=persona, question=question[:500]))
+    ans = answer_text(await fw.call("ask_person", persona_id=persona, person_id=persona, question=question[:500]))
     answered[key] = ans
     kv_put(f"asked:{order_id}", answered)
     pid = store.get_order(order_id)["product_id"]

@@ -1,5 +1,5 @@
 """Client for the Sim Hours world's MCP server (world.mcp_url), with a factory or app token."""
-import asyncio, json
+import asyncio, json, random
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 
@@ -28,14 +28,24 @@ def unwrap(out):
 
 
 def _result_to_py(res):
+    """Read a tool result. isError is kept whatever kind of content came back (tutorial: check isError before
+    trusting the data), so a failed call can never look like a success."""
+    failed = bool(getattr(res, "isError", False))
     if getattr(res, "structuredContent", None):
-        return unwrap(res.structuredContent)
-    texts = [c.text for c in res.content if getattr(c, "type", "") == "text"]
-    joined = "\n".join(texts)
-    try:
-        return unwrap(json.loads(joined))
-    except Exception:
-        return {"text": joined, "is_error": bool(getattr(res, "isError", False))}
+        out = unwrap(res.structuredContent)
+    else:
+        texts = [c.text for c in res.content if getattr(c, "type", "") == "text"]
+        joined = "\n".join(texts)
+        try:
+            out = unwrap(json.loads(joined))
+        except Exception:
+            out = {"text": joined}
+    if failed:
+        if isinstance(out, dict):
+            out = {**out, "is_error": True}
+        else:
+            out = {"is_error": True, "data": out}
+    return out
 
 
 async def list_tools(url: str, token: str):
@@ -45,21 +55,48 @@ async def list_tools(url: str, token: str):
     return await _with_session(url, token, fn)
 
 
-async def call(url: str, token: str, tool: str, args: dict, retries: int = 3):
-    """Call one world tool. Retries on errors that look temporary (for example a 503)."""
+# Temporary failures may work on another attempt; anything else (not_found, exceeds_paid, forbidden, invalid
+# arguments) will fail the same way again, so it is returned at once and never retried.
+TEMPORARY = ("timeout", "timed out", "service_unavailable", "unavailable", "rate_limited", "rate limit",
+             "too many requests", "503", "502", "504", "429", "temporarily")
+TEMPORARY_CODES = {"timeout", "service_unavailable", "unavailable", "rate_limited", "temporarily_unavailable",
+                   "too_many_requests", "upstream_error", "gateway_timeout", "outage"}
+CALL_TIMEOUT_S = 20.0
+SLOW_TOOLS = {"ask_person": 90.0, "world_ask": 90.0, "view": 45.0}   # a person answering takes longer
+
+
+def is_temporary(out) -> bool:
+    if not (isinstance(out, dict) and out.get("is_error")):
+        return False
+    code = out.get("error")
+    if isinstance(code, dict):
+        code = code.get("code")
+    if isinstance(code, str) and code:                  # the error code decides when there is one
+        return code.lower() in TEMPORARY_CODES
+    text = json.dumps(out, default=str).lower()
+    return any(t in text for t in TEMPORARY)
+
+
+async def call(url: str, token: str, tool: str, args: dict, retries: int = 3, timeout: float | None = None):
+    """Call one world tool: a timeout on every attempt, retries only for temporary failures, waits that grow
+    (0.5 s, 1 s, 2 s) with random jitter so clients that failed together do not all retry together.
+    A side effect is safe to retry because every one carries a stable idempotency key built from the facts."""
+    limit = timeout or SLOW_TOOLS.get(tool, CALL_TIMEOUT_S)
+    if tool in SLOW_TOOLS:
+        retries = min(retries, 1)        # a repeated question may be counted twice
     last = None
     for attempt in range(retries + 1):
+        wait = min(0.5 * (2 ** attempt), 4.0) * (0.5 + random.random())
         try:
             async def fn(s):
                 return _result_to_py(await s.call_tool(tool, args))
-            out = await _with_session(url, token, fn)
-            text = json.dumps(out, default=str)
-            if isinstance(out, dict) and out.get("is_error") and ("503" in text or "unavailable" in text.lower()) and attempt < retries:
-                await asyncio.sleep(1.5 * (attempt + 1))
+            out = await asyncio.wait_for(_with_session(url, token, fn), limit)
+            if is_temporary(out) and attempt < retries:
+                await asyncio.sleep(wait)
                 continue
             return out
-        except Exception as e:  # network or protocol error
+        except Exception as e:  # network error, protocol error or our own timeout: all temporary
             last = e
             if attempt < retries:
-                await asyncio.sleep(1.5 * (attempt + 1))
-    return {"is_error": True, "text": f"call failed: {last!r}"}
+                await asyncio.sleep(wait)
+    return {"is_error": True, "error": "unavailable", "text": f"call failed after {retries + 1} attempts: {last!r}"}

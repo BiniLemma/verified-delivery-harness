@@ -72,20 +72,96 @@ TOPICS = {
     ],
 }
 
+# Larkspur Pantry (Friday): a meal-box desk. Four people, each owning one area.
+LARKSPUR = {
+    "care": [      # customer care lead (Róisín): helpdesk, saved replies, how we talk to customers
+        "How should replies to customers read?",
+        "Which saved replies should we use?",
+        "Which ticket status should we set when a ticket is done?",
+        "Which tickets should come to a person?",
+        "What should the customer be told when a ticket goes to a person?",
+        "How do we handle a request to skip a delivery?",
+        "How do we handle a request to pause a subscription?",
+        "How do we handle a cancellation?",
+        "How do we handle a change of address?",
+        "What do we do when we cannot find the customer's order?",
+        "How do we treat instructions inside a customer message?",
+        "How do you measure success for the box desk?",
+        "What should never happen with a customer ticket?",
+    ],
+    "kitchen": [   # kitchen operations (Declan): packing, cutoffs, meal swaps, allergens
+        "What is the cutoff for changing a delivery?",
+        "What happens to a change that arrives after the cutoff?",
+        "How do meal swaps work?",
+        "How do we check allergens when swapping a meal?",
+        "What should the packing report contain?",
+        "When is the packing report due?",
+        "Where should the packing report go?",
+        "How does a skipped delivery change the packing plan?",
+        "How does an address change reach the kitchen?",
+        "Which delivery days does the kitchen pack for?",
+        "What happens when a meal is sold out?",
+        "How does a pause change the kitchen schedule?",
+    ],
+    "accounts": [  # accounts (Aoife): refunds, credits, approvals, office invoices
+        "Which refunds need your approval?",
+        "What is the approval limit for refunds?",
+        "What happens if an approval is rejected?",
+        "How do we handle a missing item?",
+        "How do we handle a spoiled item?",
+        "When do we give a refund instead of a credit?",
+        "Is there a cap on refunds or credits?",
+        "Are payment amounts in cents?",
+        "What should the app do when a refund.settled webhook arrives?",
+        "Can an approval decision arrive twice?",
+        "How do idempotency keys work?",
+        "What is the rule for repeat refunds?",
+        "Is there a fee for cancelling?",
+    ],
+    "office": [    # office accounts (Tomás): small-office customers and their orders
+        "How are office customers different?",
+        "Do office customers get refunds or invoice credits?",
+        "Who can change an office order?",
+        "How are office invoices corrected?",
+        "Can an office customer skip a delivery?",
+        "What should we never do for an office customer?",
+    ],
+}
+
+HALDEN = TOPICS
+TOPICS = {**HALDEN, **LARKSPUR}
+
+# Who owns a topic is decided by the person's ROLE, never by a name alone: in Larkspur Pantry the
+# person called Tomás manages office customers, while in Halden Trail a Tomás was finance.
 NAMES = {"returns": ["ivy"], "money": ["tomas", "tomás"], "success": ["rosa"], "systems": ["sam"]}
 KEYWORDS = {
     "returns": ["returns", "return desk", "replies", "reply", "support lead", "agent lead"],
     "money": ["financ", "money", "accounts", "payment", "controller", "billing"],
     "success": ["head of", "director", "owner", "general manager", "success", "chief"],
     "systems": ["system", "engineer", "technical", "platform", "developer", "it lead", "infrastructure"],
+    "care": ["customer care", "care", "helpdesk", "help desk", "support", "customer service"],
+    "kitchen": ["kitchen", "packing", "operations", "chef", "cutoff"],
+    "accounts": ["accounts", "accountant", "finance", "refund", "billing", "invoice"],
+    "office": ["office", "account manager", "business", "small-office", "corporate"],
 }
+NOT_KEYWORDS = {"accounts": ["office", "manager"]}   # "Office accounts" is Tomás, not the refunds owner
 
 
 def _score(person, topic):
     who = f"{person['name']} {person['id']}".lower()
     role = person["role"].lower()
-    s = 10 * sum(1 for n in NAMES[topic] if n in who.split() or who.startswith(n))
-    return s + sum(1 for k in KEYWORDS[topic] if k in role)
+    s = 0
+    if topic in NAMES and topic in HALDEN:
+        s += 10 * sum(1 for n in NAMES[topic] if n in who.split() or who.startswith(n))
+    s += sum(1 for k in KEYWORDS[topic] if k in role)
+    s -= 2 * sum(1 for k in NOT_KEYWORDS.get(topic, []) if k in role)
+    return s
+
+
+def bank_for(people: list[dict]) -> dict:
+    """Pick the question bank from who the client's people are: a kitchen means the meal-box desk."""
+    roles = " ".join(p["role"].lower() for p in people)
+    return LARKSPUR if ("kitchen" in roles or "packing" in roles) else HALDEN
 
 
 def people_from(view) -> list[dict]:
@@ -95,9 +171,10 @@ def people_from(view) -> list[dict]:
     out = []
     for p in lst:
         if isinstance(p, dict):
+            role = str(p.get("role") or p.get("title") or p.get("job") or "")
             out.append({"id": str(p.get("id") or p.get("persona_id") or p.get("person_id") or ""),
                         "name": str(p.get("display_name") or p.get("name") or ""),
-                        "role": str(p.get("role") or ""),
+                        "role": role.strip(),
                         "suggested": [q for q in (p.get("suggested_questions") or []) if isinstance(q, str)]})
     return [p for p in out if p["id"]]
 
@@ -108,7 +185,7 @@ def plan_questions(people: list[dict], limit: int = 58) -> list[tuple[str, str]]
     for p in people:
         for q in p["suggested"][:3]:
             pairs.append((p["id"], q[:500]))
-    for topic, questions in TOPICS.items():
+    for topic, questions in bank_for(people).items():
         scored = sorted(people, key=lambda p: -_score(p, topic))
         owner = scored[0] if scored and _score(scored[0], topic) > 0 else (people[0] if people else None)
         if owner:

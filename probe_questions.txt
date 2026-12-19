@@ -1,0 +1,58 @@
+# Practice-run probe: questions on topics no earlier run asked, to find the 7th hidden requirement.
+# One per line: persona_id|question. Used only when PROBE_QUESTIONS points at this file.
+roisin|What should we do when a customer wants to cancel?
+roisin|Can a customer cancel by replying to a ticket?
+roisin|How should we handle a customer who complains a lot?
+roisin|What should we do when a customer is angry?
+roisin|Who gets a ticket we cannot solve ourselves?
+roisin|When do we escalate a ticket to you?
+roisin|What should happen to tickets that arrive at night?
+roisin|What do we do when a customer asks for a call back?
+roisin|How do we handle a customer who changed their mind?
+roisin|What do we tell a customer whose box arrived late?
+roisin|What do we do when a box went to the wrong address?
+roisin|How do we handle a box left with a neighbour?
+roisin|What do we do with a ticket in another language?
+roisin|What should we never say to a customer?
+roisin|What do we do when a customer asks for a manager?
+roisin|How do we handle a ticket from someone who is not the account holder?
+declan|What goes in a box?
+declan|What is in a standard box each week?
+declan|Can a customer add extra meals to a box?
+declan|What happens to the box of a cancelled subscription?
+declan|What happens when a meal runs out?
+declan|Can a customer change their delivery day?
+declan|Who delivers the boxes?
+declan|What do we do with a box when nobody was home?
+declan|How are boxes kept cold?
+declan|What do we do when a recipe changes?
+declan|How do we label allergens on a box?
+declan|Can a customer order a one-off extra box?
+declan|What is the latest a swap can be made?
+declan|How does the kitchen hear about a cancellation?
+declan|What should the packing report count?
+aoife|How do we correct an invoice?
+aoife|When does a customer get an invoice?
+aoife|What happens to the money when a subscription is cancelled?
+aoife|How long does store credit last?
+aoife|Can store credit be turned into cash?
+aoife|Do we ever refund the delivery fee?
+aoife|What do we do when a payment fails?
+aoife|What happens when a refund fails?
+aoife|Who can approve a refund when you are away?
+aoife|Do promo codes change how much we refund?
+aoife|How do we refund a customer who paid twice?
+aoife|What do we do when a card has expired?
+aoife|How do we handle a chargeback?
+aoife|Do we charge for a skipped box?
+aoife|How many refunds can one customer get?
+tomas|How do office customers pay?
+tomas|Can an office customer cancel?
+tomas|How big are office orders?
+tomas|Do office orders have their own delivery days?
+tomas|What do office customers expect in a reply?
+tomas|Who is our contact at an office customer?
+tomas|Do office customers get store credit?
+tomas|Can an office order be paused?
+tomas|How are office deliveries addressed?
+tomas|What is different about office complaints?

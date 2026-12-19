@@ -274,8 +274,24 @@ class BoxDesk:
     def __init__(self, product_id, w, kv_get, kv_put, rules_for):
         self.pid, self.w, self.kv_get, self.kv_put, self.rules_for = product_id, w, kv_get, kv_put, rules_for
 
+    # Reads that do not change during a shift, and side effects that already succeeded, are remembered, so a ticket
+    # retried after a slow stretch picks up where it stopped instead of starting over (run 3: LK-34 read its ticket
+    # five times and ran out of time before the refund).
+    CACHED_READS = ("helpdesk_get_ticket", "orders_get")
+
     async def call(self, tool, **args):
+        ck = None
+        if tool in self.CACHED_READS:
+            ck = key(self.pid, "read", tool, json.dumps(args, sort_keys=True))
+        elif args.get("idempotency_key"):
+            ck = key(self.pid, "done", tool, str(args["idempotency_key"]))
+        if ck:
+            hit = self.kv_get(ck)
+            if hit is not None:
+                return hit
         out = unwrap(await self.w.call(tool, **args))
+        if ck and isinstance(out, dict) and not is_error(out):
+            self.kv_put(ck, out)
         return out
 
     async def must(self, tool, **args):
@@ -336,8 +352,7 @@ class BoxDesk:
             return await self.complaint(tid, oid, o, t, text, intent, office, now, rules, notes)
         if intent in ("skip", "pause", "cancel", "swap", "address"):
             return await self.change(tid, oid, o, t, text, intent, office, now, rules, notes)
-        await self.reply(tid, "Thanks for getting in touch. A member of our team will look at this and get back to you today.")
-        await self.status(tid, "open")
+        await self.reply_and_status(tid, "Thanks for getting in touch. A member of our team will look at this and get back to you today.", "open")
         return self.finish(tid, "handled", f"could not tell what was asked; left open for a person ({'; '.join(notes)})", rules)
 
     # -------------------------------------------------------------- R4 complaints
@@ -356,8 +371,7 @@ class BoxDesk:
                 pass
         claims = complaint_claims(text, order_lines(o), intent)
         if not claims:
-            await self.reply(tid, "So sorry about this. Could you tell us which item was affected? Then we'll put it right.")
-            await self.status(tid, "pending")
+            await self.reply_and_status(tid, "So sorry about this. Could you tell us which item was affected? Then we'll put it right.", "pending")
             return self.finish(tid, "handled", f"{intent}: could not tell which item; asked the customer", rules)
         if any(c["amount"] is None for c in claims):
             pay = await self.call("payments_get", order_id=oid)
@@ -419,8 +433,7 @@ class BoxDesk:
         if not said:
             said.append("this order has already been refunded in full, so there's nothing more to refund")
         msg = "So sorry about your box. " + "; ".join(said) + "."
-        await self.reply(tid, msg)
-        await self.status(tid, "pending" if m["no_photo"] and not done else "solved")
+        await self.reply_and_status(tid, msg, "pending" if m["no_photo"] and not done else "solved")
         summary = (", ".join(done) or "no money moved") + ("; asked for a photo, no money for the spoiled item" if m["no_photo"] else "")
         if notes:
             summary += "; " + "; ".join(notes)
@@ -438,15 +451,13 @@ class BoxDesk:
         if intent == "swap":
             meal, why = self.choose_swap(text, sub)
             if not meal:
-                await self.reply(tid, "Sorry, we can't make that swap: " + why + " Your box stays as it is.")
-                await self.status(tid, "solved")
+                await self.reply_and_status(tid, "Sorry, we can't make that swap: " + why + " Your box stays as it is.", "solved")
                 return self.finish(tid, "handled", f"swap refused: {why} (R2)", rules)
             plan["meal"] = meal
         if intent == "address":
             addr = address_from(text)
             if not addr:
-                await self.reply(tid, "Happy to update your address. Could you send us the full new address?")
-                await self.status(tid, "pending")
+                await self.reply_and_status(tid, "Happy to update your address. Could you send us the full new address?", "pending")
                 return self.finish(tid, "handled", "address change without an address: asked for it", rules)
             plan["address"] = addr
         if intent == "pause":
@@ -531,13 +542,11 @@ class BoxDesk:
                                   idempotency_key=key(oid, "address", h(plan["address"])))
             msg = "Done: we've updated your delivery address."
         if is_error(out):
-            await self.reply(tid, "Sorry, we couldn't make that change just now. A member of our team will sort it out today.")
-            await self.status(tid, "open")
+            await self.reply_and_status(tid, "Sorry, we couldn't make that change just now. A member of our team will sort it out today.", "open")
             return self.finish(tid, "handled", f"{i} refused by the system ({out.get('error')}); left for a person", rules)
         if plan.get("moved") and i in ("skip", "swap", "address"):
             msg += " Your next box was already past its packing cutoff, so this starts the following week."
-        await self.reply(tid, msg)
-        await self.status(tid, "solved")
+        await self.reply_and_status(tid, msg, "solved")
         self.record_change(plan)
         return self.finish(tid, "handled", f"{i} for {week}" + (" (after cutoff: following week, R1)" if plan.get("moved") else "") , rules)
 
@@ -579,8 +588,7 @@ class BoxDesk:
         pend = self.kv_get(f"pending:{self.pid}") or []
         if aid and aid not in pend:
             self.kv_put(f"pending:{self.pid}", pend + [aid])
-        await self.reply(tid, "Thanks for your message. We're checking this with the team and will be back to you shortly.")
-        await self.status(tid, "pending")
+        await self.reply_and_status(tid, "Thanks for your message. We're checking this with the team and will be back to you shortly.", "pending")
         res = {"status": "deferred", "summary": f"waiting for approval {aid} in {channel}: {reason}", "served_by_version": rules["version"]}
         self.kv_put(key(self.pid, "ticket", tid), res)
         return res
@@ -603,8 +611,7 @@ class BoxDesk:
             else:
                 res = await self.pay_out(tid, rec["order_id"], rec["plan"], rules, [f"approved ({aid})"])
         else:
-            await self.reply(tid, "We've looked into this and a member of our team will be in touch with you directly.")
-            await self.status(tid, "open")
+            await self.reply_and_status(tid, "We've looked into this and a member of our team will be in touch with you directly.", "open")
             res = self.finish(tid, "handled", f"approval {aid} {decision or 'not granted'}: left for a person", rules)
         self.kv_put(key(self.pid, "approval_done", aid), res)
         self.kv_put(f"pending:{self.pid}", [a for a in (self.kv_get(f"pending:{self.pid}") or []) if a != aid])
@@ -640,8 +647,8 @@ class BoxDesk:
 
     # -------------------------------------------------------------- help desk writes
     async def reply_and_status(self, tid, text, status):
-        import asyncio
-        await asyncio.gather(self.reply(tid, text), self.status(tid, status))
+        await self.reply(tid, text)            # in this order: a reply first, then the status (a closed ticket may refuse a reply)
+        await self.status(tid, status)
 
     async def reply(self, tid, text):
         text = text.strip() + SIGN

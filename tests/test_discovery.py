@@ -23,3 +23,12 @@ def test_questions_are_short_and_single_topic():
     for qs in TOPICS.values():
         for q in qs:
             assert len(q) <= 80 and q.count("?") == 1 and " and " not in q
+
+
+def test_probe_file_replaces_the_bank(tmp_path, monkeypatch):
+    from harness import discovery as D
+    f = tmp_path / "q.txt"
+    f.write_text("# note\nroisin|What should we do when a customer wants to cancel?\nnobody|Ignored?\n")
+    monkeypatch.setenv("PROBE_QUESTIONS", str(f))
+    people = [{"id": "roisin", "name": "R", "role": "customer care lead", "suggested": []}]
+    assert D.plan_questions(people) == [("roisin", "What should we do when a customer wants to cancel?")]

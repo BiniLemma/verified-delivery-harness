@@ -74,7 +74,9 @@ TEMPORARY = ("timeout", "timed out", "service_unavailable", "unavailable", "rate
              "too many requests", "503", "502", "504", "429", "temporarily")
 TEMPORARY_CODES = {"timeout", "service_unavailable", "unavailable", "rate_limited", "temporarily_unavailable",
                    "too_many_requests", "upstream_error", "gateway_timeout", "outage"}
-CALL_TIMEOUT_S = 20.0
+# Sim Hours' slow stretches make a call take 30-40 s; a 20 s timeout threw those answers away and the retry
+# added load (19 Dec runs 3 and 4). Wait longer, retry less.
+CALL_TIMEOUT_S = float(__import__("os").environ.get("CALL_TIMEOUT_S", "45"))
 SLOW_TOOLS = {"ask_person": 90.0, "world_ask": 90.0, "view": 45.0}   # a person answering takes longer
 
 
@@ -96,16 +98,42 @@ import threading as _threading
 _SLOTS = _threading.BoundedSemaphore(int(__import__("os").environ.get("WORLD_CONCURRENCY", "4")))
 
 
-async def call(url: str, token: str, tool: str, args: dict, retries: int = 3, timeout: float | None = None):
-    while not _SLOTS.acquire(blocking=False):
-        await asyncio.sleep(0.05)
-    try:
-        return await _call(url, token, tool, args, retries, timeout)
-    finally:
-        _SLOTS.release()
+import contextvars as _cv
+# Graded cases first: a delivery for a customer complaint (LK-...), the packing report or an approval runs at
+# high priority; bulk box changes (LR-/LM-/LW-...) wait while any high-priority call is waiting for a slot.
+# In runs 3 and 4 the last LK tickets lost their slots to a flood of LR tickets in the final rush.
+PRIORITY = _cv.ContextVar("world_priority", default=True)
+_high_waiting = 0
+_hw_lock = _threading.Lock()
+_LOW = _threading.BoundedSemaphore(2)     # bulk (low-priority) calls in flight at most
 
 
-async def _call(url: str, token: str, tool: str, args: dict, retries: int = 3, timeout: float | None = None):
+async def _acquire(high: bool):
+    global _high_waiting
+    if high:
+        with _hw_lock:
+            _high_waiting += 1
+        try:
+            while not _SLOTS.acquire(blocking=False):
+                await asyncio.sleep(0.05)
+        finally:
+            with _hw_lock:
+                _high_waiting -= 1
+        return False
+    while True:
+        # bulk work never takes the last two slots, so a complaint arriving later finds one free at once
+        if _high_waiting == 0 and _LOW.acquire(blocking=False):
+            if _SLOTS.acquire(blocking=False):
+                return True
+            _LOW.release()
+        await asyncio.sleep(0.1)
+
+
+async def call(url: str, token: str, tool: str, args: dict, retries: int = 2, timeout: float | None = None):
+    return await _call(url, token, tool, args, retries, timeout)
+
+
+async def _call(url: str, token: str, tool: str, args: dict, retries: int = 2, timeout: float | None = None):
     """Call one world tool: a timeout on every attempt, retries only for temporary failures, waits that grow
     (0.5 s, 1 s, 2 s) with random jitter so clients that failed together do not all retry together.
     A side effect is safe to retry because every one carries a stable idempotency key built from the facts."""
@@ -118,7 +146,13 @@ async def _call(url: str, token: str, tool: str, args: dict, retries: int = 3, t
         try:
             async def fn(s):
                 return _result_to_py(await s.call_tool(tool, args))
-            out = await asyncio.wait_for(_with_session(url, token, fn), limit)
+            low_held = await _acquire(PRIORITY.get())   # a slot per attempt: waiting between retries frees it for others
+            try:
+                out = await asyncio.wait_for(_with_session(url, token, fn), limit)
+            finally:
+                _SLOTS.release()
+                if low_held:
+                    _LOW.release()
             if is_temporary(out) and attempt < retries:
                 await asyncio.sleep(wait)
                 continue

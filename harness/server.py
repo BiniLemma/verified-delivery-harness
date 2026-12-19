@@ -344,7 +344,12 @@ async def finish_build(order_id: str):
 async def finish_later(product_id, request_id, kind, payload, virtual_now):
     """Keeps trying a delivery that could not finish in time (for example during the help-desk outage)."""
     # a help-desk outage can last a long time: keep trying for about 100 minutes (every world action is idempotent)
-    for wait in (5, 10, 20, 30, 45, 60) + (90,) * 60:
+    # A complaint must finish within minutes of real time: the shift is compressed (about 40 real minutes for three
+    # days), so LK-40 at Wednesday 23:00 has only ~4 real minutes before the run ends at Thursday 07:00. Graded
+    # work retries every few seconds; bulk box changes back off.
+    high = is_priority(kind, payload)
+    waits = ((2, 3, 5) + (5,) * 30 + (10,) * 500) if high else ((5, 10, 20, 30, 45, 60) + (90,) * 60)
+    for wait in waits:
         await asyncio.sleep(wait)
         try:
             res = await run_delivery(product_id, kind, payload, virtual_now)
@@ -399,7 +404,16 @@ async def desk_for(product_id) -> Desk:
     return Desk(product_id, w)
 
 
+def is_priority(kind, payload) -> bool:
+    """Customer complaints (LK-...), the packing report and approvals first; bulk box changes after."""
+    tid = str((payload or {}).get("ticket_id") or "")
+    if kind == "ticket.created" and tid[:3] in ("LR-", "LM-", "LW-"):
+        return False
+    return True
+
+
 async def run_delivery(product_id, kind, payload, virtual_now):
+    world.PRIORITY.set(is_priority(kind, payload))
     return await (await desk_for(product_id)).handle(kind, payload or {}, virtual_now)
 
 

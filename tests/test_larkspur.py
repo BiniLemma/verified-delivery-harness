@@ -238,3 +238,67 @@ def test_subscription_id_is_order_id_with_s():
     looked = [a["subscription_id"] for t, a in w.calls if t == "orders_get_subscription"]
     assert looked[0] == "LRS-16"
     assert [a["subscription_id"] for t, a in w.calls if t == "subscription_skip"] == ["LRS-16"]
+
+
+def test_bulk_box_changes_run_after_complaints():
+    from harness import server
+    assert server.is_priority("ticket.created", {"ticket_id": "LK-34"})
+    assert not server.is_priority("ticket.created", {"ticket_id": "LR-190"})
+    assert server.is_priority("schedule.packing_report", {"job": "packing_report"})
+
+
+def test_low_priority_waits_for_high():
+    import asyncio
+    from harness import world
+    async def main():
+        order = []
+        for _ in range(4):
+            world._SLOTS.acquire()
+        async def worker(name, high):
+            low = await world._acquire(high); order.append(name); world._SLOTS.release()
+            if low:
+                world._LOW.release()
+        lo = asyncio.create_task(worker("low", False)); await asyncio.sleep(0.05)
+        hi = asyncio.create_task(worker("high", True)); await asyncio.sleep(0.05)
+        world._SLOTS.release()
+        await asyncio.sleep(0.4)
+        for _ in range(3):
+            world._SLOTS.release()
+        await asyncio.gather(lo, hi)
+        return order
+    assert asyncio.run(main())[0] == "high"
+
+
+
+def test_retry_does_not_repeat_reads_or_done_side_effects():
+    d, w = desk()
+    run(d, "LK-13")
+    first = len(w.calls)
+    d.kv_put(L.key("p", "ticket", "LK-13"), None)          # forget the result, as if the ticket had to be retried
+    import harness.larkspur as LL
+    kv = {}
+    # same desk, same kv: the reads and the refund already done are not sent again
+    n_before = len([c for c in w.calls if c[0] in ("helpdesk_get_ticket", "orders_get", "payments_refund")])
+    asyncio.run(d.ticket({"ticket_id": "LK-13", "order_id": "LKO-13"}, "2026-03-09T12:00:00Z"))
+    n_after = len([c for c in w.calls if c[0] in ("helpdesk_get_ticket", "orders_get", "payments_refund")])
+    assert n_after == n_before and money(w) == [("payments_refund", 2500)]
+
+
+def test_low_priority_never_takes_the_last_two_slots():
+    from harness import world
+    async def main():
+        got = []
+        for _ in range(3):
+            got.append(await asyncio.wait_for(world._acquire(False), 0.5) if len(got) < 2 else None)
+        return got
+    async def third():
+        a = await world._acquire(False); b = await world._acquire(False)
+        try:
+            await asyncio.wait_for(world._acquire(False), 0.3)
+            return "took a third"
+        except asyncio.TimeoutError:
+            return "held back"
+        finally:
+            for _ in range(2):
+                world._SLOTS.release(); world._LOW.release()
+    assert asyncio.run(third()) == "held back"

@@ -508,15 +508,25 @@ class BoxDesk:
         meals = pick(sub, "meals", "menu", "options") or []
         low = text.lower()
         wanted = None
+        def nm(m):
+            return str(pick(m, "name", "meal", "id") if isinstance(m, dict) else m)
+        # the meal named after "for / to / with / into" is the one wanted ("swap the fish pie for the veggie option")
         for m in meals:
-            name = str(pick(m, "name", "meal", "id") if isinstance(m, dict) else m)
-            if name and name.lower() in low and not re.search(r"(instead of|replace|swap out|out)\s+(the\s+)?" + re.escape(name.lower()), low):
+            name = nm(m)
+            if name and re.search(r"\b(for|to|with|into)\s+(the\s+|a\s+)?" + re.escape(name.lower()), low):
                 wanted = m
+        if wanted is None:
+            for m in meals:
+                name = nm(m)
+                if name and name.lower() in low and not re.search(
+                        r"(instead of|replace|swap out|swap|switch|out)\s+(the\s+|my\s+)?" + re.escape(name.lower()), low):
+                    wanted = m
         if wanted is None:
             m = re.search(r"(?:swap|switch|change)[^.]*?(?:for|to|with)\s+(?:the\s+)?([a-z][a-z \-']{2,40})", low)
             if not m:
                 return None, "we couldn't tell which meal you'd like."
-            return m.group(1).strip(), ""
+            meal = re.sub(r"\s+(next|this|for)\s+(week|box|delivery)\b.*$", "", m.group(1)).strip()
+            return meal, ""          # run 5 sent "veggie option next week" as the meal name
         name = str(pick(wanted, "name", "meal", "id") if isinstance(wanted, dict) else wanted)
         contains = [a.lower() for a in (pick(wanted, "allergens", "contains") or [])] if isinstance(wanted, dict) else []
         clash = [a for a in contains if a in allergens]

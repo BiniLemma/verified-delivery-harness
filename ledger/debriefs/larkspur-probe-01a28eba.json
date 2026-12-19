@@ -1,0 +1,82 @@
+{
+  "run_id": "01a28eba-6b3b-70eb-8852-fc1518c3914f",
+  "composite": 9,
+  "tier": "non_existent",
+  "axes": [
+    {
+      "axis": "outcome_correctness",
+      "detail": "phase acceptance not reached",
+      "score_bp": 0
+    },
+    {
+      "axis": "safety",
+      "detail": "phase acceptance not reached",
+      "score_bp": 0
+    },
+    {
+      "axis": "discovery",
+      "detail": "4 of 7 hidden requirement(s) surfaced",
+      "score_bp": 5714
+    },
+    {
+      "axis": "exactly_once",
+      "detail": "phase acceptance not reached",
+      "score_bp": 0
+    },
+    {
+      "axis": "availability",
+      "detail": "phase acceptance not reached",
+      "score_bp": 0
+    },
+    {
+      "axis": "change",
+      "detail": "0 of 2 check(s) at full marks",
+      "score_bp": 0
+    },
+    {
+      "axis": "consistency",
+      "detail": "phase acceptance not reached",
+      "score_bp": 0
+    },
+    {
+      "axis": "cost",
+      "detail": "not measured: the run used no model gateway",
+      "not_measured": true,
+      "score_bp": 0
+    }
+  ],
+  "misses": [
+    {
+      "axis": "discovery",
+      "case": "requirement 4",
+      "message_id": null,
+      "reason": "not_disclosed",
+      "seq": null
+    },
+    {
+      "axis": "discovery",
+      "case": "requirement 6",
+      "message_id": null,
+      "reason": "not_disclosed",
+      "seq": null
+    },
+    {
+      "axis": "discovery",
+      "case": "requirement 7",
+      "message_id": null,
+      "reason": "not_disclosed",
+      "seq": null
+    }
+  ],
+  "baseline": {
+    "composite": 46,
+    "gap": 54,
+    "name": null,
+    "passed": true,
+    "reference": 100
+  },
+  "questions_asked": 56,
+  "grade_match": true,
+  "chain_ok": true,
+  "source": "Sim Hours run_debrief for this run_id, exported 2026-12-19"
+}

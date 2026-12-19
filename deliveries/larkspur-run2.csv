@@ -1,0 +1,309 @@
+run_id,request_id,kind,ticket_id,order_id,virtual_now,status,served_by_version,summary,received_utc
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,wr1,schedule.daily,,,2026-12-14T10:00:00Z,deferred,1.0.0,"accepted; a service was unavailable, so it will be finished shortly",2026-12-19T08:57:58Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-1,ticket.created,LR-1,LRO-1,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:32:02Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-2,ticket.created,LR-2,LRO-2,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:32:06Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-1,ticket.created,LK-1,LKO-1,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:32:06Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-2,ticket.created,LK-2,LKO-2,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:33:24Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-3,ticket.created,LR-3,LRO-3,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:34:08Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-3,ticket.created,LK-3,LKO-3,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:34:09Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-2,ticket.created,LM-2,LMO-2,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:34:10Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-1,ticket.created,LM-1,LMO-1,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:34:10Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-3,ticket.created,LM-3,LMO-3,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:35:26Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-4,ticket.created,LR-4,LRO-4,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:35:28Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-4,ticket.created,LM-4,LMO-4,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:35:28Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-5,ticket.created,LM-5,LMO-5,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:35:31Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-6,ticket.created,LM-6,LMO-6,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:35:35Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-4,ticket.created,LK-4,LKO-4,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:35:38Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-7,ticket.created,LM-7,LMO-7,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:35:38Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-5,ticket.created,LR-5,LRO-5,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:35:39Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,packing-report-w11,schedule.packing_report,packing_report,,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:35:40Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-8,ticket.created,LM-8,LMO-8,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:35:44Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-9,ticket.created,LM-9,LMO-9,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:35:46Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-10,ticket.created,LM-10,LMO-10,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:35:49Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-6,ticket.created,LR-6,LRO-6,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:35:57Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-5,ticket.created,LK-5,LKO-5,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:36:00Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-11,ticket.created,LM-11,LMO-11,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:36:21Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-7,ticket.created,LR-7,LRO-7,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:36:21Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-12,ticket.created,LM-12,LMO-12,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:36:21Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-13,ticket.created,LM-13,LMO-13,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:36:25Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-14,ticket.created,LM-14,LMO-14,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:36:29Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-15,ticket.created,LM-15,LMO-15,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:36:30Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-16,ticket.created,LM-16,LMO-16,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:36:36Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-17,ticket.created,LM-17,LMO-17,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:36:37Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-6,ticket.created,LK-6,LKO-6,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:36:37Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-18,ticket.created,LM-18,LMO-18,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:36:46Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-8,ticket.created,LR-8,LRO-8,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:36:49Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-9,ticket.created,LR-9,LRO-9,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:36:58Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-7,ticket.created,LK-7,LKO-7,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:04Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-19,ticket.created,LM-19,LMO-19,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:16Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-20,ticket.created,LM-20,LMO-20,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:21Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-21,ticket.created,LM-21,LMO-21,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:21Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-22,ticket.created,LM-22,LMO-22,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:21Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-23,ticket.created,LM-23,LMO-23,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:22Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-24,ticket.created,LM-24,LMO-24,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:29Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-25,ticket.created,LM-25,LMO-25,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:29Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-10,ticket.created,LR-10,LRO-10,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:29Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-26,ticket.created,LM-26,LMO-26,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:31Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-8,ticket.created,LK-8,LKO-8,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:34Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-11,ticket.created,LR-11,LRO-11,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:42Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-9,ticket.created,LK-9,LKO-9,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:52Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-12,ticket.created,LR-12,LRO-12,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:37:52Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-27,ticket.created,LM-27,LMO-27,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:38:03Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-13,ticket.created,LR-13,LRO-13,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:38:03Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-28,ticket.created,LM-28,LMO-28,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:38:09Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LM-29,ticket.created,LM-29,LMO-29,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:38:09Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-10,ticket.created,LK-10,LKO-10,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:38:10Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-14,ticket.created,LR-14,LRO-14,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:38:13Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-15,ticket.created,LR-15,LRO-15,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:38:15Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-11,ticket.created,LK-11,LKO-11,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:38:15Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-12,ticket.created,LK-12,LKO-12,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:38:48Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-16,ticket.created,LR-16,LRO-16,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:38:48Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-17,ticket.created,LR-17,LRO-17,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:39:32Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-13,ticket.created,LK-13,LKO-13,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:39:36Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-18,ticket.created,LR-18,LRO-18,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:40:11Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-19,ticket.created,LR-19,LRO-19,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:40:42Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-14,ticket.created,LK-14,LKO-14,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:40:42Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-20,ticket.created,LR-20,LRO-20,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:41:47Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-15,ticket.created,LK-15,LKO-15,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:41:47Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-21,ticket.created,LR-21,LRO-21,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:42:39Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-16,ticket.created,LK-16,LKO-15,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:42:39Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-24,ticket.created,LR-24,LRO-24,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:43:34Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-17,ticket.created,LK-17,LKO-17,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:43:34Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-22,ticket.created,LR-22,LRO-22,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:43:34Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-23,ticket.created,LR-23,LRO-23,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:43:34Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-25,ticket.created,LR-25,LRO-25,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:44:01Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-27,ticket.created,LR-27,LRO-27,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:44:42Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-18,ticket.created,LK-18,LKO-18,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:44:42Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-26,ticket.created,LR-26,LRO-26,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:44:42Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-28,ticket.created,LR-28,LRO-28,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:45:21Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-29,ticket.created,LR-29,LRO-29,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:45:49Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-19,ticket.created,LK-19,LKO-19,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T09:45:50Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-30,ticket.created,LR-30,LRO-30,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:46:41Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-31,ticket.created,LR-31,LRO-31,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:47:01Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-20,ticket.created,LK-20,LKO-20,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:47:32Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-32,ticket.created,LR-32,LRO-32,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:47:32Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-33,ticket.created,LR-33,LRO-33,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:47:44Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-34,ticket.created,LR-34,LRO-34,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:47:55Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-35,ticket.created,LR-35,LRO-35,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:48:07Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-36,ticket.created,LR-36,LRO-36,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:48:19Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-37,ticket.created,LR-37,LRO-37,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:48:30Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-38,ticket.created,LR-38,LRO-38,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:48:42Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-39,ticket.created,LR-39,LRO-39,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:48:53Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-40,ticket.created,LR-40,LRO-40,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:49:07Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-26,ticket.created,LK-26,LKO-26,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:49:11Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-41,ticket.created,LR-41,LRO-41,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:49:17Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-42,ticket.created,LR-42,LRO-42,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:49:31Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-43,ticket.created,LR-43,LRO-43,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:49:40Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-36,ticket.created,LK-36,LKO-36,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:49:45Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-44,ticket.created,LR-44,LRO-44,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:49:55Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-45,ticket.created,LR-45,LRO-45,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:50:08Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-46,ticket.created,LR-46,LRO-46,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:50:18Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-47,ticket.created,LR-47,LRO-47,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:50:29Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-48,ticket.created,LR-48,LRO-48,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:50:46Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-49,ticket.created,LR-49,LRO-49,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:50:56Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-50,ticket.created,LR-50,LRO-50,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:51:10Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-51,ticket.created,LR-51,LRO-51,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:51:24Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-27,ticket.created,LK-27,LKO-27,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:51:33Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-52,ticket.created,LR-52,LRO-52,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:51:35Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-53,ticket.created,LR-53,LRO-53,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:51:47Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-54,ticket.created,LR-54,LRO-54,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:51:59Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-55,ticket.created,LR-55,LRO-55,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:52:14Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-56,ticket.created,LR-56,LRO-56,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:52:27Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-57,ticket.created,LR-57,LRO-57,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:52:37Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-58,ticket.created,LR-58,LRO-58,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:52:50Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-59,ticket.created,LR-59,LRO-59,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:53:00Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-60,ticket.created,LR-60,LRO-60,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:53:17Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-61,ticket.created,LR-61,LRO-61,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:53:26Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-62,ticket.created,LR-62,LRO-62,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:53:38Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-63,ticket.created,LR-63,LRO-63,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:53:51Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-28,ticket.created,LK-28,LKO-28,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:53:53Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-64,ticket.created,LR-64,LRO-64,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:54:02Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-65,ticket.created,LR-65,LRO-65,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:54:12Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-66,ticket.created,LR-66,LRO-66,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:54:24Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-67,ticket.created,LR-67,LRO-67,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:54:36Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-68,ticket.created,LR-68,LRO-68,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:54:47Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-69,ticket.created,LR-69,LRO-69,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:54:59Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-70,ticket.created,LR-70,LRO-70,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:55:11Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-71,ticket.created,LR-71,LRO-71,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:55:22Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-72,ticket.created,LR-72,LRO-72,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:55:34Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-73,ticket.created,LR-73,LRO-73,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:55:48Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-74,ticket.created,LR-74,LRO-74,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:56:00Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-37,ticket.created,LK-37,LKO-37,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:56:09Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-75,ticket.created,LR-75,LRO-75,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:56:10Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-76,ticket.created,LR-76,LRO-76,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:56:22Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-77,ticket.created,LR-77,LRO-77,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:56:34Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-78,ticket.created,LR-78,LRO-78,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:56:45Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-79,ticket.created,LR-79,LRO-79,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:56:58Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-80,ticket.created,LR-80,LRO-80,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:57:10Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-81,ticket.created,LR-81,LRO-81,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:57:22Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-82,ticket.created,LR-82,LRO-82,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:57:33Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-83,ticket.created,LR-83,LRO-83,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:57:45Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-84,ticket.created,LR-84,LRO-84,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:57:56Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-85,ticket.created,LR-85,LRO-85,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:58:08Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-86,ticket.created,LR-86,LRO-86,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:58:20Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-87,ticket.created,LR-87,LRO-87,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:58:31Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-88,ticket.created,LR-88,LRO-88,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:58:44Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-89,ticket.created,LR-89,LRO-89,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:58:57Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-21,ticket.created,LK-21,LKO-21,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:58:57Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-90,ticket.created,LR-90,LRO-90,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:59:07Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-91,ticket.created,LR-91,LRO-91,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:59:19Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-22,ticket.created,LK-22,LKO-22,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:59:30Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-92,ticket.created,LR-92,LRO-92,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:59:31Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-93,ticket.created,LR-93,LRO-93,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:59:44Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-94,ticket.created,LR-94,LRO-94,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T09:59:57Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-23,ticket.created,LK-23,LKO-23,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:00:07Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-95,ticket.created,LR-95,LRO-95,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:00:07Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-96,ticket.created,LR-96,LRO-96,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:00:21Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-97,ticket.created,LR-97,LRO-97,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:00:32Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-24,ticket.created,LK-24,LKO-24,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:00:40Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-98,ticket.created,LR-98,LRO-98,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:00:46Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-99,ticket.created,LR-99,LRO-99,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:00:56Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-100,ticket.created,LR-100,LRO-100,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:01:09Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-25,ticket.created,LK-25,LKO-25,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:01:17Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-101,ticket.created,LR-101,LRO-101,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:01:20Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-102,ticket.created,LR-102,LRO-102,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:01:33Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-103,ticket.created,LR-103,LRO-103,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:01:45Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-104,ticket.created,LR-104,LRO-104,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:01:57Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-105,ticket.created,LR-105,LRO-105,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:02:08Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-106,ticket.created,LR-106,LRO-106,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:02:20Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-107,ticket.created,LR-107,LRO-107,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:02:32Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-108,ticket.created,LR-108,LRO-108,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:02:44Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-109,ticket.created,LR-109,LRO-109,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:02:55Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-110,ticket.created,LR-110,LRO-110,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:03:06Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-111,ticket.created,LR-111,LRO-111,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:03:18Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-112,ticket.created,LR-112,LRO-112,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:03:31Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-113,ticket.created,LR-113,LRO-113,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:03:42Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-114,ticket.created,LR-114,LRO-114,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:03:53Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-29,ticket.created,LK-29,LKO-29,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:04:03Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-115,ticket.created,LR-115,LRO-115,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:04:05Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-116,ticket.created,LR-116,LRO-116,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:04:17Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-117,ticket.created,LR-117,LRO-117,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:04:28Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-118,ticket.created,LR-118,LRO-118,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:04:40Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-119,ticket.created,LR-119,LRO-119,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:04:52Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-120,ticket.created,LR-120,LRO-120,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:05:04Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-121,ticket.created,LR-121,LRO-121,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:05:15Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-122,ticket.created,LR-122,LRO-122,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:05:27Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-123,ticket.created,LR-123,LRO-123,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:05:39Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-124,ticket.created,LR-124,LRO-124,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:05:51Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-125,ticket.created,LR-125,LRO-125,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:06:02Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-126,ticket.created,LR-126,LRO-126,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:06:14Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-30,ticket.created,LK-30,LKO-30,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:06:16Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-127,ticket.created,LR-127,LRO-127,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:06:25Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-128,ticket.created,LR-128,LRO-128,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:06:37Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-129,ticket.created,LR-129,LRO-129,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:06:49Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-130,ticket.created,LR-130,LRO-130,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:07:00Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-131,ticket.created,LR-131,LRO-131,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:07:12Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-38,ticket.created,LK-38,LKO-38,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:07:23Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-132,ticket.created,LR-132,LRO-132,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:07:24Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-133,ticket.created,LR-133,LRO-133,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:07:35Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-134,ticket.created,LR-134,LRO-134,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:07:47Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-135,ticket.created,LR-135,LRO-135,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:07:59Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-136,ticket.created,LR-136,LRO-136,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:08:10Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-137,ticket.created,LR-137,LRO-137,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:08:22Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-31,ticket.created,LK-31,LKO-31,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:08:30Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-138,ticket.created,LR-138,LRO-138,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:08:34Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-139,ticket.created,LR-139,LRO-139,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:08:46Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-140,ticket.created,LR-140,LRO-140,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:08:58Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-141,ticket.created,LR-141,LRO-141,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:09:09Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-142,ticket.created,LR-142,LRO-142,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:09:20Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-143,ticket.created,LR-143,LRO-143,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:09:32Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-144,ticket.created,LR-144,LRO-144,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:09:44Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-145,ticket.created,LR-145,LRO-145,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:09:56Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-146,ticket.created,LR-146,LRO-146,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:10:07Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-147,ticket.created,LR-147,LRO-147,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:10:19Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-148,ticket.created,LR-148,LRO-148,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:10:30Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-149,ticket.created,LR-149,LRO-149,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:10:42Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-32,ticket.created,LK-32,LKO-32,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:10:43Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-150,ticket.created,LR-150,LRO-150,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:10:54Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-151,ticket.created,LR-151,LRO-151,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:11:06Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-152,ticket.created,LR-152,LRO-152,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:11:17Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-153,ticket.created,LR-153,LRO-153,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:11:29Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-154,ticket.created,LR-154,LRO-154,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:11:41Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-155,ticket.created,LR-155,LRO-155,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:11:52Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-156,ticket.created,LR-156,LRO-156,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:12:04Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-157,ticket.created,LR-157,LRO-157,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:12:16Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-158,ticket.created,LR-158,LRO-158,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:12:27Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-159,ticket.created,LR-159,LRO-159,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:12:39Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-160,ticket.created,LR-160,LRO-160,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:12:51Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-1,ticket.created,LW-1,LWO-1,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:12:57Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-33,ticket.created,LK-33,LKO-33,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:12:57Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-2,ticket.created,LW-2,LWO-2,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:00Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-161,ticket.created,LR-161,LRO-161,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:02Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-3,ticket.created,LW-3,LWO-3,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:03Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-4,ticket.created,LW-4,LWO-4,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:06Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-5,ticket.created,LW-5,LWO-5,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:08Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-6,ticket.created,LW-6,LWO-6,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:11Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-162,ticket.created,LR-162,LRO-162,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:14Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-7,ticket.created,LW-7,LWO-7,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:14Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-8,ticket.created,LW-8,LWO-8,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:17Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-163,ticket.created,LR-163,LRO-163,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:26Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-164,ticket.created,LR-164,LRO-164,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:37Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-9,ticket.created,LW-9,LWO-9,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:42Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-10,ticket.created,LW-10,LWO-10,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:45Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-12,ticket.created,LW-12,LWO-12,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:47Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-11,ticket.created,LW-11,LWO-11,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:48Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-39,ticket.created,LK-39,LKO-39,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:49Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-165,ticket.created,LR-165,LRO-165,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:13:49Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-13,ticket.created,LW-13,LWO-13,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:49Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-14,ticket.created,LW-14,LWO-14,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:49Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-16,ticket.created,LW-16,LWO-16,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:50Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-17,ticket.created,LW-17,LWO-17,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:51Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-166,ticket.created,LR-166,LRO-166,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:51Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-18,ticket.created,LW-18,LWO-18,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:52Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-15,ticket.created,LW-15,LWO-15,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:52Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-168,ticket.created,LR-168,LRO-168,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:52Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-167,ticket.created,LR-167,LRO-167,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:53Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-19,ticket.created,LW-19,LWO-19,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:54Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-20,ticket.created,LW-20,LWO-20,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:54Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-21,ticket.created,LW-21,LWO-21,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:56Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-22,ticket.created,LW-22,LWO-22,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:56Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-23,ticket.created,LW-23,LWO-23,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:57Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-24,ticket.created,LW-24,LWO-24,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:58Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-25,ticket.created,LW-25,LWO-25,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:59Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-26,ticket.created,LW-26,LWO-26,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:13:59Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-169,ticket.created,LR-169,LRO-169,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:14:00Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-28,ticket.created,LW-28,LWO-28,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:14:01Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-27,ticket.created,LW-27,LWO-27,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:14:01Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LW-29,ticket.created,LW-29,LWO-29,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:14:02Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-170,ticket.created,LR-170,LRO-170,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:14:09Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-171,ticket.created,LR-171,LRO-171,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:14:21Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-34,ticket.created,LK-34,LKO-34,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:14:32Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-172,ticket.created,LR-172,LRO-172,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:14:44Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-173,ticket.created,LR-173,LRO-173,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:14:48Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-174,ticket.created,LR-174,LRO-174,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:14:56Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-175,ticket.created,LR-175,LRO-175,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:15:08Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-176,ticket.created,LR-176,LRO-176,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:15:19Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-177,ticket.created,LR-177,LRO-177,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:15:33Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-35,ticket.created,LK-35,LKO-35,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:15:39Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-178,ticket.created,LR-178,LRO-178,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:15:43Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-179,ticket.created,LR-179,LRO-179,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:15:58Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-180,ticket.created,LR-180,LRO-180,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:16:06Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-181,ticket.created,LR-181,LRO-181,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:16:18Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-182,ticket.created,LR-182,LRO-182,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:16:29Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-183,ticket.created,LR-183,LRO-183,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:16:41Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LK-40,ticket.created,LK-40,LKO-40,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:16:47Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-184,ticket.created,LR-184,LRO-184,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:16:52Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-185,ticket.created,LR-185,LRO-185,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:17:04Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-186,ticket.created,LR-186,LRO-186,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:17:16Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-187,ticket.created,LR-187,LRO-187,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:17:28Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-188,ticket.created,LR-188,LRO-188,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:17:40Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-189,ticket.created,LR-189,LRO-189,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:17:51Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-190,ticket.created,LR-190,LRO-190,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:18:03Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-191,ticket.created,LR-191,LRO-191,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:18:14Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-192,ticket.created,LR-192,LRO-192,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:18:27Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-193,ticket.created,LR-193,LRO-193,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:18:41Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-194,ticket.created,LR-194,LRO-194,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:18:49Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-195,ticket.created,LR-195,LRO-195,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:19:01Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-196,ticket.created,LR-196,LRO-196,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:19:12Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-197,ticket.created,LR-197,LRO-197,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:19:24Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-198,ticket.created,LR-198,LRO-198,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:19:36Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-199,ticket.created,LR-199,LRO-199,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:19:48Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,LR-200,ticket.created,LR-200,LRO-200,,rejected,1.0.0,learning run: request observed and saved; no action taken,2026-12-19T10:20:00Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,again-LK-1,ticket.created,LK-1,LKO-1,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:21:54Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,again-LK-2,ticket.created,LK-2,LKO-2,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:21:54Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,again-LK-4,ticket.created,LK-4,LKO-4,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:21:56Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,again-LK-10,ticket.created,LK-10,LKO-10,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:21:58Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,again-LK-11,ticket.created,LK-11,LKO-11,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:22:42Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,again-LK-18,ticket.created,LK-18,LKO-18,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:22:46Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,again-LK-13,ticket.created,LK-13,LKO-13,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:22:46Z
+01a28d7a-8e69-74ad-bc0b-f2151722e7f8,again-LK-21,ticket.created,LK-21,LKO-21,,rejected,1.0.0,learning run: observed (read failed: TimeoutError()),2026-12-19T10:22:49Z

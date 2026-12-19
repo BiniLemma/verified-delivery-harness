@@ -82,7 +82,7 @@ Register `https://<tunnel-host>/mcp` under My agents → Endpoints (contract `fa
 `PROBE_QUESTIONS=probe_questions.txt` asks the probe list instead of the normal questions.
 `python -m harness.show 30` prints the last 30 events.
 
-Tests: `.venv/bin/python -m pytest -q` (104 tests, including the Larkspur desk against the real ticket and
+Tests: `.venv/bin/python -m pytest -q` (108 tests, including the Larkspur desk against the real ticket and
 order shapes from the runs). Tests never touch `data/`.
 
 ## Larkspur run history
@@ -96,9 +96,23 @@ order shapes from the runs). Tests never touch `data/`.
 | probe | `01a28eba-6b3b-70eb-8852-fc1518c3914f` | 9 (discovery only, on purpose) | ruled out 56 topics |
 | 5 | `01a28ec7-c0c4-7272-a0b5-dd3589961f7e` | **100** | cutoff check at the time of the change |
 
+## Evidence files
+
+| File | What it is |
+|---|---|
+| `DESIGN.md` | how the harness works, where the checks live and which rule each covers, the gate, traffic, the change-over |
+| `RELEASES.md` | every release reported to Sim Hours with its commit and time |
+| `RESULTS.md` | every run's scores and what changed after it; routing and cost |
+| `CLAIMS.md` | each claim with the file behind it, and every known gap |
+| `ledger/` | Sim Hours run list and debriefs, release/change/approval events per run, run statistics |
+| `deliveries/` | every delivery of Larkspur runs 2–5 |
+| `gate/records.csv` | one row per gate run (`scripts/gate.sh`) |
+
 ## Known gaps
 
 - The harness does not create a product repository or issues for each client; the desks live in this repo.
+- No routing between AI models: decisions are plain code (cost scored 0/5, "not measured").
+- Full list in `CLAIMS.md`.
 - One process with SQLite (`data/`); a restart resumes deferred deliveries but is not a high-availability setup.
 - The public address is a temporary Cloudflare tunnel, so the endpoint URL changes each session.
 

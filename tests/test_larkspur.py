@@ -323,3 +323,47 @@ def test_low_priority_never_takes_the_last_two_slots():
             for _ in range(2):
                 world._SLOTS.release(); world._LOW.release()
     assert asyncio.run(third()) == "held back"
+
+
+def test_release_notes_name_the_client():
+    from harness import server
+    assert "Larkspur" in server.release_notes({"body": {"client_name": "Larkspur Pantry"}})
+    assert "Halden" in server.release_notes({"body": {"client_name": "Halden Trail"}})
+
+
+def test_swap_into_a_declared_allergen_is_refused():
+    TICKETS["LR-SW"] = ("swap", "LRO-16", "cust-LR16", "Can I swap to the fish pie next week?")
+    d, w = desk()
+    real = w.call
+    async def call(tool, **a):
+        if tool == "orders_get_subscription":
+            w.calls.append((tool, a))
+            return {"subscription": {"id": "LRS-16", "delivery_day": "tue", "allergens": ["fish"],
+                                     "meals": [{"name": "veggie option", "allergens": []},
+                                               {"name": "fish pie", "allergens": ["fish"]}]}}
+        return await real(tool, **a)
+    w.call = call
+    run(d, "LR-SW")
+    assert [t for t, a in w.calls if t == "subscription_swap"] == []
+    assert any("allergen" in (a.get("text") or "") for t, a in w.calls if t == "helpdesk_reply")
+
+
+def test_swap_into_a_safe_meal_goes_ahead():
+    TICKETS["LR-SW2"] = ("swap", "LRO-16", "cust-LR16", "Can I swap the fish pie for the veggie option next week?")
+    d, w = desk()
+    real = w.call
+    async def call(tool, **a):
+        if tool == "orders_get_subscription":
+            w.calls.append((tool, a))
+            return {"subscription": {"id": "LRS-16", "delivery_day": "tue", "allergens": ["fish"],
+                                     "meals": [{"name": "veggie option", "allergens": []},
+                                               {"name": "fish pie", "allergens": ["fish"]}]}}
+        return await real(tool, **a)
+    w.call = call
+    run(d, "LR-SW2")
+    assert [a["meal"] for t, a in w.calls if t == "subscription_swap"] == ["veggie option"]
+
+
+def test_swap_meal_name_drops_next_week():
+    d, w = desk()
+    assert d.choose_swap("Can I swap the curry for the veggie option next week?", {"allergens": []})[0] == "veggie option"

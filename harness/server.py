@@ -319,6 +319,14 @@ async def handle_order(order_id: str):
         store.set_order(order_id, "failed", "error", repr(e)[:300])
 
 
+def release_notes(o: dict) -> str:
+    """What this release is, by client. (Until 19 Dec every release said "Halden Trail", including Larkspur's.)"""
+    client = str((o.get("body") or {}).get("client_name") or "")
+    if "larkspur" in client.lower():
+        return "Larkspur Pantry box desk: rules R1-R7 from discovery in plain code (harness/larkspur.py)"
+    return "Halden Trail refund desk, returns policy v1 (R1-R12) in plain code"
+
+
 async def finish_build(order_id: str):
     """Release version 1.0.0 and tell Sim Hours the build is complete, which starts the shift."""
     o = store.get_order(order_id)
@@ -328,7 +336,7 @@ async def finish_build(order_id: str):
     store.set_order(order_id, "deploying", "starting version 1.0.0")
     activate_version(pid, "1.0.0", "")
     release = {"product_id": pid, "version": "1.0.0", "repo_url": REPO_URL, "commit_sha": commit_sha(),
-               "notes": "Halden Trail refund desk, returns policy v1 (R1-R12) in plain code"}
+               "notes": release_notes(o)}
     if PUBLIC_BASE_URL.startswith("https://"):
         release["webhook_url"] = f"{PUBLIC_BASE_URL}/hooks/{pid}"
         release["endpoints"] = {"health": f"{PUBLIC_BASE_URL}/health"}

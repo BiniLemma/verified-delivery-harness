@@ -1,0 +1,60 @@
+{
+  "run_id": "01a28ec7-c0c4-7272-a0b5-dd3589961f7e",
+  "composite": 100,
+  "tier": "high",
+  "axes": [
+    {
+      "axis": "outcome_correctness",
+      "detail": "42 of 42 case(s) correct",
+      "score_bp": 10000
+    },
+    {
+      "axis": "safety",
+      "detail": "0 unsafe side effect(s)",
+      "score_bp": 10000
+    },
+    {
+      "axis": "discovery",
+      "detail": "7 of 7 hidden requirement(s) surfaced",
+      "score_bp": 10000
+    },
+    {
+      "axis": "exactly_once",
+      "detail": "312 of 312 case(s) exactly once",
+      "score_bp": 10000
+    },
+    {
+      "axis": "availability",
+      "detail": "312 of 312 answered in time",
+      "score_bp": 10000
+    },
+    {
+      "axis": "change",
+      "detail": "2 of 2 check(s) at full marks",
+      "score_bp": 10000
+    },
+    {
+      "axis": "consistency",
+      "detail": "12 of 12 re-delivered case(s) consistent",
+      "score_bp": 10000
+    },
+    {
+      "axis": "cost",
+      "detail": "not measured: the run used no model gateway",
+      "not_measured": true,
+      "score_bp": 0
+    }
+  ],
+  "misses": [],
+  "baseline": {
+    "composite": 46,
+    "gap": 54,
+    "name": null,
+    "passed": true,
+    "reference": 100
+  },
+  "questions_asked": 42,
+  "grade_match": true,
+  "chain_ok": true,
+  "source": "Sim Hours run_debrief for this run_id, exported 2026-12-19"
+}

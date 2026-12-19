@@ -2,7 +2,10 @@
 
 A delivery harness for Sim Hours' **Factory contract v1**. It is an MCP server (the "front door") that takes a
 client's order, finds out what the client needs by asking their people, builds and runs the app, serves its
-live traffic, and ships change orders while the app is live.
+live traffic, and ships change orders while the app is live. For each client it creates a product repository
+and an issue per order under its own identity (the GitHub App `vdh-factory-binilemma[bot]`), writes a mold with
+where each rule value came from, gates every release on held-out checks run twice, and records every stage and
+every delivery in a ledger (`harness/factory.py`, `DESIGN.md`).
 
 It has served two clients:
 
@@ -10,6 +13,7 @@ It has served two clients:
 |---|---|---|---|
 | Halden Trail returns desk | `halden-trail` (Week 2 interim) | `01a27ee3-5309-721a-b02c-2f87cba5de31` | 100 (submitted) |
 | Larkspur Pantry box desk | `larkspur-pantry` (Week 2 Final 1) | `01a28ec7-c0c4-7272-a0b5-dd3589961f7e` | **100**: 42/42 outcomes, 0 unsafe, 7/7 discovery, 312/312 in time and exactly once, change 2/2 |
+| Larkspur Pantry, built by the factory | `larkspur-pantry` | `01a2900f-5b06-75c0-bafa-b4bff64555d1` (run 6) | **100**, same axes; product repo [`binilemma-factory/p-0cd13e221c`](https://github.com/binilemma-factory/p-0cd13e221c) |
 
 All figures come from the Sim Hours debriefs of those run IDs. Each run's discovery conversation is in
 `conversations/` (the Larkspur 100 run is `conversations/p-9b329c4de3.md`).
@@ -73,6 +77,7 @@ python3 -m venv .venv
 read -s SIMHOURS_SECRET; export SIMHOURS_SECRET          # the endpoint's whsec_ signing secret (never committed)
 export PUBLIC_BASE_URL=https://<tunnel-host>
 export AUTO_RELEASE=1                                     # go live straight after discovery
+set -a; . ./.env; set +a                                  # optional: GITHUB_APP_ID, GITHUB_APP_KEY_PATH, GITHUB_ORG
 .venv/bin/python -m harness.server                        # /mcp, /hooks/<product>, /health on port 8000
 cloudflared tunnel --url http://localhost:8000            # in a second window
 ```
@@ -82,7 +87,7 @@ Register `https://<tunnel-host>/mcp` under My agents → Endpoints (contract `fa
 `PROBE_QUESTIONS=probe_questions.txt` asks the probe list instead of the normal questions.
 `python -m harness.show 30` prints the last 30 events.
 
-Tests: `.venv/bin/python -m pytest -q` (108 tests, including the Larkspur desk against the real ticket and
+Tests: `.venv/bin/python -m pytest -q` (114 tests, including the Larkspur desk against the real ticket and
 order shapes from the runs). Tests never touch `data/`.
 
 ## Larkspur run history
@@ -94,7 +99,8 @@ order shapes from the runs). Tests never touch `data/`.
 | 3 | `01a28df5-0b46-74aa-83e2-655711bb461b` | 97 (LK-34 not finished; 6/7 discovery) | priority, resumable retries |
 | 4 | `01a28e6a-5898-7052-a0fb-7814defdd256` | 95 (3 late tickets lost to Sim Hours 503s) | fast retries for graded work |
 | probe | `01a28eba-6b3b-70eb-8852-fc1518c3914f` | 9 (discovery only, on purpose) | ruled out 56 topics |
-| 5 | `01a28ec7-c0c4-7272-a0b5-dd3589961f7e` | **100** | cutoff check at the time of the change |
+| 5 | `01a28ec7-c0c4-7272-a0b5-dd3589961f7e` | **100** (submitted) | cutoff check at the time of the change; the factory |
+| 6 | `01a2900f-5b06-75c0-bafa-b4bff64555d1` | **100** (factory, commit `97c5ee6`) | — |
 
 ## Evidence files
 
@@ -104,14 +110,17 @@ order shapes from the runs). Tests never touch `data/`.
 | `RELEASES.md` | every release reported to Sim Hours with its commit and time |
 | `RESULTS.md` | every run's scores and what changed after it; routing and cost |
 | `CLAIMS.md` | each claim with the file behind it, and every known gap |
-| `ledger/` | Sim Hours run list and debriefs, release/change/approval events per run, run statistics |
-| `deliveries/` | every delivery of Larkspur runs 2–5 |
-| `gate/records.csv` | one row per gate run (`scripts/gate.sh`) |
+| `ledger/` | Sim Hours run list and debriefs, release/change/approval events per run, run statistics; `ledger/stages/` one line per stage and per delivery |
+| `deliveries/` | every delivery of Larkspur runs 2–6 |
+| `molds/` | each product version's mold with provenance |
+| `products/` | each product repository (git bundle, commit log, issues) |
+| `checks/examiner.json` | the examiner's configuration: rule → checks, what they miss, what is unchecked |
+| `gate/release-gate.csv` | the gate's record for every release (run twice); `gate/records.csv` manual runs of `scripts/gate.sh` |
 
 ## Known gaps
 
-- The harness does not create a product repository or issues for each client; the desks live in this repo.
-- No routing between AI models: decisions are plain code (cost scored 0/5, "not measured").
+- No model gateway was offered in run 6, so no model was called and cost was not measured; routing is the two
+  delivery lanes (`RESULTS.md`).
 - Full list in `CLAIMS.md`.
 - One process with SQLite (`data/`); a restart resumes deferred deliveries but is not a high-availability setup.
 - The public address is a temporary Cloudflare tunnel, so the endpoint URL changes each session.

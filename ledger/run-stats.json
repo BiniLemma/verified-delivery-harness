@@ -27,6 +27,17 @@
       "deliveries_still_deferred_at_end": 17,
       "world_calls": 1778,
       "world_calls_unavailable": 0
+    },
+    "run6": {
+      "deliver_deferred_events": 121,
+      "deliver_deferred_box_changes": 121,
+      "deliver_finished_later": 121,
+      "deliveries_total": 311,
+      "deliveries_still_deferred_at_end": 0,
+      "deliveries_waiting_for_approval_at_end": 3,
+      "world_calls": 1795,
+      "world_calls_unavailable": 0,
+      "held_for_change": 1
     }
   }
 }

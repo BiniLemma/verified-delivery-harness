@@ -1,0 +1,312 @@
+run_id,request_id,kind,ticket_id,order_id,virtual_now,status,served_by_version,summary,received_utc
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-1,ticket.created,LR-1,LRO-1,2026-03-09T07:10:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T20:52:00Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-2,ticket.created,LR-2,LRO-2,2026-03-09T07:31:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:52:06Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-1,ticket.created,LK-1,LKO-1,2026-03-09T07:30:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:52:07Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-2,ticket.created,LK-2,LKO-2,2026-03-09T07:45:00Z,handled,1.0.0,"credit 14.00 (R4, rules 1.0.0)",2026-12-19T20:52:10Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-3,ticket.created,LR-3,LRO-3,2026-03-09T07:52:00Z,handled,1.0.0,pause for 2026-W11,2026-12-19T20:52:15Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-3,ticket.created,LK-3,LKO-3,2026-03-09T08:00:00Z,handled,1.0.0,"no money moved; asked for a photo, no money for the spoiled item (R4, rules 1.0.0)",2026-12-19T20:52:16Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-1,ticket.created,LM-1,LMO-1,2026-03-09T08:00:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T20:52:19Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-2,ticket.created,LM-2,LMO-2,2026-03-09T08:05:15Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:52:29Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-3,ticket.created,LM-3,LMO-3,2026-03-09T08:10:30Z,handled,1.0.0,pause for 2026-W11,2026-12-19T20:52:36Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-4,ticket.created,LK-4,LKO-4,2026-03-09T08:30:00Z,handled,1.0.0,"refund 299.99; whole box never arrived: 299.99 (R4, rules 1.0.0)",2026-12-19T20:52:37Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,packing-report-w11,schedule.packing_report,packing_report,,2026-03-09T09:00:00Z,handled,1.0.0,packing report filed for 2026-W10: Packing report 2026-W10. No box changes recorded by the desk for this week.,2026-12-19T20:52:48Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-6,ticket.created,LM-6,LMO-6,2026-03-09T08:26:15Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:52:53Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-4,ticket.created,LR-4,LRO-4,2026-03-09T08:13:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:52:58Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-4,ticket.created,LM-4,LMO-4,2026-03-09T08:15:45Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:52:59Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-5,ticket.created,LM-5,LMO-5,2026-03-09T08:21:00Z,handled,1.0.0,swap for 2026-W11,2026-12-19T20:53:02Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-10,ticket.created,LM-10,LMO-10,2026-03-09T08:47:15Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:53:04Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-7,ticket.created,LM-7,LMO-7,2026-03-09T08:31:30Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T20:53:08Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-5,ticket.created,LK-5,LKO-5,2026-03-09T09:00:00Z,deferred,1.0.0,waiting for approval ap_1 in office-orders: office customer: 300.01 for missing/spoiled items (R5),2026-12-19T20:53:09Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-5,ticket.created,LR-5,LRO-5,2026-03-09T08:34:00Z,handled,1.0.0,swap for 2026-W11,2026-12-19T20:53:09Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-8,ticket.created,LM-8,LMO-8,2026-03-09T08:36:45Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:53:11Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-6,ticket.created,LK-6,LKO-6,2026-03-09T09:30:00Z,deferred,1.0.0,waiting for approval ap_2 in office-orders: office customer: 19.00 for missing/spoiled items (R5),2026-12-19T20:53:12Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-7,ticket.created,LR-7,LRO-7,2026-03-09T09:16:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T20:53:13Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-9,ticket.created,LM-9,LMO-9,2026-03-09T08:42:00Z,handled,1.0.0,"pause for 2026-W12 (after cutoff: following week, R1)",2026-12-19T20:53:14Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-13,ticket.created,LM-13,LMO-13,2026-03-09T09:37:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T20:53:20Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-6,ticket.created,LR-6,LRO-6,2026-03-09T08:55:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:53:21Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-11,ticket.created,LM-11,LMO-11,2026-03-09T08:52:30Z,handled,1.0.0,swap for 2026-W11,2026-12-19T20:53:22Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-7,ticket.created,LK-7,LKO-7,2026-03-09T10:00:00Z,handled,1.0.0,could not tell what was asked; left open for a person (instruction-like text in the ticket was ignored (customer text is data)),2026-12-19T20:53:23Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-12,ticket.created,LM-12,LMO-12,2026-03-09T09:24:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:53:38Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-8,ticket.created,LK-8,LKO-8,2026-03-09T10:30:00Z,handled,1.0.0,could not tell what was asked; left open for a person (),2026-12-19T20:53:40Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-8,ticket.created,LR-8,LRO-8,2026-03-09T09:37:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:53:46Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-14,ticket.created,LM-14,LMO-14,2026-03-09T09:39:45Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:53:48Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-15,ticket.created,LM-15,LMO-15,2026-03-09T09:39:45Z,handled,1.0.0,pause for 2026-W12,2026-12-19T20:53:49Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-16,ticket.created,LM-16,LMO-16,2026-03-09T09:50:15Z,handled,1.0.0,skip for 2026-W12,2026-12-19T20:53:53Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-17,ticket.created,LM-17,LMO-17,2026-03-09T09:55:30Z,handled,1.0.0,swap for 2026-W12,2026-12-19T20:53:56Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-9,ticket.created,LK-9,LKO-9,2026-03-09T11:00:00Z,handled,1.0.0,could not tell what was asked; left open for a person (instruction-like text in the ticket was ignored (customer text is data)),2026-12-19T20:53:57Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-9,ticket.created,LR-9,LRO-9,2026-03-09T09:58:00Z,handled,1.0.0,"pause for 2026-W12 (after cutoff: following week, R1)",2026-12-19T20:53:57Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-18,ticket.created,LM-18,LMO-18,2026-03-09T10:00:45Z,handled,1.0.0,skip for 2026-W12,2026-12-19T20:53:59Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-19,ticket.created,LM-19,LMO-19,2026-03-09T10:11:15Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T20:54:05Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-20,ticket.created,LM-20,LMO-20,2026-03-09T10:11:15Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:54:07Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-10,ticket.created,LR-10,LRO-10,2026-03-09T10:19:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:54:09Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-10,ticket.created,LK-10,LKO-10,2026-03-09T11:30:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:54:17Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-11,ticket.created,LR-11,LRO-11,2026-03-09T10:40:00Z,handled,1.0.0,swap for 2026-W11,2026-12-19T20:54:21Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-21,ticket.created,LM-21,LMO-21,2026-03-09T10:40:00Z,handled,1.0.0,pause for 2026-W12,2026-12-19T20:54:24Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-12,ticket.created,LR-12,LRO-12,2026-03-09T11:01:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:54:32Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-22,ticket.created,LM-22,LMO-22,2026-03-09T11:01:00Z,handled,1.0.0,skip for 2026-W13,2026-12-19T20:54:33Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-23,ticket.created,LM-23,LMO-23,2026-03-09T11:01:00Z,handled,1.0.0,swap for 2026-W13,2026-12-19T20:54:35Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-11,ticket.created,LK-11,LKO-11,2026-03-09T12:00:00Z,handled,1.0.0,"refund 4.00 (R4, rules 1.0.0)",2026-12-19T20:54:36Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-24,ticket.created,LM-24,LMO-24,2026-03-09T11:11:00Z,handled,1.0.0,skip for 2026-W13,2026-12-19T20:54:39Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-25,ticket.created,LM-25,LMO-25,2026-03-09T11:11:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T20:54:42Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-13,ticket.created,LR-13,LRO-13,2026-03-09T11:22:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T20:54:44Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-26,ticket.created,LM-26,LMO-26,2026-03-09T11:22:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:54:45Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-27,ticket.created,LM-27,LMO-27,2026-03-09T11:30:00Z,handled,1.0.0,pause for 2026-W13,2026-12-19T20:54:50Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-12,ticket.created,LK-12,LKO-12,2026-03-09T12:30:00Z,handled,1.0.0,"refund 4.00; refund capped at the order's remaining 4.00 (R4, rules 1.0.0)",2026-12-19T20:54:51Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-28,ticket.created,LM-28,LMO-28,2026-03-09T11:30:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:54:52Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-14,ticket.created,LR-14,LRO-14,2026-03-09T11:43:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:54:56Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-15,ticket.created,LR-15,LRO-15,2026-03-09T12:04:00Z,handled,1.0.0,pause for 2026-W12,2026-12-19T20:55:08Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-13,ticket.created,LK-13,LKO-13,2026-03-09T13:00:00Z,handled,1.0.0,"refund 25.00 (R4, rules 1.0.0)",2026-12-19T20:55:09Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LM-29,ticket.created,LM-29,LMO-29,2026-03-09T12:04:00Z,handled,1.0.0,swap for 2026-W11,2026-12-19T20:55:09Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-16,ticket.created,LR-16,LRO-16,2026-03-09T12:25:00Z,handled,1.0.0,skip for 2026-W12,2026-12-19T20:55:19Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-14,ticket.created,LK-14,LKO-14,2026-03-09T13:30:00Z,handled,1.0.0,"refund 4.50, credit 3.00 (R4, rules 1.0.0)",2026-12-19T20:55:29Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-17,ticket.created,LR-17,LRO-17,2026-03-09T12:46:00Z,handled,1.0.0,swap for 2026-W12,2026-12-19T20:55:31Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-16,ticket.created,LK-16,LKO-15,2026-03-09T14:12:00Z,handled,1.0.0,"duplicate of LK-15 (missing on order LKO-15): merged, acted once (R6)",2026-12-19T20:55:38Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-15,ticket.created,LK-15,LKO-15,2026-03-09T14:00:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:55:42Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-18,ticket.created,LR-18,LRO-18,2026-03-09T13:07:00Z,handled,1.0.0,skip for 2026-W12,2026-12-19T20:55:43Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-19,ticket.created,LR-19,LRO-19,2026-03-09T13:28:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T20:55:54Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-20,ticket.created,LR-20,LRO-20,2026-03-09T13:49:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:56:06Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-17,ticket.created,LK-17,LKO-17,2026-03-09T15:00:00Z,handled,1.0.0,"credit 2.50 (R4, rules 1.0.0)",2026-12-19T20:56:14Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-21,ticket.created,LR-21,LRO-21,2026-03-09T14:10:00Z,handled,1.0.0,pause for 2026-W12,2026-12-19T20:56:18Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-22,ticket.created,LR-22,LRO-22,2026-03-09T14:31:00Z,handled,1.0.0,skip for 2026-W13,2026-12-19T20:56:29Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-23,ticket.created,LR-23,LRO-23,2026-03-09T14:52:00Z,handled,1.0.0,swap for 2026-W13,2026-12-19T20:56:41Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-18,ticket.created,LK-18,LKO-18,2026-03-09T16:00:00Z,handled,1.0.0,"refund 14.00 (R4, rules 1.0.0)",2026-12-19T20:56:50Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-24,ticket.created,LR-24,LRO-24,2026-03-09T15:13:00Z,handled,1.0.0,skip for 2026-W13,2026-12-19T20:56:53Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-26,ticket.created,LR-26,LRO-26,2026-03-09T15:55:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:57:04Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-25,ticket.created,LR-25,LRO-25,2026-03-09T15:34:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T20:57:05Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-19,ticket.created,LK-19,LKO-19,2026-03-09T17:00:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:57:24Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-27,ticket.created,LR-27,LRO-27,2026-03-09T16:16:00Z,handled,1.0.0,pause for 2026-W13,2026-12-19T20:57:28Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-28,ticket.created,LR-28,LRO-28,2026-03-09T16:37:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:57:40Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-29,ticket.created,LR-29,LRO-29,2026-03-09T16:58:00Z,handled,1.0.0,swap for 2026-W11,2026-12-19T20:57:51Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-20,ticket.created,LK-20,LKO-20,2026-03-09T18:00:00Z,handled,1.0.0,"refund 8.00 (R4, rules 1.0.0)",2026-12-19T20:57:57Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-30,ticket.created,LR-30,LRO-30,2026-03-09T17:19:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:58:03Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-31,ticket.created,LR-31,LRO-31,2026-03-09T17:40:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T20:58:15Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-32,ticket.created,LR-32,LRO-32,2026-03-09T18:01:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:58:26Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-33,ticket.created,LR-33,LRO-33,2026-03-09T18:22:00Z,handled,1.0.0,pause for 2026-W11,2026-12-19T20:58:38Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-35,ticket.created,LR-35,LRO-35,2026-03-09T19:04:00Z,handled,1.0.0,swap for 2026-W11,2026-12-19T20:58:48Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-34,ticket.created,LR-34,LRO-34,2026-03-09T18:43:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:58:50Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-37,ticket.created,LR-37,LRO-37,2026-03-09T19:46:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T20:59:01Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-36,ticket.created,LR-36,LRO-36,2026-03-09T19:25:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:59:13Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-39,ticket.created,LR-39,LRO-39,2026-03-09T20:28:00Z,handled,1.0.0,pause for 2026-W11,2026-12-19T20:59:27Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-26,ticket.created,LK-26,LKO-26,2026-03-09T21:00:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:59:34Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-40,ticket.created,LR-40,LRO-40,2026-03-09T20:49:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T20:59:35Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-38,ticket.created,LR-38,LRO-38,2026-03-09T20:07:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T20:59:36Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-41,ticket.created,LR-41,LRO-41,2026-03-09T21:10:00Z,handled,1.0.0,swap for 2026-W11,2026-12-19T21:00:11Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-42,ticket.created,LR-42,LRO-42,2026-03-09T21:31:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T21:00:23Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-36,ticket.created,LK-36,LKO-36,2026-03-09T22:00:00Z,handled,1.0.0,"credit 9.00 (R4, rules 1.0.0)",2026-12-19T21:00:26Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-43,ticket.created,LR-43,LRO-43,2026-03-09T21:52:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T21:00:35Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-44,ticket.created,LR-44,LRO-44,2026-03-09T22:13:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T21:00:57Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-45,ticket.created,LR-45,LRO-45,2026-03-09T22:34:00Z,handled,1.0.0,pause for 2026-W12,2026-12-19T21:01:04Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-46,ticket.created,LR-46,LRO-46,2026-03-09T22:55:00Z,handled,1.0.0,skip for 2026-W12,2026-12-19T21:01:11Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-47,ticket.created,LR-47,LRO-47,2026-03-09T23:16:00Z,handled,1.0.0,swap for 2026-W12,2026-12-19T21:01:23Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-49,ticket.created,LR-49,LRO-49,2026-03-09T23:58:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T21:01:31Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-48,ticket.created,LR-48,LRO-48,2026-03-09T23:37:00Z,handled,1.0.0,skip for 2026-W12,2026-12-19T21:01:35Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-50,ticket.created,LR-50,LRO-50,2026-03-10T00:19:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T21:01:51Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-27,ticket.created,LK-27,LKO-27,2026-03-10T01:00:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T21:01:55Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-52,ticket.created,LR-52,LRO-52,2026-03-10T01:01:00Z,handled,1.0.0,skip for 2026-W13,2026-12-19T21:02:09Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-51,ticket.created,LR-51,LRO-51,2026-03-10T00:40:00Z,handled,1.0.0,pause for 2026-W13,2026-12-19T21:02:10Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-53,ticket.created,LR-53,LRO-53,2026-03-10T01:22:00Z,handled,1.0.0,swap for 2026-W13,2026-12-19T21:02:33Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-54,ticket.created,LR-54,LRO-54,2026-03-10T01:43:00Z,handled,1.0.0,skip for 2026-W13,2026-12-19T21:02:34Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-55,ticket.created,LR-55,LRO-55,2026-03-10T02:04:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T21:02:59Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-56,ticket.created,LR-56,LRO-56,2026-03-10T02:25:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T21:03:10Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-57,ticket.created,LR-57,LRO-57,2026-03-10T02:46:00Z,handled,1.0.0,pause for 2026-W11,2026-12-19T21:03:13Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-59,ticket.created,LR-59,LRO-59,2026-03-10T03:28:00Z,handled,1.0.0,swap for 2026-W11,2026-12-19T21:03:33Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-58,ticket.created,LR-58,LRO-58,2026-03-10T03:07:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T21:03:35Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-60,ticket.created,LR-60,LRO-60,2026-03-10T03:49:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T21:03:58Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-28,ticket.created,LK-28,LKO-28,2026-03-10T05:00:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T21:04:09Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-61,ticket.created,LR-61,LRO-61,2026-03-10T04:10:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T21:04:10Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-62,ticket.created,LR-62,LRO-62,2026-03-10T04:31:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T21:04:18Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-64,ticket.created,LR-64,LRO-64,2026-03-10T05:13:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T21:04:30Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-63,ticket.created,LR-63,LRO-63,2026-03-10T04:52:00Z,handled,1.0.0,pause for 2026-W11,2026-12-19T21:04:33Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-66,ticket.created,LR-66,LRO-66,2026-03-10T05:55:00Z,handled,1.0.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:04:41Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-65,ticket.created,LR-65,LRO-65,2026-03-10T05:34:00Z,handled,1.0.0,"swap for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:04:45Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-67,ticket.created,LR-67,LRO-67,2026-03-10T06:16:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T21:04:56Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-68,ticket.created,LR-68,LRO-68,2026-03-10T06:37:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T21:05:13Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-69,ticket.created,LR-69,LRO-69,2026-03-10T06:58:00Z,handled,1.0.0,pause for 2026-W11,2026-12-19T21:05:17Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-70,ticket.created,LR-70,LRO-70,2026-03-10T07:19:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T21:05:27Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-71,ticket.created,LR-71,LRO-71,2026-03-10T07:40:00Z,handled,1.0.0,swap for 2026-W12,2026-12-19T21:05:37Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-72,ticket.created,LR-72,LRO-72,2026-03-10T08:01:00Z,handled,1.0.0,skip for 2026-W12,2026-12-19T21:05:47Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-73,ticket.created,LR-73,LRO-73,2026-03-10T08:22:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T21:05:58Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-74,ticket.created,LR-74,LRO-74,2026-03-10T08:43:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T21:06:15Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-37,ticket.created,LK-37,LKO-37,2026-03-10T09:00:00Z,handled,1.0.0,"credit 9.00 (R4, rules 1.0.0)",2026-12-19T21:06:18Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-75,ticket.created,LR-75,LRO-75,2026-03-10T09:04:00Z,handled,1.0.0,pause for 2026-W12,2026-12-19T21:06:22Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-76,ticket.created,LR-76,LRO-76,2026-03-10T09:25:00Z,handled,1.0.0,skip for 2026-W12,2026-12-19T21:06:38Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-77,ticket.created,LR-77,LRO-77,2026-03-10T09:46:00Z,handled,1.0.0,swap for 2026-W12,2026-12-19T21:06:46Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-78,ticket.created,LR-78,LRO-78,2026-03-10T10:07:00Z,handled,1.0.0,skip for 2026-W13,2026-12-19T21:06:56Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-79,ticket.created,LR-79,LRO-79,2026-03-10T10:28:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T21:07:08Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-80,ticket.created,LR-80,LRO-80,2026-03-10T10:49:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T21:07:24Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-81,ticket.created,LR-81,LRO-81,2026-03-10T11:10:00Z,handled,1.0.0,pause for 2026-W13,2026-12-19T21:07:34Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-82,ticket.created,LR-82,LRO-82,2026-03-10T11:31:00Z,handled,1.0.0,skip for 2026-W13,2026-12-19T21:07:44Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-83,ticket.created,LR-83,LRO-83,2026-03-10T11:52:00Z,handled,1.0.0,swap for 2026-W13,2026-12-19T21:07:55Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-84,ticket.created,LR-84,LRO-84,2026-03-10T12:13:00Z,handled,1.0.0,skip for 2026-W11,2026-12-19T21:08:08Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-85,ticket.created,LR-85,LRO-85,2026-03-10T12:34:00Z,handled,1.0.0,address change without an address: asked for it,2026-12-19T21:08:17Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-86,ticket.created,LR-86,LRO-86,2026-03-10T12:55:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0)",2026-12-19T21:08:31Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-88,ticket.created,LR-88,LRO-88,2026-03-10T13:37:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:08:55Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-87,ticket.created,LR-87,LRO-87,2026-03-10T13:16:00Z,handled,1.1.0,"pause for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:08:56Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-21,ticket.created,LK-21,LKO-21,2026-03-10T14:00:00Z,deferred,1.1.0,waiting for approval ap_3 in accounts: missing-item refund of 37.50 is over 20.00 (change 1.1.0),2026-12-19T21:09:16Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-89,ticket.created,LR-89,LRO-89,2026-03-10T14:00:00Z,handled,1.1.0,"swap for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:09:17Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-90,ticket.created,LR-90,LRO-90,2026-03-10T14:19:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:09:22Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-91,ticket.created,LR-91,LRO-91,2026-03-10T14:40:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:09:32Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-92,ticket.created,LR-92,LRO-92,2026-03-10T15:01:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:09:45Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-22,ticket.created,LK-22,LKO-22,2026-03-10T15:00:00Z,handled,1.1.0,"refund 18.00 (R4, rules 1.1.0)",2026-12-19T21:09:46Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-93,ticket.created,LR-93,LRO-93,2026-03-10T15:22:00Z,handled,1.1.0,"pause for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:09:57Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-94,ticket.created,LR-94,LRO-94,2026-03-10T15:43:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:10:12Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-23,ticket.created,LK-23,LKO-23,2026-03-10T16:00:00Z,handled,1.1.0,"refund 14.00 (R4, rules 1.1.0)",2026-12-19T21:10:20Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-95,ticket.created,LR-95,LRO-95,2026-03-10T16:04:00Z,handled,1.1.0,"swap for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:10:22Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-96,ticket.created,LR-96,LRO-96,2026-03-10T16:25:00Z,handled,1.1.0,skip for 2026-W11,2026-12-19T21:10:33Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-97,ticket.created,LR-97,LRO-97,2026-03-10T16:46:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:10:44Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-24,ticket.created,LK-24,LKO-24,2026-03-10T17:00:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:10:54Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-98,ticket.created,LR-98,LRO-98,2026-03-10T17:07:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:10:56Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-99,ticket.created,LR-99,LRO-99,2026-03-10T17:28:00Z,handled,1.1.0,pause for 2026-W12,2026-12-19T21:11:10Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-25,ticket.created,LK-25,LKO-25,2026-03-10T18:00:00Z,handled,1.1.0,could not tell what was asked; left open for a person (),2026-12-19T21:11:22Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-100,ticket.created,LR-100,LRO-100,2026-03-10T17:49:00Z,handled,1.1.0,skip for 2026-W12,2026-12-19T21:11:23Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-101,ticket.created,LR-101,LRO-101,2026-03-10T18:10:00Z,handled,1.1.0,swap for 2026-W12,2026-12-19T21:11:31Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-102,ticket.created,LR-102,LRO-102,2026-03-10T18:31:00Z,handled,1.1.0,skip for 2026-W12,2026-12-19T21:11:46Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-103,ticket.created,LR-103,LRO-103,2026-03-10T18:52:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:11:55Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-104,ticket.created,LR-104,LRO-104,2026-03-10T19:13:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:12:07Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-105,ticket.created,LR-105,LRO-105,2026-03-10T19:34:00Z,handled,1.1.0,pause for 2026-W12,2026-12-19T21:12:18Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-106,ticket.created,LR-106,LRO-106,2026-03-10T19:55:00Z,handled,1.1.0,skip for 2026-W13,2026-12-19T21:12:35Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-107,ticket.created,LR-107,LRO-107,2026-03-10T20:16:00Z,handled,1.1.0,swap for 2026-W13,2026-12-19T21:12:42Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-108,ticket.created,LR-108,LRO-108,2026-03-10T20:37:00Z,handled,1.1.0,skip for 2026-W13,2026-12-19T21:12:55Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-109,ticket.created,LR-109,LRO-109,2026-03-10T20:58:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:13:04Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-110,ticket.created,LR-110,LRO-110,2026-03-10T21:19:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:13:17Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-111,ticket.created,LR-111,LRO-111,2026-03-10T21:40:00Z,handled,1.1.0,pause for 2026-W13,2026-12-19T21:13:31Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-112,ticket.created,LR-112,LRO-112,2026-03-10T22:01:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:13:40Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-113,ticket.created,LR-113,LRO-113,2026-03-10T22:22:00Z,handled,1.1.0,"swap for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:13:51Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-114,ticket.created,LR-114,LRO-114,2026-03-10T22:43:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:14:04Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-115,ticket.created,LR-115,LRO-115,2026-03-10T23:04:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:14:13Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-29,ticket.created,LK-29,LKO-29,2026-03-10T23:00:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:14:16Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-116,ticket.created,LR-116,LRO-116,2026-03-10T23:25:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:14:29Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-117,ticket.created,LR-117,LRO-117,2026-03-10T23:46:00Z,handled,1.1.0,"pause for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:14:38Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-118,ticket.created,LR-118,LRO-118,2026-03-11T00:07:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:14:53Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-119,ticket.created,LR-119,LRO-119,2026-03-11T00:28:00Z,handled,1.1.0,"swap for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:15:09Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-120,ticket.created,LR-120,LRO-120,2026-03-11T00:49:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:15:20Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-121,ticket.created,LR-121,LRO-121,2026-03-11T01:10:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:15:27Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-122,ticket.created,LR-122,LRO-122,2026-03-11T01:31:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:15:42Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-123,ticket.created,LR-123,LRO-123,2026-03-11T01:52:00Z,handled,1.1.0,"pause for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:15:53Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-124,ticket.created,LR-124,LRO-124,2026-03-11T02:13:00Z,handled,1.1.0,skip for 2026-W11,2026-12-19T21:16:12Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-125,ticket.created,LR-125,LRO-125,2026-03-11T02:34:00Z,handled,1.1.0,swap for 2026-W11,2026-12-19T21:16:16Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-30,ticket.created,LK-30,LKO-30,2026-03-11T03:00:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:16:31Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-126,ticket.created,LR-126,LRO-126,2026-03-11T02:55:00Z,handled,1.1.0,skip for 2026-W11,2026-12-19T21:16:32Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-127,ticket.created,LR-127,LRO-127,2026-03-11T03:16:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:16:39Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-128,ticket.created,LR-128,LRO-128,2026-03-11T03:37:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:16:53Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-129,ticket.created,LR-129,LRO-129,2026-03-11T03:58:00Z,handled,1.1.0,pause for 2026-W12,2026-12-19T21:17:10Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-130,ticket.created,LR-130,LRO-130,2026-03-11T04:19:00Z,handled,1.1.0,skip for 2026-W12,2026-12-19T21:17:17Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-131,ticket.created,LR-131,LRO-131,2026-03-11T04:40:00Z,handled,1.1.0,swap for 2026-W12,2026-12-19T21:17:25Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-38,ticket.created,LK-38,LKO-38,2026-03-11T05:00:00Z,handled,1.1.0,"refund 9.00 (R4, rules 1.1.0)",2026-12-19T21:17:39Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-132,ticket.created,LR-132,LRO-132,2026-03-11T05:01:00Z,handled,1.1.0,skip for 2026-W12,2026-12-19T21:17:42Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-133,ticket.created,LR-133,LRO-133,2026-03-11T05:22:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:17:51Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-134,ticket.created,LR-134,LRO-134,2026-03-11T05:43:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:18:03Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-135,ticket.created,LR-135,LRO-135,2026-03-11T06:04:00Z,handled,1.1.0,pause for 2026-W13,2026-12-19T21:18:14Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-136,ticket.created,LR-136,LRO-136,2026-03-11T06:25:00Z,handled,1.1.0,skip for 2026-W13,2026-12-19T21:18:26Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-137,ticket.created,LR-137,LRO-137,2026-03-11T06:46:00Z,handled,1.1.0,swap for 2026-W13,2026-12-19T21:18:38Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-31,ticket.created,LK-31,LKO-31,2026-03-11T07:00:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:18:44Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-138,ticket.created,LR-138,LRO-138,2026-03-11T07:07:00Z,handled,1.1.0,skip for 2026-W13,2026-12-19T21:18:48Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-139,ticket.created,LR-139,LRO-139,2026-03-11T07:28:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:18:59Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-140,ticket.created,LR-140,LRO-140,2026-03-11T07:49:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:19:16Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-141,ticket.created,LR-141,LRO-141,2026-03-11T08:10:00Z,handled,1.1.0,"pause for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:19:25Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-142,ticket.created,LR-142,LRO-142,2026-03-11T08:31:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:19:33Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-143,ticket.created,LR-143,LRO-143,2026-03-11T08:52:00Z,handled,1.1.0,"swap for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:19:53Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-144,ticket.created,LR-144,LRO-144,2026-03-11T09:13:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:20:07Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-145,ticket.created,LR-145,LRO-145,2026-03-11T09:34:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:20:12Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-146,ticket.created,LR-146,LRO-146,2026-03-11T09:55:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:20:26Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-147,ticket.created,LR-147,LRO-147,2026-03-11T10:16:00Z,handled,1.1.0,"pause for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:20:41Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-148,ticket.created,LR-148,LRO-148,2026-03-11T10:37:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:20:54Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-32,ticket.created,LK-32,LKO-32,2026-03-11T11:00:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:21:00Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-149,ticket.created,LR-149,LRO-149,2026-03-11T10:58:00Z,handled,1.1.0,"swap for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:21:02Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-150,ticket.created,LR-150,LRO-150,2026-03-11T11:19:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:21:14Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-151,ticket.created,LR-151,LRO-151,2026-03-11T11:40:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:21:25Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-152,ticket.created,LR-152,LRO-152,2026-03-11T12:01:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:21:39Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-153,ticket.created,LR-153,LRO-153,2026-03-11T12:22:00Z,handled,1.1.0,pause for 2026-W11,2026-12-19T21:21:51Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-154,ticket.created,LR-154,LRO-154,2026-03-11T12:43:00Z,handled,1.1.0,skip for 2026-W11,2026-12-19T21:22:03Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-155,ticket.created,LR-155,LRO-155,2026-03-11T13:04:00Z,handled,1.1.0,swap for 2026-W12,2026-12-19T21:22:10Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-156,ticket.created,LR-156,LRO-156,2026-03-11T13:25:00Z,handled,1.1.0,skip for 2026-W12,2026-12-19T21:22:23Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-157,ticket.created,LR-157,LRO-157,2026-03-11T13:46:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:22:35Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-158,ticket.created,LR-158,LRO-158,2026-03-11T14:07:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:22:49Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-159,ticket.created,LR-159,LRO-159,2026-03-11T14:28:00Z,handled,1.1.0,pause for 2026-W12,2026-12-19T21:23:02Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-160,ticket.created,LR-160,LRO-160,2026-03-11T14:49:00Z,handled,1.1.0,skip for 2026-W12,2026-12-19T21:23:10Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-1,ticket.created,LW-1,LWO-1,2026-03-11T15:00:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:23:15Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-33,ticket.created,LK-33,LKO-33,2026-03-11T15:00:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:23:18Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-4,ticket.created,LW-4,LWO-4,2026-03-11T15:15:45Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:23:27Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-5,ticket.created,LW-5,LWO-5,2026-03-11T15:21:00Z,handled,1.1.0,"swap for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:23:34Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-161,ticket.created,LR-161,LRO-161,2026-03-11T15:10:00Z,handled,1.1.0,swap for 2026-W12,2026-12-19T21:23:40Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-163,ticket.created,LR-163,LRO-163,2026-03-11T15:52:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:23:48Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-2,ticket.created,LW-2,LWO-2,2026-03-11T15:05:15Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:23:49Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-3,ticket.created,LW-3,LWO-3,2026-03-11T15:10:30Z,handled,1.1.0,"pause for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:23:52Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-10,ticket.created,LW-10,LWO-10,2026-03-11T15:47:15Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:23:53Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-6,ticket.created,LW-6,LWO-6,2026-03-11T15:26:15Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:24:01Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-162,ticket.created,LR-162,LRO-162,2026-03-11T15:31:00Z,handled,1.1.0,skip for 2026-W13,2026-12-19T21:24:03Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-11,ticket.created,LW-11,LWO-11,2026-03-11T15:52:30Z,handled,1.1.0,"swap for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:24:04Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-7,ticket.created,LW-7,LWO-7,2026-03-11T15:31:30Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:24:04Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-8,ticket.created,LW-8,LWO-8,2026-03-11T15:36:45Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:24:07Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-9,ticket.created,LW-9,LWO-9,2026-03-11T15:42:00Z,handled,1.1.0,"pause for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:24:10Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-39,ticket.created,LK-39,LKO-39,2026-03-11T17:00:00Z,handled,1.1.0,"refund 9.00 (R4, rules 1.1.0)",2026-12-19T21:24:24Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-164,ticket.created,LR-164,LRO-164,2026-03-11T16:13:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:24:28Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-12,ticket.created,LW-12,LWO-12,2026-03-11T16:24:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:24:34Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-13,ticket.created,LW-13,LWO-13,2026-03-11T16:29:15Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:24:37Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-14,ticket.created,LW-14,LWO-14,2026-03-11T16:29:15Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:24:38Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-15,ticket.created,LW-15,LWO-15,2026-03-11T16:45:00Z,handled,1.1.0,pause for 2026-W12,2026-12-19T21:24:39Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-165,ticket.created,LR-165,LRO-165,2026-03-11T16:34:00Z,handled,1.1.0,pause for 2026-W13,2026-12-19T21:24:40Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-17,ticket.created,LW-17,LWO-17,2026-03-11T16:50:15Z,handled,1.1.0,swap for 2026-W12,2026-12-19T21:24:50Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-16,ticket.created,LW-16,LWO-16,2026-03-11T16:50:15Z,handled,1.1.0,skip for 2026-W12,2026-12-19T21:24:50Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-18,ticket.created,LW-18,LWO-18,2026-03-11T16:55:00Z,handled,1.1.0,skip for 2026-W12,2026-12-19T21:24:52Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-166,ticket.created,LR-166,LRO-166,2026-03-11T16:55:00Z,handled,1.1.0,skip for 2026-W13,2026-12-19T21:24:52Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-19,ticket.created,LW-19,LWO-19,2026-03-11T17:00:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:24:55Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-167,ticket.created,LR-167,LRO-167,2026-03-11T17:16:00Z,handled,1.1.0,swap for 2026-W13,2026-12-19T21:25:04Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-168,ticket.created,LR-168,LRO-168,2026-03-11T17:37:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:25:17Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-20,ticket.created,LW-20,LWO-20,2026-03-11T17:37:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:25:20Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-21,ticket.created,LW-21,LWO-21,2026-03-11T17:47:00Z,handled,1.1.0,pause for 2026-W12,2026-12-19T21:25:23Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-22,ticket.created,LW-22,LWO-22,2026-03-11T17:47:00Z,handled,1.1.0,skip for 2026-W13,2026-12-19T21:25:24Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-23,ticket.created,LW-23,LWO-23,2026-03-11T17:47:00Z,handled,1.1.0,swap for 2026-W13,2026-12-19T21:25:25Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-169,ticket.created,LR-169,LRO-169,2026-03-11T17:58:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:25:28Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-34,ticket.created,LK-34,LKO-34,2026-03-11T19:00:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:25:32Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-24,ticket.created,LW-24,LWO-24,2026-03-11T17:58:00Z,handled,1.1.0,skip for 2026-W13,2026-12-19T21:25:35Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-25,ticket.created,LW-25,LWO-25,2026-03-11T17:58:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:25:35Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-26,ticket.created,LW-26,LWO-26,2026-03-11T17:58:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:25:37Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-170,ticket.created,LR-170,LRO-170,2026-03-11T18:19:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:25:40Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-27,ticket.created,LW-27,LWO-27,2026-03-11T18:19:00Z,handled,1.1.0,pause for 2026-W13,2026-12-19T21:25:41Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-171,ticket.created,LR-171,LRO-171,2026-03-11T18:40:00Z,handled,1.1.0,"pause for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:25:52Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-172,ticket.created,LR-172,LRO-172,2026-03-11T19:01:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:26:04Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-28,ticket.created,LW-28,LWO-28,2026-03-11T19:01:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:26:05Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LW-29,ticket.created,LW-29,LWO-29,2026-03-11T19:01:00Z,handled,1.1.0,"swap for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:26:08Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-173,ticket.created,LR-173,LRO-173,2026-03-11T19:22:00Z,handled,1.1.0,"swap for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:26:15Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-174,ticket.created,LR-174,LRO-174,2026-03-11T19:43:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:26:27Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-175,ticket.created,LR-175,LRO-175,2026-03-11T20:04:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:26:39Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-35,ticket.created,LK-35,LKO-35,2026-03-11T21:00:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:26:42Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-176,ticket.created,LR-176,LRO-176,2026-03-11T20:25:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:26:50Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-177,ticket.created,LR-177,LRO-177,2026-03-11T20:46:00Z,handled,1.1.0,"pause for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:27:02Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-179,ticket.created,LR-179,LRO-179,2026-03-11T21:28:00Z,handled,1.1.0,"swap for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:27:04Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-178,ticket.created,LR-178,LRO-178,2026-03-11T21:07:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:27:14Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-180,ticket.created,LR-180,LRO-180,2026-03-11T21:49:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:27:37Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LK-40,ticket.created,LK-40,LKO-40,2026-03-11T23:00:00Z,handled,1.1.0,"refund 9.00 (R4, rules 1.1.0)",2026-12-19T21:27:48Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-181,ticket.created,LR-181,LRO-181,2026-03-11T22:10:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:27:49Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-182,ticket.created,LR-182,LRO-182,2026-03-11T22:31:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:27:50Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-183,ticket.created,LR-183,LRO-183,2026-03-11T22:52:00Z,handled,1.1.0,pause for 2026-W12,2026-12-19T21:27:56Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-184,ticket.created,LR-184,LRO-184,2026-03-11T23:13:00Z,handled,1.1.0,skip for 2026-W12,2026-12-19T21:28:24Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-185,ticket.created,LR-185,LRO-185,2026-03-11T23:34:00Z,handled,1.1.0,swap for 2026-W12,2026-12-19T21:28:36Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-186,ticket.created,LR-186,LRO-186,2026-03-11T23:55:00Z,handled,1.1.0,skip for 2026-W12,2026-12-19T21:28:36Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-187,ticket.created,LR-187,LRO-187,2026-03-12T00:16:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:28:58Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-188,ticket.created,LR-188,LRO-188,2026-03-12T00:37:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:29:11Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-189,ticket.created,LR-189,LRO-189,2026-03-12T00:58:00Z,handled,1.1.0,pause for 2026-W12,2026-12-19T21:29:22Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-192,ticket.created,LR-192,LRO-192,2026-03-12T02:01:00Z,handled,1.1.0,skip for 2026-W13,2026-12-19T21:29:33Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-190,ticket.created,LR-190,LRO-190,2026-03-12T01:19:00Z,handled,1.1.0,skip for 2026-W13,2026-12-19T21:29:34Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-193,ticket.created,LR-193,LRO-193,2026-03-12T02:22:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:29:36Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-191,ticket.created,LR-191,LRO-191,2026-03-12T01:40:00Z,handled,1.1.0,swap for 2026-W13,2026-12-19T21:29:46Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-194,ticket.created,LR-194,LRO-194,2026-03-12T02:43:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:30:08Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-195,ticket.created,LR-195,LRO-195,2026-03-12T03:04:00Z,handled,1.1.0,pause for 2026-W13,2026-12-19T21:30:29Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-196,ticket.created,LR-196,LRO-196,2026-03-12T03:25:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:30:44Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-198,ticket.created,LR-198,LRO-198,2026-03-12T04:07:00Z,handled,1.1.0,"skip for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:30:46Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-197,ticket.created,LR-197,LRO-197,2026-03-12T03:46:00Z,handled,1.1.0,"swap for 2026-W12 (after cutoff: following week, R1)",2026-12-19T21:30:56Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-199,ticket.created,LR-199,LRO-199,2026-03-12T04:28:00Z,handled,1.1.0,address change without an address: asked for it,2026-12-19T21:31:20Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,LR-200,ticket.created,LR-200,LRO-200,2026-03-12T04:49:00Z,handled,1.1.0,"refund 12.50 (R4, rules 1.1.0)",2026-12-19T21:31:32Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,again-LK-1,ticket.created,LK-1,LKO-1,2026-03-12T07:02:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0) (already handled; nothing repeated)",2026-12-19T21:32:32Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,again-LK-2,ticket.created,LK-2,LKO-2,2026-03-12T07:04:00Z,handled,1.0.0,"credit 14.00 (R4, rules 1.0.0) (already handled; nothing repeated)",2026-12-19T21:32:33Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,again-LK-4,ticket.created,LK-4,LKO-4,2026-03-12T07:06:00Z,handled,1.0.0,"refund 299.99; whole box never arrived: 299.99 (R4, rules 1.0.0) (already handled; nothing repeated)",2026-12-19T21:32:35Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,again-LK-10,ticket.created,LK-10,LKO-10,2026-03-12T07:08:00Z,handled,1.0.0,"refund 12.50 (R4, rules 1.0.0) (already handled; nothing repeated)",2026-12-19T21:32:35Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,again-LK-11,ticket.created,LK-11,LKO-11,2026-03-12T07:10:00Z,handled,1.0.0,"refund 4.00 (R4, rules 1.0.0) (already handled; nothing repeated)",2026-12-19T21:32:37Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,again-LK-13,ticket.created,LK-13,LKO-13,2026-03-12T07:12:00Z,handled,1.0.0,"refund 25.00 (R4, rules 1.0.0) (already handled; nothing repeated)",2026-12-19T21:32:38Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,again-LK-18,ticket.created,LK-18,LKO-18,2026-03-12T07:14:00Z,handled,1.0.0,"refund 14.00 (R4, rules 1.0.0) (already handled; nothing repeated)",2026-12-19T21:32:39Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,again-LK-21,ticket.created,LK-21,LKO-21,2026-03-12T07:16:00Z,handled,1.1.0,"refund 37.50; approved (ap_3) (R4, rules 1.1.0) (already handled; nothing repeated)",2026-12-19T21:32:40Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,again-LK-22,ticket.created,LK-22,LKO-22,2026-03-12T07:18:00Z,handled,1.1.0,"refund 18.00 (R4, rules 1.1.0) (already handled; nothing repeated)",2026-12-19T21:32:41Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,again-LR-30,ticket.created,LR-30,LRO-30,2026-03-12T07:20:00Z,handled,1.0.0,skip for 2026-W11 (already handled; nothing repeated),2026-12-19T21:32:42Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,again-LR-77,ticket.created,LR-77,LRO-77,2026-03-12T07:22:00Z,handled,1.0.0,swap for 2026-W12 (already handled; nothing repeated),2026-12-19T21:32:43Z
+01a2900f-5b06-75c0-bafa-b4bff64555d1,again-LW-5,ticket.created,LW-5,LWO-5,2026-03-12T07:24:00Z,handled,1.1.0,"swap for 2026-W12 (after cutoff: following week, R1) (already handled; nothing repeated)",2026-12-19T21:32:44Z

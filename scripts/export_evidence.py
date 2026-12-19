@@ -52,7 +52,8 @@ def main(data_dir: str, label: str, run_id: str):
                         str(r.get("summary", ""))[:300], utc(at)])
 
     (ROOT / "ledger").mkdir(exist_ok=True)
-    keep = ("submit_order", "build_complete", "change_live", "order_error", "webhook_approval")
+    keep = ("submit_order", "build_complete", "change_live", "order_error", "webhook_approval", "model_gateway",
+            "gate", "held_for_change", "factory_error")
     with open(ROOT / "ledger" / f"events-{label}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["run_id", "utc", "event", "order_id", "detail"])

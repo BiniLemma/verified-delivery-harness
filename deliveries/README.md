@@ -15,6 +15,9 @@ Every delivery the harness answered in each Larkspur Pantry run, exported from t
 | `larkspur-run3.csv` | `01a28df5` | 312 (one is the test entry `wr1`, see CLAIMS G9) |
 | `larkspur-run4.csv` | `01a28e6a` | 311 |
 | `larkspur-run5.csv` | `01a28ec7` (submitted, 100) | 311 |
+| `larkspur-run6.csv` | `01a2900f` (factory, 100) | 311 (3 `deferred` = waiting for approval at the time; then approved and refunded) |
 
-Sim Hours counted 312 cases for runs 3–5 (`ledger/debriefs/`); the harness stores one row per `request_id`,
+Sim Hours counted 312 cases for runs 3–6 (`ledger/debriefs/`); the harness stores one row per `request_id`,
 so a request delivered twice appears once here.
+
+From run 6 each delivery also has its own ledger line (lane, world calls, time, outcome, version, commit) in `ledger/stages/<product>.jsonl`.

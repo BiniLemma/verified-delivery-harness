@@ -1,5 +1,17 @@
 [
   {
+    "run_id": "01a2900f-5b06-75c0-bafa-b4bff64555d1",
+    "scenario_id": "larkspur-pantry",
+    "started_at": "2026-12-19T20:47:35.349717+00:00",
+    "closed_at": "2026-12-19T21:32:45.843747+00:00",
+    "status": "closed",
+    "composite": 100,
+    "tier": "high",
+    "is_final": false,
+    "final_run_id": "01a28ec7-c0c4-7272-a0b5-dd3589961f7e",
+    "source": "assignment"
+  },
+  {
     "run_id": "01a28ec7-c0c4-7272-a0b5-dd3589961f7e",
     "scenario_id": "larkspur-pantry",
     "started_at": "2026-12-19T14:49:45.696871+00:00",

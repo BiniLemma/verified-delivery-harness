@@ -1,0 +1,27 @@
+commit d4e6bd82c56eed42a5b15e7f7a76d1dee4b651df
+Author: vdh-factory-binilemma[bot] <371220121+vdh-factory-binilemma[bot]@users.noreply.github.com>
+Date:   2026-12-19T21:08:25Z
+
+Build the Larkspur Pantry desk from the mold (v1.1.0)
+
+Issue: binilemma-factory/p-0cd13e221c#2
+Run: 01a2900f-5b06-75c0-bafa-b4bff64555d1
+Order: larkspur-change-1
+Harness-Commit: 97c5ee6df5950e665d9ef6f308aae5ca3d702a42
+
+commit df41d92c71dd7058e0237ebbce07eabe51140864
+Author: vdh-factory-binilemma[bot] <371220121+vdh-factory-binilemma[bot]@users.noreply.github.com>
+Date:   2026-12-19T20:51:17Z
+
+Build the Larkspur Pantry desk from the mold (v1.0.0)
+
+Issue: binilemma-factory/p-0cd13e221c#1
+Run: 01a2900f-5b06-75c0-bafa-b4bff64555d1
+Order: larkspur-order-1
+Harness-Commit: 97c5ee6df5950e665d9ef6f308aae5ca3d702a42
+
+commit 9637c01237f780da4f41d4f8a479ecb515311033
+Author: vdh-factory-binilemma[bot] <371220121+vdh-factory-binilemma[bot]@users.noreply.github.com>
+Date:   2026-12-19T20:51:10Z
+
+Create the Larkspur Pantry product repository

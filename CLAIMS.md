@@ -41,6 +41,8 @@ not claiming it.
 | G10 | Halden Trail runs are scored in `ledger/sim-hours-runs.json`, but their deliveries were not exported. | Halden figures rest on the Sim Hours run list only. | Results |
 | G11 | The run pages of runs 5 and 6 showed "12" and "10 unsafe moves recorded" while their debriefs count 0 unsafe side effects; I cannot see what the page counts. | Unexplained banner. | Results |
 | G12 | Before `tests/conftest.py` removed the GitHub App settings from the test environment, one test run with `.env` loaded created a real repository, `binilemma-factory/p-test-fac`, with test issues (fixed, then the repository was deleted). | A test reached GitHub once. | Checks and gate |
+| G13 | In run 6 the release's webhook URL was malformed (`https://https://...trycloudflare.com/hooks/p-0cd13e221c`, see `ledger/events-larkspur-run6.csv`): the tunnel address was set with `https://` twice when the harness was started. No world webhook reached the harness; approvals were found by the approval poller (`teamchat_get_approval`) instead, and the run still scored 100. | Webhooks (approval.decided, refund.settled) were not used in run 6. | Deployment and traffic |
+| G14 | `scripts/export_evidence.py` cuts each event to 600 characters, so the 1.0.0 release answer in `ledger/events-larkspur-run6.csv` is cut before its sequence number; seq 95 in `RELEASES.md` comes from the run's own database, which is not committed. seq 1589 for 1.1.0 is in the file. | One release figure is not visible in a committed file. | Build and traceability |
 
 ## How this was built
 

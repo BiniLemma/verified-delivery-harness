@@ -470,19 +470,25 @@ class BoxDesk:
         names = ["subscription_id", "subscription", "ticket_subscription", "customer", "ticket_customer", "order",
                  "cust_to_sub", "sub_plus_cust", "order_to_sub", "sub_plus_order"]
         labelled = [(n, str(x)) for n, x in zip(names, cands) if x]
-        best = self.kv_get(key(self.pid, "sub_pattern"))            # the id form that worked last time goes first
+        # live run 19 Dec: subscriptions are the order id with O- -> S- (LRO-17 -> LRS-17, LMO-29 -> LMS-29)
+        best = self.kv_get(key(self.pid, "sub_pattern")) or "order_to_sub"
         labelled.sort(key=lambda nx: 0 if nx[0] == best else 1)
+        unavailable = False
         for n, c in labelled:
             known = self.kv_get(key(self.pid, "sub", c))
             if known:
                 return known["id"], known["sub"]
             out = await self.call("orders_get_subscription", subscription_id=c)
+            if isinstance(out, dict) and out.get("error") == "unavailable":
+                unavailable = True
             if isinstance(out, dict) and not is_error(out):
                 sub = out.get("subscription", out)
                 self.kv_put(key(self.pid, "sub", c), {"id": str(sub.get("id") or c), "sub": sub})
                 self.kv_put(key(self.pid, "sub_pattern"), n)
                 return str(sub.get("id") or c), sub
-        return (str(cust or oid), {})
+        if unavailable:
+            raise TemporaryError("orders system unavailable while looking up the subscription")
+        return ((oid.replace("O-", "S-") if oid and "O-" in oid else str(cust or oid)), {})
 
     def choose_swap(self, text, sub):
         allergens = [a.lower() for a in (pick(sub, "allergens") or []) if isinstance(a, str)]
@@ -550,8 +556,23 @@ class BoxDesk:
 
     # -------------------------------------------------------------- approvals (R3, R5)
     async def ask_approval(self, tid, oid, channel, amount, action, intent, rules, reason, plan=None):
-        out = await self.must("teamchat_request_approval", channel=channel, subject=tid, amount=int(amount), reason=reason,
-                              idempotency_key=key(tid, "approval", channel))
+        # live run 19 Dec: "#office-orders" came back channel_unknown; try the name without (or with) the "#"
+        tried = []
+        for ch in (self.kv_get(key(self.pid, "channel", channel)) or channel, channel.lstrip("#"), "#" + channel.lstrip("#")):
+            if ch in tried:
+                continue
+            tried.append(ch)
+            out = await self.call("teamchat_request_approval", channel=ch, subject=tid, amount=int(amount), reason=reason,
+                                  idempotency_key=key(tid, "approval", ch))
+            if isinstance(out, dict) and out.get("error") == "channel_unknown":
+                continue
+            if is_error(out):
+                raise TemporaryError(f"teamchat_request_approval: {out}")
+            self.kv_put(key(self.pid, "channel", channel), ch)
+            channel = ch
+            break
+        else:
+            raise TemporaryError(f"no approval channel accepted: tried {tried}")
         aid = str(pick(out, "approval_id", "id") or "")
         self.kv_put(key(self.pid, "approval", aid), {"ticket_id": tid, "order_id": oid, "action": action, "amount": amount,
                                                       "intent": intent, "plan": plan, "version": rules["version"]})

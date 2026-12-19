@@ -209,3 +209,32 @@ def test_customer_asking_too_much_gets_meal_price():
 def test_meal_with_declared_allergen_refunded_at_meal_price():
     d, w, r = extra("LK-19")
     assert money(w) == [("payments_refund", 1250)]
+
+
+def test_channel_without_hash_is_tried_when_unknown():
+    d, w = desk()
+    real = w.call
+    async def call(tool, **a):
+        if tool == "teamchat_request_approval" and a["channel"].startswith("#"):
+            w.calls.append((tool, a)); return {"error": "channel_unknown"}
+        return await real(tool, **a)
+    w.call = call
+    r = run(d, "OF-1")
+    chans = [a["channel"] for t, a in w.calls if t == "teamchat_request_approval"]
+    assert chans == ["#office-orders", "office-orders"] and r["status"] == "deferred"
+
+
+def test_subscription_id_is_order_id_with_s():
+    d, w = desk()
+    real = w.call
+    async def call(tool, **a):
+        if tool == "orders_get_subscription":
+            w.calls.append((tool, a))
+            return {"subscription": {"id": "LRS-16", "status": "active", "allergens": [], "delivery_day": "tue"}} \
+                if a["subscription_id"] == "LRS-16" else {"error": "subscription_unknown"}
+        return await real(tool, **a)
+    w.call = call
+    run(d, "LR-16")
+    looked = [a["subscription_id"] for t, a in w.calls if t == "orders_get_subscription"]
+    assert looked[0] == "LRS-16"
+    assert [a["subscription_id"] for t, a in w.calls if t == "subscription_skip"] == ["LRS-16"]

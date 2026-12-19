@@ -199,7 +199,7 @@ from .discovery import people_from, plan_questions, answer_text, failed as answe
 REPO_URL = os.environ.get("HARNESS_REPO_URL", "https://github.com/BiniLemma/verified-delivery-harness")
 PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")        # the tunnel address, for webhooks
 DELIVER_BUDGET_S = float(os.environ.get("DELIVER_BUDGET_S", "45"))         # the contract's deadline is 60 s
-CONV = Path(__file__).resolve().parent.parent / "conversations"
+CONV = Path(os.environ.get("HARNESS_CONVERSATIONS") or Path(__file__).resolve().parent.parent / "conversations")
 
 
 def commit_sha() -> str:
@@ -343,7 +343,8 @@ async def finish_build(order_id: str):
 
 async def finish_later(product_id, request_id, kind, payload, virtual_now):
     """Keeps trying a delivery that could not finish in time (for example during the help-desk outage)."""
-    for wait in (5, 10, 20, 30, 45, 60, 90, 120):
+    # a help-desk outage can last a long time: keep trying for about 100 minutes (every world action is idempotent)
+    for wait in (5, 10, 20, 30, 45, 60) + (90,) * 60:
         await asyncio.sleep(wait)
         try:
             res = await run_delivery(product_id, kind, payload, virtual_now)
@@ -352,9 +353,25 @@ async def finish_later(product_id, request_id, kind, payload, virtual_now):
                 store.update_delivery(request_id, {"request_id": request_id, "status": res["status"],
                                                    "served_by_version": res.get("served_by_version"),
                                                    "summary": str(res["summary"])[:2000]})
-            return
+            if res.get("status") != "deferred" or "waiting for approval" in str(res.get("summary", "")):
+                return
         except Exception as e:
             store.log_event("deliver_retry_failed", {"request_id": request_id, "error": repr(e)})
+
+
+def resume_deferred():
+    """After a restart: pick up every delivery still answered "deferred" and keep trying it in the background."""
+    import sqlite3
+    c = sqlite3.connect(store._DB)
+    rows = c.execute("SELECT request_id, product_id, kind, payload FROM deliveries WHERE result LIKE '%\"deferred\"%'").fetchall()
+    for rid, pid, kind, payload in rows:
+        vnow = ""
+        for (body,) in c.execute("SELECT body FROM events WHERE kind='deliver' AND body LIKE ? ORDER BY id LIMIT 1",
+                                 (f'%"request_id": "{rid}"%',)):
+            vnow = json.loads(body).get("virtual_now", "")
+        store.log_event("deliver_resumed", {"request_id": rid})
+        run_in_background(finish_later, pid, rid, kind, json.loads(payload or "{}"), vnow)
+    return len(rows)
 
 
 _tool_cache: dict = {}
@@ -538,4 +555,10 @@ if __name__ == "__main__":
     print(f"Front door on http://0.0.0.0:{port}/mcp  (secret {'set' if SECRET else 'NOT set: setup mode'})")
     print(f"Webhooks at {PUBLIC_BASE_URL or '(PUBLIC_BASE_URL not set: approvals are checked by polling only)'}/hooks/<product>")
     threading.Thread(target=approval_poller, daemon=True).start()
+    try:
+        n = resume_deferred()
+        if n:
+            print(f"Resumed {n} deferred deliveries in the background", flush=True)
+    except Exception as e:
+        print(f"could not resume deferred deliveries: {e!r}", flush=True)
     uvicorn.run(app, host="0.0.0.0", port=port, log_level="info")

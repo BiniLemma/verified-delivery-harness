@@ -90,7 +90,22 @@ def is_temporary(out) -> bool:
     return any(t in text for t in TEMPORARY)
 
 
+import threading as _threading
+# Every delivery and every background retry runs in its own thread and opens its own MCP session. During the
+# 19 Dec help-desk outage dozens did so at once; at most WORLD_CONCURRENCY calls now reach the world together.
+_SLOTS = _threading.BoundedSemaphore(int(__import__("os").environ.get("WORLD_CONCURRENCY", "4")))
+
+
 async def call(url: str, token: str, tool: str, args: dict, retries: int = 3, timeout: float | None = None):
+    while not _SLOTS.acquire(blocking=False):
+        await asyncio.sleep(0.05)
+    try:
+        return await _call(url, token, tool, args, retries, timeout)
+    finally:
+        _SLOTS.release()
+
+
+async def _call(url: str, token: str, tool: str, args: dict, retries: int = 3, timeout: float | None = None):
     """Call one world tool: a timeout on every attempt, retries only for temporary failures, waits that grow
     (0.5 s, 1 s, 2 s) with random jitter so clients that failed together do not all retry together.
     A side effect is safe to retry because every one carries a stable idempotency key built from the facts."""

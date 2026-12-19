@@ -2,7 +2,7 @@
 import json, sqlite3, threading, time
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+DATA = Path(__import__("os").environ.get("HARNESS_DATA") or Path(__file__).resolve().parent.parent / "data")
 DATA.mkdir(exist_ok=True)
 _DB = DATA / "harness.db"
 _lock = threading.Lock()

@@ -6,7 +6,7 @@ from pathlib import Path
 from . import world
 from .desk import kv_get
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+DATA = Path(__import__("os").environ.get("HARNESS_DATA") or Path(__file__).resolve().parent.parent / "data")
 
 
 async def main(order_id, tool, args_json):

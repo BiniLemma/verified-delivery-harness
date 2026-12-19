@@ -7,7 +7,7 @@ from . import world
 from .explore import is_read_tool, collect_values, args_for
 from .desk import kv_get
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+DATA = Path(__import__("os").environ.get("HARNESS_DATA") or Path(__file__).resolve().parent.parent / "data")
 
 
 async def observe(product_id: str, request_id: str, kind: str, payload: dict | None, virtual_now: str) -> dict:

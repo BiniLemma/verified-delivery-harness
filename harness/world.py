@@ -48,11 +48,24 @@ def _result_to_py(res):
     return out
 
 
-async def list_tools(url: str, token: str):
+async def list_tools(url: str, token: str, attempts: int = 8):
+    """List the world's tools. The world can be slow to answer this first call (Sim Hours answered 504 Gateway
+    Time-out on 18 Dec while starting the Larkspur world), so it is retried with growing waits (about 7 minutes
+    in all) instead of failing the whole order."""
     async def fn(s):
         t = await s.list_tools()
         return [{"name": x.name, "description": x.description, "input_schema": x.inputSchema} for x in t.tools]
-    return await _with_session(url, token, fn)
+    last = None
+    for attempt in range(attempts):
+        try:
+            return await asyncio.wait_for(_with_session(url, token, fn), 150)
+        except Exception as e:
+            last = e
+            wait = min(10 * (attempt + 1), 60)
+            print(f"world tool list failed (attempt {attempt + 1} of {attempts}): {str(e)[:120]}  retrying in {wait} s",
+                  flush=True)
+            await asyncio.sleep(wait)
+    raise RuntimeError(f"world tool list failed {attempts} times: {last!r}")
 
 
 # Temporary failures may work on another attempt; anything else (not_found, exceeds_paid, forbidden, invalid
@@ -83,7 +96,7 @@ async def call(url: str, token: str, tool: str, args: dict, retries: int = 3, ti
     A side effect is safe to retry because every one carries a stable idempotency key built from the facts."""
     limit = timeout or SLOW_TOOLS.get(tool, CALL_TIMEOUT_S)
     if tool in SLOW_TOOLS:
-        retries = min(retries, 1)        # a repeated question may be counted twice
+        retries = min(retries, 3)        # a 502 means the question never reached the person; a few retries are worth it
     last = None
     for attempt in range(retries + 1):
         wait = min(0.5 * (2 ** attempt), 4.0) * (0.5 + random.random())

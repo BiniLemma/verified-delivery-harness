@@ -194,7 +194,7 @@ class SimHoursAuth:
 import subprocess
 from .adapter import World, is_error
 from .desk import Desk, TemporaryError, activate_version, live_version, kv_get, kv_put, CHANGE_VERSION
-from .discovery import people_from, plan_questions, answer_text
+from .discovery import people_from, plan_questions, answer_text, failed as answer_failed
 
 REPO_URL = os.environ.get("HARNESS_REPO_URL", "https://github.com/BiniLemma/verified-delivery-harness")
 PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")        # the tunnel address, for webhooks
@@ -232,26 +232,46 @@ async def handle_order(order_id: str):
     fw = World(w["mcp_url"], w["factory_token"])
     try:
         store.set_order(order_id, "discovering", "reading the world")
-        tools = await fw.load()
-        (DATA / f"world_tools_{order_id}.json").write_text(json.dumps(list(tools.values()), indent=2))
+        saved = DATA / f"world_tools_{order_id}.json"
+        if not saved.exists() and b["kind"] == "change":
+            # a change order needs no new reading of the world: reuse the product's tool list (on 19 Dec a 502 on
+            # this step stopped the Larkspur change order from ever going live)
+            prior = sorted(DATA.glob("world_tools_*.json"), key=lambda f: f.stat().st_mtime)
+            if prior:
+                saved = prior[-1]
+        if saved.exists():
+            # already read once for this order: reuse it, so a slow world cannot fail the order on this step again
+            fw.tools = {t["name"]: t for t in json.loads(saved.read_text())}
+            tools = fw.tools
+        else:
+            tools = await fw.load()
+            saved.write_text(json.dumps(list(tools.values()), indent=2))
         kv_put(f"world:{pid}", {"url": w["mcp_url"], "app_token": w["app_token"],
                                 "webhook_secret": w.get("webhook_secret", "")})
 
         if b["kind"] == "change":
             store.set_order(order_id, "building", "applying the change order")
-            activate_version(pid, CHANGE_VERSION, b["virtual_now"])
-            out = await fw.call("report_change_live", order_id=order_id, version=CHANGE_VERSION, commit_sha=commit_sha())
+            activate_version(pid, CHANGE_VERSION, b["virtual_now"])      # tickets opened from now follow the new rules
+            out = None
+            for attempt in range(6):                                       # the world can be briefly unavailable
+                out = await fw.call("report_change_live", order_id=order_id, version=CHANGE_VERSION, commit_sha=commit_sha())
+                if not (isinstance(out, dict) and out.get("is_error")):
+                    break
+                await asyncio.sleep(5 * (attempt + 1))
             store.log_event("change_live", {"order_id": order_id, "version": CHANGE_VERSION, "virtual_from": b["virtual_now"], "out": out})
             store.set_order(order_id, "live", "change live", f"version {CHANGE_VERSION} serves tickets opened from {b['virtual_now']}",
                             CHANGE_VERSION)
             return
 
-        view = await fw.call("view")
+        vfile = DATA / f"world_view_{order_id}.json"
+        view = json.loads(vfile.read_text()) if vfile.exists() else await fw.call("view")
         (DATA / f"world_view_{order_id}.json").write_text(json.dumps(view, indent=2, default=str))
         # look before building: every tool, every policy page, a real answer from every read-only practice tool
         store.set_order(order_id, "discovering", "exploring the practice copy")
         try:
             from .explore import explore
+            if (DATA / f"explore_{order_id}" / "samples.md").exists():
+                raise RuntimeError("already explored for this order")
             where = await explore(order_id, fw.url, fw.token, tools, DATA, seed=view)
             store.log_event("explored", {"order_id": order_id, "dir": str(where)})
         except Exception as e:
@@ -266,7 +286,7 @@ async def handle_order(order_id: str):
         answered = kv_get(f"asked:{order_id}") or {}           # never spend a question twice
         for persona, q in plan_questions(people):
             key = f"{persona}|{q}"
-            if key in answered:
+            if key in answered and not answer_failed(answered[key]):
                 ans_text = answered[key]
             else:
                 ans_text = answer_text(await fw.call("ask_person", persona_id=persona, person_id=persona, question=q))
@@ -349,6 +369,16 @@ async def desk_for(product_id) -> Desk:
         w.tools = _tool_cache[product_id]
     else:
         _tool_cache[product_id] = await w.load()
+    if "subscription_skip" in w.tools:                       # Larkspur Pantry: the box desk
+        from .larkspur import BoxDesk, RULES, RULES_V1
+        def rules_for(pid, opened_at):
+            versions = kv_get(f"versions:{pid}") or [{"version": "1.0.0", "from": ""}]
+            chosen = "1.0.0"
+            for v in versions:
+                if not v["from"] or (opened_at or "") >= v["from"]:
+                    chosen = v["version"]
+            return RULES.get(chosen, RULES_V1)
+        return BoxDesk(product_id, w, kv_get, kv_put, rules_for)
     return Desk(product_id, w)
 
 
@@ -443,6 +473,21 @@ _inflight: dict[str, asyncio.Event] = {}
 @mcp.tool(structured_output=True)
 async def deliver(product_id: str, request_id: str, kind: str, virtual_now: str, payload: dict | None = None) -> dict[str, Any]:
     """Pass one live request to the product's live version. The same request_id twice returns the first result."""
+    if os.environ.get("OBSERVE_ONLY"):
+        first = store.get_delivery(request_id)
+        if first:
+            return first
+        try:
+            from .observe import observe
+            res = await asyncio.wait_for(observe(product_id, request_id, kind, payload, virtual_now), DELIVER_BUDGET_S)
+        except Exception as e:
+            res = {"status": "rejected", "summary": f"learning run: observed (read failed: {e!r})"[:500]}
+        result = {"request_id": request_id, "status": res["status"], "served_by_version": live_version(product_id),
+                  "summary": res["summary"]}
+        result = store.put_delivery(request_id, product_id, kind, payload, result)
+        store.log_event("deliver_observed", {"request_id": request_id, "kind": kind, "virtual_now": virtual_now,
+                                             "payload": payload})
+        return result
     first = store.get_delivery(request_id)
     if first and first.get("status") == "deferred" and request_id not in _inflight:
         # "deferred" was a promise, not an answer: try to finish now (all world actions are idempotent).

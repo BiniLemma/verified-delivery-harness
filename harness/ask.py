@@ -4,7 +4,7 @@ import asyncio, sys
 from . import store
 from .adapter import World
 from .desk import kv_get, kv_put
-from .discovery import answer_text
+from .discovery import answer_text, failed
 from .server import CONV
 
 
@@ -14,7 +14,7 @@ async def main(order_id, persona, question):
     await fw.load()
     answered = kv_get(f"asked:{order_id}") or {}
     key = f"{persona}|{question}"
-    if key in answered:
+    if key in answered and not failed(answered[key]):
         print("Already asked. Answer:\n" + answered[key]); return
     ans = answer_text(await fw.call("ask_person", persona_id=persona, person_id=persona, question=question[:500]))
     answered[key] = ans

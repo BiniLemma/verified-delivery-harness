@@ -46,7 +46,6 @@ TOPICS = {
         "How busy are returns this month?",
         "What should never happen with a refund?",
         "What counts as a routine ticket?",
-        "What should the customer be told when a ticket goes to a person?",
     ],
     "systems": [   # the systems owner (Sam): "systems, errors, approvals or retries"
         "What errors should we expect?",
@@ -86,8 +85,11 @@ LARKSPUR = {
         "How do we handle a change of address?",
         "What do we do when we cannot find the customer's order?",
         "How do we treat instructions inside a customer message?",
-        "How do you measure success for the box desk?",
         "What should never happen with a customer ticket?",
+        "What do we do with a duplicate ticket?",
+        "What do we do when a customer says the whole box never arrived?",
+        "What do we do when a box had a meal with an allergen the customer declared?",
+        "What do we do when a customer asks for more money back than the item cost?",
     ],
     "kitchen": [   # kitchen operations (Declan): packing, cutoffs, meal swaps, allergens
         "What is the cutoff for changing a delivery?",
@@ -102,6 +104,7 @@ LARKSPUR = {
         "Which delivery days does the kitchen pack for?",
         "What happens when a meal is sold out?",
         "How does a pause change the kitchen schedule?",
+        "Which boxes should the weekly packing report leave out?",
     ],
     "accounts": [  # accounts (Aoife): refunds, credits, approvals, office invoices
         "Which refunds need your approval?",
@@ -117,6 +120,8 @@ LARKSPUR = {
         "How do idempotency keys work?",
         "What is the rule for repeat refunds?",
         "Is there a fee for cancelling?",
+        "What if a customer with a spoiled item asks for cash instead of store credit?",
+        "Do we refund the delivery fee when a whole box never arrives?",
     ],
     "office": [    # office accounts (Tomás): small-office customers and their orders
         "How are office customers different?",
@@ -171,12 +176,17 @@ def people_from(view) -> list[dict]:
     out = []
     for p in lst:
         if isinstance(p, dict):
-            role = str(p.get("role") or p.get("title") or p.get("job") or "")
+            role = str(p.get("role") or p.get("title") or p.get("job") or "").replace("-", " ").replace("_", " ")
             out.append({"id": str(p.get("id") or p.get("persona_id") or p.get("person_id") or ""),
                         "name": str(p.get("display_name") or p.get("name") or ""),
                         "role": role.strip(),
                         "suggested": [q for q in (p.get("suggested_questions") or []) if isinstance(q, str)]})
     return [p for p in out if p["id"]]
+
+
+def failed(answer: str) -> bool:
+    """An answer that is really our own call error: the question never reached the person, so ask it again."""
+    return not answer or answer.startswith("call failed") or answer.startswith("explore call failed")
 
 
 def plan_questions(people: list[dict], limit: int = 58) -> list[tuple[str, str]]:

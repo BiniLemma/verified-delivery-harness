@@ -195,6 +195,7 @@ import subprocess
 from .adapter import World, is_error
 from .desk import Desk, TemporaryError, activate_version, live_version, kv_get, kv_put, CHANGE_VERSION
 from .discovery import people_from, plan_questions, answer_text, failed as answer_failed
+from . import factory, github_app
 
 REPO_URL = os.environ.get("HARNESS_REPO_URL", "https://github.com/BiniLemma/verified-delivery-harness")
 PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")        # the tunnel address, for webhooks
@@ -251,14 +252,28 @@ async def handle_order(order_id: str):
 
         if b["kind"] == "change":
             store.set_order(order_id, "building", "applying the change order")
+            hold = _switching.setdefault(pid, threading.Event())          # deliveries wait (briefly) for the switch
+            hold.clear()
+            try:
+                sha = await asyncio.to_thread(build_version, order_id, CHANGE_VERSION)
+            except Exception as e:                       # the factory must never stop a change from going live
+                store.log_event("factory_error", {"order_id": order_id, "error": repr(e)})
+                sha = commit_sha()
             activate_version(pid, CHANGE_VERSION, b["virtual_now"])      # tickets opened from now follow the new rules
+            hold.set()
             out = None
+            t_live = factory.Stage("release", pid, order_id, b["run_id"])
+            t_live.__enter__()
             for attempt in range(6):                                       # the world can be briefly unavailable
-                out = await fw.call("report_change_live", order_id=order_id, version=CHANGE_VERSION, commit_sha=commit_sha())
+                out = await fw.call("report_change_live", order_id=order_id, version=CHANGE_VERSION, commit_sha=sha)
                 if not (isinstance(out, dict) and out.get("is_error")):
                     break
                 await asyncio.sleep(5 * (attempt + 1))
-            store.log_event("change_live", {"order_id": order_id, "version": CHANGE_VERSION, "virtual_from": b["virtual_now"], "out": out})
+            t_live.commit = sha
+            t_live.outcome = "error" if is_error(out) else "ok"
+            t_live.note = f"report_change_live {CHANGE_VERSION} after {attempt + 1} attempt(s)"
+            t_live.__exit__(None, None, None)
+            store.log_event("change_live", {"order_id": order_id, "version": CHANGE_VERSION, "virtual_from": b["virtual_now"], "out": out, "commit": sha})
             store.set_order(order_id, "live", "change live", f"version {CHANGE_VERSION} serves tickets opened from {b['virtual_now']}",
                             CHANGE_VERSION)
             return
@@ -279,6 +294,8 @@ async def handle_order(order_id: str):
 
         # discovery: specific questions, each to the person who owns the topic
         store.set_order(order_id, "discovering", "asking the client's people")
+        st_disc = factory.Stage("discover", pid, order_id, b["run_id"])
+        st_disc.__enter__()
         CONV.mkdir(exist_ok=True)
         people = people_from(view)
         log = [f"# Discovery for {b['client_name']} (order {order_id}, run {b['run_id']})\n",
@@ -295,6 +312,8 @@ async def handle_order(order_id: str):
             who = next((f"{p['name']} ({p['role']})" for p in people if p["id"] == persona), persona)
             log.append(f"## {who}\n\n**Q:** {q}\n\n**A:** {ans_text}\n")
             (CONV / f"{pid}.md").write_text("\n".join(log))
+        st_disc.note = f"{len(people)} people; {len(answered)} questions answered; conversations/{pid}.md"
+        st_disc.__exit__(None, None, None)
 
         # Holding is the default: a new client is never released on code written for another client.
         if os.environ.get("HOLD_BUILD") or not os.environ.get("AUTO_RELEASE"):
@@ -327,20 +346,102 @@ def release_notes(o: dict) -> str:
     return "Halden Trail refund desk, returns policy v1 (R1-R12) in plain code"
 
 
+class GateFailed(Exception):
+    pass
+
+
+_switching: dict[str, threading.Event] = {}                # product -> set when no change-over is in progress
+SWITCH_HOLD_S = float(os.environ.get("SWITCH_HOLD_S", "20"))
+
+
+def build_version(order_id: str, version: str) -> str:
+    """Mold -> product repository commit -> held-out gate (twice). Returns the product commit to release.
+
+    Every stage writes one ledger line (ledger/stages/<product>.jsonl). A failed gate stops a new product's
+    release; for a change order the caller decides (a change must still go live, see handle_order)."""
+    from .larkspur import RULES
+    o = store.get_order(order_id)
+    b, pid = o["body"], o["product_id"]
+    run_id = b["run_id"]
+    answers = {}
+    for k in store.order_ids_for(pid):
+        answers.update(kv_get(f"asked:{k}") or {})
+    gw = kv_get(f"gateway:{order_id}")
+    with factory.Stage("mold", pid, order_id, run_id) as st:
+        mold = factory.build_mold(version, RULES[version], answers, b, gw, st)
+        path = factory.save_mold(pid, version, mold)
+        kv_put(f"mold:{pid}:{version}", mold["values"])
+        src = [v["source"] for v in mold["provenance"].values()]
+        st.note = (f"molds/{pid}/{version}.json: {src.count('person')} values quoted from people, "
+                   f"{src.count('default')} defaults; gateway offered: {bool(gw)}")
+    with factory.Stage("implement", pid, order_id, run_id) as st:
+        gh, gh_note = None, "local repository (no GitHub App configured)"
+        if github_app.configured():
+            try:
+                gh = github_app.App()
+                factory.IDENTITY.update(name=gh.bot_name, email=gh.bot_email)
+            except Exception as e:                   # never let hosting stop a release: fall back to local
+                gh, gh_note = None, f"GitHub App unavailable, kept local: {str(e)[:160]}"
+        repo = factory.ensure_repo(pid, b["client_name"])
+        number, ref, url = None, None, REPO_URL
+        if gh:
+            try:
+                url = gh.ensure_repo(pid, f"{b['client_name']} desk, built by {gh.bot_name}")
+                title, body = factory.issue_text(b)
+                number = gh.open_issue(pid, title, body, order_id)
+                ref = f"{gh.org}/{pid}#{number}"
+            except Exception as e:
+                gh, gh_note, url = None, f"GitHub step failed, kept local: {str(e)[:160]}", REPO_URL
+        issue = factory.open_issue(repo, b, number)
+        sha = factory.implement(repo, version, mold, issue, b, ref)
+        if gh:
+            try:
+                gh.push(repo, pid)
+                gh.comment(pid, issue, f"Built v{version} in {sha} (run {run_id}, order {order_id}).")
+                gh_note = f"hosted: {url}, issue {ref}"
+            except Exception as e:
+                gh_note, url = f"push failed, kept local: {str(e)[:160]}", REPO_URL
+        kv_put(f"repo_url:{pid}", url)
+        factory.export_product(pid)
+        st.commit = sha
+        st.note = f"issue #{issue}; commit by {factory.IDENTITY['name']}; {gh_note}; bundle products/{pid}/"
+    with factory.Stage("evaluate", pid, order_id, run_id) as st:
+        g = factory.gate(pid, version, sha, repo)
+        st.commit = sha
+        st.outcome = "passed" if g["passed"] else "failed"
+        st.note = f"held-out checks x{len(g['runs'])}: " + " | ".join(g["runs"])
+    store.log_event("gate", {"order_id": order_id, "version": version, "commit": sha} | g)
+    kv_put(f"release_commit:{pid}:{version}", sha)
+    if not g["passed"] and b["kind"] != "change":
+        raise GateFailed(f"gate failed for {version} at {sha[:7]}: {g['runs']}")
+    return sha
+
+
 async def finish_build(order_id: str):
     """Release version 1.0.0 and tell Sim Hours the build is complete, which starts the shift."""
     o = store.get_order(order_id)
     pid, w = o["product_id"], world_of(order_id)
     fw = World(w["mcp_url"], w["factory_token"])
     await fw.load()
+    store.set_order(order_id, "building", "building version 1.0.0 in the product repository")
+    try:
+        sha = await asyncio.to_thread(build_version, order_id, "1.0.0")
+    except GateFailed as e:
+        store.set_order(order_id, "failed", "gate failed", str(e)[:300])
+        return {"is_error": True, "error": "gate failed"}
     store.set_order(order_id, "deploying", "starting version 1.0.0")
     activate_version(pid, "1.0.0", "")
-    release = {"product_id": pid, "version": "1.0.0", "repo_url": REPO_URL, "commit_sha": commit_sha(),
-               "notes": release_notes(o)}
+    release = {"product_id": pid, "version": "1.0.0", "repo_url": kv_get(f"repo_url:{pid}") or REPO_URL,
+               "commit_sha": sha,
+               "notes": release_notes(o) + f"; product repository {pid} (commit {sha[:7]} by {factory.IDENTITY['name']})"}
     if PUBLIC_BASE_URL.startswith("https://"):
         release["webhook_url"] = f"{PUBLIC_BASE_URL}/hooks/{pid}"
         release["endpoints"] = {"health": f"{PUBLIC_BASE_URL}/health"}
-    out = await fw.call("mark_build_complete", order_id=order_id, release=release)
+    with factory.Stage("release", pid, order_id, o["body"]["run_id"]) as st:
+        out = await fw.call("mark_build_complete", order_id=order_id, release=release)
+        st.commit = sha
+        st.outcome = "error" if is_error(out) else "ok"
+        st.note = "mark_build_complete 1.0.0"
     store.log_event("build_complete", {"order_id": order_id, "release": release, "out": out})
     if is_error(out):
         store.set_order(order_id, "failed", "release refused", json.dumps(out, default=str)[:300])
@@ -357,11 +458,16 @@ async def finish_later(product_id, request_id, kind, payload, virtual_now):
     # work retries every few seconds; bulk box changes back off.
     high = is_priority(kind, payload)
     waits = ((2, 3, 5) + (5,) * 30 + (10,) * 500) if high else ((5, 10, 20, 30, 45, 60) + (90,) * 60)
+    stats, t0 = {"world_calls": 0, "unavailable": 0}, time.monotonic()
+    world.STATS.set(stats)
     for wait in waits:
         await asyncio.sleep(wait)
         try:
             res = await run_delivery(product_id, kind, payload, virtual_now)
             store.log_event("deliver_finished_later", {"request_id": request_id, "result": res})
+            if res.get("status") != "deferred":
+                ledger_delivery(product_id, request_id, kind, payload, virtual_now, res, stats,
+                                time.monotonic() - t0, stage="deliver (finished later)")
             if res.get("status") != "deferred":
                 store.update_delivery(request_id, {"request_id": request_id, "status": res["status"],
                                                    "served_by_version": res.get("served_by_version"),
@@ -407,9 +513,28 @@ async def desk_for(product_id) -> Desk:
             for v in versions:
                 if not v["from"] or (opened_at or "") >= v["from"]:
                     chosen = v["version"]
-            return RULES.get(chosen, RULES_V1)
+            return kv_get(f"mold:{pid}:{chosen}") or RULES.get(chosen, RULES_V1)   # the released mold
         return BoxDesk(product_id, w, kv_get, kv_put, rules_for)
     return Desk(product_id, w)
+
+
+def ledger_delivery(product_id, request_id, kind, payload, virtual_now, result, stats, seconds, stage="deliver"):
+    """One ledger line per delivery: which lane it was routed to, the world calls it cost, time and outcome."""
+    try:
+        orders = store.order_ids_for(product_id)
+        run_id = (store.get_order(orders[-1]) or {}).get("body", {}).get("run_id") if orders else None
+        high = is_priority(kind, payload)
+        factory.write_ledger({
+            "stage": stage, "product_id": product_id, "order_id": orders[-1] if orders else None, "run_id": run_id,
+            "request_id": request_id, "kind": kind, "virtual_now": virtual_now, "harness": factory.HARNESS,
+            "route": "plain code, priority lane" if high else "plain code, bulk lane", "model": None,
+            "tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0, "duration_s": round(seconds, 3),
+            "world_calls": stats.get("world_calls", 0), "world_unavailable": stats.get("unavailable", 0),
+            "outcome": result.get("status"), "served_by_version": result.get("served_by_version"),
+            "commit": kv_get(f"release_commit:{product_id}:{result.get('served_by_version')}"),
+            "note": str(result.get("summary", ""))[:160]})
+    except Exception as e:                        # accounting must never break a delivery
+        store.log_event("ledger_error", {"request_id": request_id, "error": repr(e)})
 
 
 def is_priority(kind, payload) -> bool:
@@ -486,6 +611,10 @@ def submit_order(order_id: str, run_id: str, kind: str, client_name: str, reques
             "world": {"mcp_url": (world or {}).get("mcp_url"), "expires_at": (world or {}).get("expires_at")},
             "virtual_now": virtual_now, "product_id": pid}
     kv_put(f"order_world:{order_id}", world or {}, only_if_new=True)       # tokens live only in desk.db
+    if model_gateway:
+        kv_put(f"gateway:{order_id}", model_gateway, only_if_new=True)     # keys live only in desk.db
+    store.log_event("model_gateway", {"order_id": order_id, "offered": bool(model_gateway),
+                                      "fields": sorted(model_gateway) if isinstance(model_gateway, dict) else []})
     new = store.put_order(order_id, body, pid)
     store.log_event("submit_order", {k: v for k, v in body.items() if k != "world"} | {"new": new})
     if new:
@@ -529,6 +658,12 @@ async def deliver(product_id: str, request_id: str, kind: str, virtual_now: str,
         store.log_event("deliver_observed", {"request_id": request_id, "kind": kind, "virtual_now": virtual_now,
                                              "payload": payload})
         return result
+    hold = _switching.get(product_id)
+    if hold is not None and not hold.is_set():         # a change-over is in progress: wait for the new version
+        t0 = time.monotonic()
+        await asyncio.to_thread(hold.wait, SWITCH_HOLD_S)
+        store.log_event("held_for_change", {"request_id": request_id, "waited_s": round(time.monotonic() - t0, 3),
+                                            "switched": hold.is_set()})
     first = store.get_delivery(request_id)
     if first and first.get("status") == "deferred" and request_id not in _inflight:
         # "deferred" was a promise, not an answer: try to finish now (all world actions are idempotent).
@@ -561,6 +696,9 @@ async def deliver(product_id: str, request_id: str, kind: str, virtual_now: str,
         kv_put(f"vnow:{product_id}", virtual_now)
     _inflight[request_id] = asyncio.Event()
     version = live_version(product_id)
+    stats = {"world_calls": 0, "unavailable": 0}
+    world.STATS.set(stats)
+    t_start = time.monotonic()
     try:
         res = await asyncio.wait_for(run_delivery(product_id, kind, payload, virtual_now), DELIVER_BUDGET_S)
         result = {"request_id": request_id, "status": res["status"], "served_by_version": res.get("served_by_version", version),
@@ -572,6 +710,7 @@ async def deliver(product_id: str, request_id: str, kind: str, virtual_now: str,
                   "summary": "accepted; a service was unavailable, so it will be finished shortly"}
     result = store.put_delivery(request_id, product_id, kind, payload, result)
     store.log_event("deliver", {"request_id": request_id, "kind": kind, "virtual_now": virtual_now, "result": result})
+    ledger_delivery(product_id, request_id, kind, payload, virtual_now, result, stats, time.monotonic() - t_start)
     _inflight.pop(request_id).set()
     return result
 

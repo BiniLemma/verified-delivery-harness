@@ -70,7 +70,7 @@ async def main():
     await asyncio.sleep(20)
     await h("submit_order", {"order_id": "o2", "run_id": "r1", "kind": "change", "product_id": pid, "client_name": "Halden Trail",
                              "request_text": "holiday policy", "world": world, "virtual_now": "2026-12-15T13:00:00Z"})
-    for _ in range(20):
+    for _ in range(120):
         st2 = await h("order_status", {"order_id": "o2"})
         if st2["state"] == "live": break
         await asyncio.sleep(0.5)

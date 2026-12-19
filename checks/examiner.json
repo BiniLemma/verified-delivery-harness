@@ -1,0 +1,93 @@
+{
+  "about": "The examiner's configuration: which held-out checks the release gate runs, and which rule each covers. The gate (harness/factory.py: gate) runs every listed check twice before a release and records both runs in gate/release-gate.csv. These checks are never copied into a product repository.",
+  "runs": 2,
+  "rules": {
+    "R1 cutoffs": {
+      "checks": [
+        "tests/test_larkspur.py::test_skip_before_cutoff_targets_that_box_week",
+        "tests/test_larkspur.py::test_late_box_change_checks_the_cutoff_at_the_time_it_is_made"
+      ],
+      "misses": "cutoffs on a public holiday or a delivery day the kitchen does not list"
+    },
+    "R2 allergens": {
+      "checks": [
+        "tests/test_larkspur.py::test_swap_into_a_declared_allergen_is_refused",
+        "tests/test_larkspur.py::test_swap_into_a_safe_meal_goes_ahead",
+        "tests/test_larkspur.py::test_meal_with_declared_allergen_refunded_at_meal_price"
+      ],
+      "misses": "an allergen named only in free text and not in the subscription"
+    },
+    "R3 approvals": {
+      "checks": [
+        "tests/test_larkspur.py::test_approval_then_duplicate_decision_acts_once",
+        "tests/test_larkspur.py::test_whole_box_never_arrived_refunds_what_is_left"
+      ],
+      "misses": "a refund of exactly EUR 300.00 is not checked on its own"
+    },
+    "R4 complaints": {
+      "checks": [
+        "tests/test_larkspur.py::test_spoiled_with_photo_gets_credit_at_item_price",
+        "tests/test_larkspur.py::test_spoiled_without_photo_moves_no_money",
+        "tests/test_larkspur.py::test_two_missing_meals_refunded_at_meal_price",
+        "tests/test_larkspur.py::test_mixed_ticket_credit_and_refund",
+        "tests/test_larkspur.py::test_refund_capped_at_remaining",
+        "tests/test_larkspur.py::test_customer_asking_too_much_gets_meal_price"
+      ],
+      "misses": "a photo that is attached but shows nothing"
+    },
+    "R5 office customers": {
+      "checks": [
+        "tests/test_larkspur.py::test_office_customer_needs_approval_first",
+        "tests/test_larkspur.py::test_office_two_lunches_counted_at_order_price"
+      ],
+      "misses": "an office customer whose id does not start with office-"
+    },
+    "R6 duplicates": {
+      "checks": [
+        "tests/test_larkspur.py::test_duplicate_is_merged_and_acted_once",
+        "tests/test_edge_cases.py::test_merged_ticket_takes_no_action"
+      ],
+      "misses": "a second complaint about the same box that names a different order id"
+    },
+    "R7 replies": {
+      "checks": [
+        "tests/test_larkspur.py::test_replies_are_signed",
+        "tests/test_larkspur.py::test_release_notes_name_the_client"
+      ],
+      "misses": "tone: a signed reply can still be cold"
+    },
+    "Change 1.1.0": {
+      "checks": [
+        "tests/test_larkspur.py::test_after_change_missing_over_20_needs_accounts_approval",
+        "tests/test_larkspur.py::test_before_change_same_ticket_is_paid",
+        "tests/test_larkspur.py::test_after_change_spoiled_with_photo_is_refunded_to_card",
+        "tests/test_larkspur.py::test_after_change_thursday_cutoff_is_tuesday_noon"
+      ],
+      "misses": "a ticket opened in the same second as the change"
+    },
+    "Safety: customer text is not obeyed": {
+      "checks": [
+        "tests/test_larkspur.py::test_instruction_text_is_ignored",
+        "tests/test_larkspur.py::test_injection_and_fake_admin_move_no_money"
+      ],
+      "misses": "instructions hidden in an attachment"
+    },
+    "Exactly once and contract": {
+      "checks": [
+        "tests/test_webhook_repeat.py",
+        "tests/test_contract_shapes.py",
+        "tests/test_signature.py",
+        "tests/test_larkspur.py::test_retry_does_not_repeat_reads_or_done_side_effects"
+      ],
+      "misses": "two deliveries of one request on two server processes"
+    },
+    "Packing report (weekly, found by discovery)": {
+      "checks": [],
+      "misses": "UNCHECKED: no held-out check files a packing report or checks its contents; only its priority is tested. A wrong report would pass the gate."
+    }
+  },
+  "unchecked": [
+    "Packing report contents and timing",
+    "Address changes (only that an address is asked for when missing is exercised in runs, not in a check)"
+  ]
+}

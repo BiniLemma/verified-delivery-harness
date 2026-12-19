@@ -1,0 +1,21 @@
+# docker compose up  -> the harness plus a Cloudflare quick tunnel in front of it.
+# Secrets come from .env (never committed): SIMHOURS_SIGNING_SECRET=..., PUBLIC_BASE_URL=https://<tunnel>
+services:
+  harness:
+    build: .
+    env_file: .env
+    environment:
+      - AUTO_RELEASE=1
+    volumes:
+      - ./data:/app/data            # desk.db / harness.db (tokens stay here, outside git)
+      - ./var:/app/var              # product repositories
+      - ./products:/app/products    # attached bundles
+      - ./molds:/app/molds
+      - ./ledger:/app/ledger
+      - ./gate:/app/gate
+      - ./conversations:/app/conversations
+    ports: ["8000:8000"]
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --url http://harness:8000
+    depends_on: [harness]

@@ -5,3 +5,6 @@ os.environ.setdefault("HARNESS_DATA", os.path.join(_tmp, "data"))
 os.environ.setdefault("HARNESS_CONVERSATIONS", os.path.join(_tmp, "conversations"))
 os.makedirs(os.environ["HARNESS_DATA"], exist_ok=True)
 os.makedirs(os.environ["HARNESS_CONVERSATIONS"], exist_ok=True)
+for _k, _d in (("HARNESS_WORKSPACE", "workspace"), ("HARNESS_PRODUCTS", "products"), ("HARNESS_MOLDS", "molds"),
+               ("HARNESS_LEDGER", "ledger"), ("HARNESS_GATE_CSV", "gate/release-gate.csv")):
+    os.environ.setdefault(_k, os.path.join(_tmp, _d))

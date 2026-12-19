@@ -83,3 +83,9 @@ def get_webhook_reply(webhook_id: str):
 def put_webhook_reply(webhook_id: str, status: int, headers: list, body: bytes) -> None:
     with _lock, _conn() as c:
         c.execute("INSERT OR IGNORE INTO webhook_replies VALUES (?,?,?,?,?)", (webhook_id, status, json.dumps(headers), body, time.time()))
+
+
+def order_ids_for(product_id: str) -> list[str]:
+    """Every order of a product, oldest first (a change order reuses its product's discovery answers)."""
+    with _lock, _conn() as c:
+        return [r[0] for r in c.execute("SELECT order_id FROM orders WHERE product_id=? ORDER BY created", (product_id,))]

@@ -103,6 +103,8 @@ import contextvars as _cv
 # high priority; bulk box changes (LR-/LM-/LW-...) wait while any high-priority call is waiting for a slot.
 # In runs 3 and 4 the last LK tickets lost their slots to a flood of LR tickets in the final rush.
 PRIORITY = _cv.ContextVar("world_priority", default=True)
+# Per-delivery accounting: deliver() puts a dict here; every world call made for that delivery adds to it.
+STATS = _cv.ContextVar("world_stats", default=None)
 _high_waiting = 0
 _hw_lock = _threading.Lock()
 _LOW = _threading.BoundedSemaphore(2)     # bulk (low-priority) calls in flight at most
@@ -153,12 +155,21 @@ async def _call(url: str, token: str, tool: str, args: dict, retries: int = 2, t
                 _SLOTS.release()
                 if low_held:
                     _LOW.release()
+            st = STATS.get()
+            if st is not None:
+                st["world_calls"] = st.get("world_calls", 0) + 1
+                if is_temporary(out):
+                    st["unavailable"] = st.get("unavailable", 0) + 1
             if is_temporary(out) and attempt < retries:
                 await asyncio.sleep(wait)
                 continue
             return out
         except Exception as e:  # network error, protocol error or our own timeout: all temporary
             last = e
+            st = STATS.get()
+            if st is not None:
+                st["world_calls"] = st.get("world_calls", 0) + 1
+                st["unavailable"] = st.get("unavailable", 0) + 1
             if attempt < retries:
                 await asyncio.sleep(wait)
     return {"is_error": True, "error": "unavailable", "text": f"call failed after {retries + 1} attempts: {last!r}"}

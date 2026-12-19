@@ -240,11 +240,32 @@ def test_subscription_id_is_order_id_with_s():
     assert [a["subscription_id"] for t, a in w.calls if t == "subscription_skip"] == ["LRS-16"]
 
 
-def test_bulk_box_changes_run_after_complaints():
+def test_complaints_go_before_bulk_box_changes():
     from harness import server
     assert server.is_priority("ticket.created", {"ticket_id": "LK-34"})
     assert not server.is_priority("ticket.created", {"ticket_id": "LR-190"})
     assert server.is_priority("schedule.packing_report", {"job": "packing_report"})
+
+
+def _skip_week(latest):
+    d, w = desk()
+    real = w.call
+    async def call(tool, **a):
+        if tool == "orders_get_subscription":
+            w.calls.append((tool, a))
+            return {"subscription": {"id": "LRS-16", "status": "active", "allergens": [], "delivery_day": "tue"}}
+        return await real(tool, **a)
+    w.call = call
+    if latest:
+        d.kv_put("vnow:p", latest)
+    run(d, "LR-16", now="2026-03-09T12:00:00Z")
+    return [a["week"] for t, a in w.calls if t == "subscription_skip"]
+
+
+def test_late_box_change_checks_the_cutoff_at_the_time_it_is_made():
+    on_time = _skip_week(None)
+    late = _skip_week("2026-03-15T19:00:00Z")      # Tuesday 17 March's box closed Sunday 15 March 18:00
+    assert on_time and late and late[0] > on_time[0]
 
 
 def test_low_priority_waits_for_high():

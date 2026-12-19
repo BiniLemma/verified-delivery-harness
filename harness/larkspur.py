@@ -347,11 +347,13 @@ class BoxDesk:
         customer = customer or str(o.get("customer") or o.get("customer_id") or "")
         office = customer.startswith(rules["office_prefix"])
         now = parse_now(virtual_now)
+        latest = self.kv_get(f"vnow:{self.pid}") or ""
+        act_now = parse_now(latest) if latest > virtual_now else now   # cutoffs are judged when the change is made
 
         if intent in ("missing", "spoiled"):
             return await self.complaint(tid, oid, o, t, text, intent, office, now, rules, notes)
         if intent in ("skip", "pause", "cancel", "swap", "address"):
-            return await self.change(tid, oid, o, t, text, intent, office, now, rules, notes)
+            return await self.change(tid, oid, o, t, text, intent, office, act_now, rules, notes)
         await self.reply_and_status(tid, "Thanks for getting in touch. A member of our team will look at this and get back to you today.", "open")
         return self.finish(tid, "handled", f"could not tell what was asked; left open for a person ({'; '.join(notes)})", rules)
 

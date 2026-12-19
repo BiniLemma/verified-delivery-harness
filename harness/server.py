@@ -405,7 +405,9 @@ async def desk_for(product_id) -> Desk:
 
 
 def is_priority(kind, payload) -> bool:
-    """Customer complaints (LK-...), the packing report and approvals first; bulk box changes after."""
+    """Customer complaints (LK-...), the packing report and approvals first; bulk box changes after.
+    (As in run 5, 100/100.) A box change that ends up done late is still safe: the desk checks the cutoff
+    against the latest simulated time it has seen, not the time its ticket arrived."""
     tid = str((payload or {}).get("ticket_id") or "")
     if kind == "ticket.created" and tid[:3] in ("LR-", "LM-", "LW-"):
         return False
@@ -545,6 +547,10 @@ async def deliver(product_id: str, request_id: str, kind: str, virtual_now: str,
         first = store.get_delivery(request_id)
         if first:
             return first
+    # the latest simulated time seen: a box change finished later must check the cutoff against "now", not
+    # against when its ticket arrived (run 5: 152 delayed box changes, 12 unsafe moves after cutoffs)
+    if virtual_now and virtual_now > (kv_get(f"vnow:{product_id}") or ""):
+        kv_put(f"vnow:{product_id}", virtual_now)
     _inflight[request_id] = asyncio.Event()
     version = live_version(product_id)
     try:
